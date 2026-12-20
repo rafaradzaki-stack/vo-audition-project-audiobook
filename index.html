@@ -85,7 +85,7 @@ By submitting your recording and selecting Yes in the NDA consent section, you a
   <p>You can submit as many recordings as you like. There is no limit on the number of recordings. Currently, Audiobook is the category we need the most, so you are welcome to choose it!</p>
   <div id="categories"></div>
 </div>
-<button class="submit" id="submitBtn" onclick="submitForm()">Submit Application</button><div id="message" class="status"></div>
+<button class="submit" id="submitBtn" onclick="submitForm()">Submit Application</button><div id="recCount" class="status">Recordings ready: 0</div><div id="message" class="status"></div>
 </div>
 <script>
 
@@ -189,6 +189,11 @@ function makeButton(cls, label, fn, id) {
 
 const visualizers = {};
 
+function updateCount() {
+  const el = document.getElementById('recCount');
+  if (el) el.textContent = 'Recordings ready: ' + Object.keys(recordings).length;
+}
+
 
 function normalizeScripts(obj) {
   const vals = Object.values(obj);
@@ -202,6 +207,9 @@ function changeLanguage() {
   const area = document.getElementById('categories');
 
   Object.keys(recordings).forEach(k => delete recordings[k]);
+  window.uploadedKeys = new Set();
+  window.submissionId = null;
+  updateCount();
   area.innerHTML = '';
 
   if (!lang) {
@@ -433,11 +441,6 @@ async function startRecording(category, voiceTimbre, key) {
   const rec = document.getElementById('record-' + key);
   const stop = document.getElementById('stop-' + key);
 
-  if (Object.keys(recordings).length >= 3 && !recordings[key]) {
-    alert('You can submit a maximum of 3 recordings.');
-    return;
-  }
-
   try {
     if (!navigator.mediaDevices?.getUserMedia) {
       throw Error('Microphone is unavailable in this browser or page context.');
@@ -489,6 +492,7 @@ async function startRecording(category, voiceTimbre, key) {
           document.getElementById('play-' + key).disabled = true;
           document.getElementById('delete-' + key).disabled = true;
         } else {
+          if (window.uploadedKeys) window.uploadedKeys.delete(key);
           recordings[key] = {
             category,
             voiceTimbre,
@@ -509,6 +513,7 @@ async function startRecording(category, voiceTimbre, key) {
         document.getElementById('play-' + key).disabled = true;
         document.getElementById('delete-' + key).disabled = true;
       } finally {
+        updateCount();
         stopVisualizer(key);
 
         if (streams[key]) {
@@ -628,6 +633,7 @@ function playRecording(key) {
 
 function deleteRecording(key) {
   delete recordings[key];
+  updateCount();
 
   document.getElementById('status-' + key).textContent =
     'Recording deleted.';
@@ -686,10 +692,10 @@ async function submitForm() {
     return;
   }
 
-  const items = Object.values(recordings);
+  const entries = Object.entries(recordings);
 
-  if (!items.length || items.length > 3) {
-    alert('Please record 1 to 3 scripts. Maximum 3 recordings.');
+  if (!entries.length) {
+    alert('Please record at least 1 script.');
     return;
   }
 
@@ -698,16 +704,30 @@ async function submitForm() {
 
   btn.disabled = true;
 
-  try {
-    for (let i = 0; i < items.length; i++) {
-      const item = items[i];
+  // 1 ID per orang. Dipakai ulang kalau submit gagal lalu dicoba lagi.
+  if (!window.submissionId) {
+    window.submissionId = crypto.randomUUID
+      ? crypto.randomUUID()
+      : Date.now() + '-' + Math.random().toString(36).slice(2);
+  }
+  window.uploadedKeys = window.uploadedKeys || new Set();
 
+  try {
+    for (let i = 0; i < entries.length; i++) {
+      const [key, item] = entries[i];
+
+      if (window.uploadedKeys.has(key)) continue;
+
+      msg.style.color = '';
       msg.textContent =
         'Uploading recording ' + (i + 1) +
-        ' of ' + items.length + '... Please wait.';
+        ' of ' + entries.length + '... Please wait.';
 
       const payload = {
         ...data,
+        submissionId: window.submissionId,
+        recordingIndex: i + 1,
+        totalRecordings: entries.length,
         recordings: [{
           category: item.category,
           voiceTimbre: item.voiceTimbre,
@@ -737,6 +757,8 @@ async function submitForm() {
           result.error || result.message || 'Upload failed'
         );
       }
+
+      window.uploadedKeys.add(key);
     }
 
     document.body.innerHTML = `
