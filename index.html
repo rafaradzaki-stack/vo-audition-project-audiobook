@@ -192,6 +192,14 @@ const visualizers = {};
 function updateCount() {
   const el = document.getElementById('recCount');
   if (el) el.textContent = 'Recordings ready: ' + Object.keys(recordings).length;
+
+  // Keterangan jumlah rekaman di tiap kategori
+  document.querySelectorAll('[id^="category-"]').forEach(btn => {
+    const idx = btn.id.replace('category-', '');
+    const n = Object.keys(recordings).filter(k => k.split('-')[0] === idx).length;
+    const base = btn.dataset.label || btn.textContent;
+    btn.textContent = n ? base + '  ✓ ' + n + ' recorded' : base;
+  });
 }
 
 
@@ -227,13 +235,27 @@ function changeLanguage() {
       'primary',
       category,
       () => {
-        voiceArea.style.display =
-          voiceArea.style.display === 'none' ? 'block' : 'none';
+        const opening = voiceArea.style.display === 'none';
+
+        // Tutup kategori lain (kecuali yang ada rekaman berjalan)
+        document.querySelectorAll('.voice-area').forEach(va => {
+          if (va === voiceArea) return;
+          const recordingNow = Array.from(va.querySelectorAll('.script-panel'))
+            .some(pn => {
+              const r = recorders[pn.dataset.key];
+              return r && r.state === 'recording';
+            });
+          if (!recordingNow) va.style.display = 'none';
+        });
+
+        voiceArea.style.display = opening ? 'block' : 'none';
       },
       'category-' + i
     );
+    toggle.dataset.label = category;
 
     const voiceArea = document.createElement('div');
+    voiceArea.className = 'voice-area';
     voiceArea.style.display = 'none';
     voiceArea.style.marginTop = '12px';
 
@@ -246,16 +268,26 @@ function changeLanguage() {
       const scriptBox = document.createElement('div');
       scriptBox.className = 'script-panel';
       scriptBox.style.display = 'none';
+      scriptBox.dataset.key = key;
 
       const voiceButton = makeButton(
         'secondary',
         voiceTimbre,
         () => {
-          scriptBox.style.display =
-            scriptBox.style.display === 'none' ? 'block' : 'none';
+          const opening = scriptBox.style.display === 'none';
+
+          // Tutup panel voice lain (kecuali yang sedang merekam)
+          document.querySelectorAll('.script-panel').forEach(pn => {
+            if (pn === scriptBox) return;
+            const r = recorders[pn.dataset.key];
+            if (!(r && r.state === 'recording')) pn.style.display = 'none';
+          });
+
+          scriptBox.style.display = opening ? 'block' : 'none';
         },
         'voice-' + key
       );
+      voiceButton.dataset.label = voiceTimbre;
 
       const p = document.createElement('p');
       p.className = 'script-text';
@@ -501,11 +533,20 @@ async function startRecording(category, voiceTimbre, key) {
           };
 
           status.textContent =
-            'WAV recording ready (' +
-            (wavBlob.size / 1024 / 1024).toFixed(2) + ' MB).';
+            '✓ You have already recorded this script (' +
+            (wavBlob.size / 1024 / 1024).toFixed(2) + ' MB). You can play it, delete it, or record again.';
 
           document.getElementById('play-' + key).disabled = false;
           document.getElementById('delete-' + key).disabled = false;
+
+          // Tutup panel script setelah rekaman berhasil, supaya halaman tidak terlalu panjang
+          const vb = document.getElementById('voice-' + key);
+          if (vb) {
+            vb.textContent = '✓ ' + voiceTimbre + ' – recorded (tap to open)';
+            vb.style.background = '#dcfce7';
+            const panel = vb.nextElementSibling;
+            if (panel) panel.style.display = 'none';
+          }
         }
       } catch (error) {
         delete recordings[key];
@@ -634,6 +675,12 @@ function playRecording(key) {
 function deleteRecording(key) {
   delete recordings[key];
   updateCount();
+
+  const vb = document.getElementById('voice-' + key);
+  if (vb && vb.dataset.label) {
+    vb.textContent = vb.dataset.label;
+    vb.style.background = '';
+  }
 
   document.getElementById('status-' + key).textContent =
     'Recording deleted.';
