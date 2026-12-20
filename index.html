@@ -486,7 +486,6 @@ async function startRecording(category, voiceTimbre, key) {
     startVisualizer(stream, key);
 
     let type = '';
-
     if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
       type = 'audio/webm;codecs=opus';
     } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
@@ -533,20 +532,25 @@ async function startRecording(category, voiceTimbre, key) {
           };
 
           status.textContent =
-            '✓ You have already recorded this script (' +
-            (wavBlob.size / 1024 / 1024).toFixed(2) + ' MB). You can play it, delete it, or record again.';
+            '✓ Recorded (' + (wavBlob.size / 1024 / 1024).toFixed(2) +
+            ' MB). You can play it, delete it, or record again.';
 
           document.getElementById('play-' + key).disabled = false;
           document.getElementById('delete-' + key).disabled = false;
 
-          // Tutup panel script setelah rekaman berhasil, supaya halaman tidak terlalu panjang
+          // Langsung kirim begitu rekaman selesai (jika data diri lengkap & NDA = Yes)
+          if (formIsReady(getFormData())) {
+            queueUpload(key);
+          } else {
+            status.textContent += ' Complete your information above to upload automatically.';
+          }
+
           const vb = document.getElementById('voice-' + key);
           if (vb) {
             vb.textContent = '✓ ' + voiceTimbre + ' – recorded (tap to open)';
             vb.style.background = '#dcfce7';
             const panel = vb.nextElementSibling;
             if (panel) {
-              // Beri jeda supaya talent sempat lihat keterangan, lalu tutup tanpa membuat layar melompat
               setTimeout(() => {
                 const r = recorders[key];
                 if (r && r.state === 'recording') return;
@@ -710,24 +714,111 @@ function toDataURL(blob) {
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlJJx_KRi0kraq_z82dQSYLqh0jRZiNEZeumzN3Okue8MPe-5793QuSDE0sYj5Dfp9/exec';
 
-async function submitForm() {
+function getFormData() {
   const v = id => document.getElementById(id).value.trim();
-  const referralFromURL =
-    new URLSearchParams(window.location.search).get('ref') || '';
-
-  const data = {
+  return {
     fullName: v('fullName'),
     gender: v('gender'),
     age: v('age'),
     residence: v('residence'),
     whatsapp: v('whatsapp'),
     alternativeContact: v('alternativeContact'),
-    referralCode: referralFromURL,
+    referralCode: new URLSearchParams(window.location.search).get('ref') || '',
     nda: v('nda'),
     selectionUnderstanding: v('selectionUnderstanding'),
     paymentRate: v('paymentRate'),
     language: v('language')
   };
+}
+
+function formIsReady(d) {
+  return !!(d.fullName && d.gender && d.age && d.residence && d.whatsapp &&
+    d.paymentRate && d.language &&
+    d.nda === 'Yes' && d.selectionUnderstanding === 'Yes');
+}
+
+function ensureSubmissionId() {
+  if (!window.submissionId) {
+    window.submissionId = crypto.randomUUID
+      ? crypto.randomUUID()
+      : Date.now() + '-' + Math.random().toString(36).slice(2);
+  }
+}
+
+async function sendRecording(key, data) {
+  window.uploadedKeys = window.uploadedKeys || new Set();
+  if (window.uploadedKeys.has(key)) return;
+
+  const item = recordings[key];
+  if (!item) return;
+
+  ensureSubmissionId();
+
+  const payload = {
+    ...data,
+    submissionId: window.submissionId,
+    recordingIndex: window.uploadedKeys.size + 1,
+    totalRecordings: Object.keys(recordings).length,
+    recordings: [{
+      category: item.category,
+      voiceTimbre: item.voiceTimbre,
+      mimeType: item.mimeType,
+      data: await toDataURL(item.blob)
+    }]
+  };
+
+  const response = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload),
+    redirect: 'follow'
+  });
+
+  let result;
+  try {
+    result = await response.json();
+  } catch (e) {
+    throw new Error('Invalid server response. Please try again.');
+  }
+  if (!response.ok || !result.success) {
+    throw new Error(result.error || result.message || 'Upload failed');
+  }
+
+  window.uploadedKeys.add(key);
+}
+
+// Antrean: upload berjalan satu per satu, tidak pernah bersamaan
+let uploadChain = Promise.resolve();
+
+function queueUpload(key) {
+  uploadChain = uploadChain.then(async () => {
+    const st = document.getElementById('status-' + key);
+    if (!recordings[key]) return;
+    if (window.uploadedKeys && window.uploadedKeys.has(key)) return;
+    try {
+      if (st) st.textContent = 'Uploading... Please wait.';
+      await sendRecording(key, getFormData());
+      if (st) st.textContent = '✓ Recorded and uploaded.';
+    } catch (e) {
+      if (st) st.textContent = 'Upload failed. It will be retried when you press Submit.';
+    }
+  });
+  return uploadChain;
+}
+
+// Kalau data diri baru dilengkapi SETELAH merekam, kirim rekaman yang tertahan
+function flushPending() {
+  if (!formIsReady(getFormData())) return;
+  window.uploadedKeys = window.uploadedKeys || new Set();
+  Object.keys(recordings).forEach(k => {
+    if (!window.uploadedKeys.has(k)) queueUpload(k);
+  });
+}
+['nda', 'selectionUnderstanding', 'paymentRate', 'fullName', 'gender', 'age', 'residence', 'whatsapp']
+  .forEach(id => document.getElementById(id).addEventListener('change', flushPending));
+
+async function submitForm() {
+  const data = getFormData();
 
   if (
     !data.fullName || !data.gender || !data.age ||
@@ -738,100 +829,52 @@ async function submitForm() {
     alert('Please complete all required fields.');
     return;
   }
-
   if (data.nda !== 'Yes') {
     alert('You must confirm that you have read and understood the NDA.');
     return;
   }
-
   if (data.selectionUnderstanding !== 'Yes') {
     alert('Please confirm that you understand the selection process.');
     return;
   }
 
-  const entries = Object.entries(recordings);
-
-  if (!entries.length) {
+  const keys = Object.keys(recordings);
+  if (!keys.length) {
     alert('Please record at least 1 script.');
     return;
   }
 
   const btn = document.getElementById('submitBtn');
   const msg = document.getElementById('message');
-
   btn.disabled = true;
+  msg.style.color = '';
+  msg.textContent = 'Finishing upload... Please wait. Do not close this page.';
 
-  // 1 ID per orang. Dipakai ulang kalau submit gagal lalu dicoba lagi.
-  if (!window.submissionId) {
-    window.submissionId = crypto.randomUUID
-      ? crypto.randomUUID()
-      : Date.now() + '-' + Math.random().toString(36).slice(2);
-  }
   window.uploadedKeys = window.uploadedKeys || new Set();
 
-  try {
-    for (let i = 0; i < entries.length; i++) {
-      const [key, item] = entries[i];
+  // Antrekan yang belum terkirim, lalu tunggu antrean selesai
+  keys.forEach(k => {
+    if (!window.uploadedKeys.has(k)) queueUpload(k);
+  });
+  await uploadChain;
 
-      if (window.uploadedKeys.has(key)) continue;
-
-      msg.style.color = '';
-      msg.textContent =
-        'Uploading recording ' + (i + 1) +
-        ' of ' + entries.length + '... Please wait.';
-
-      const payload = {
-        ...data,
-        submissionId: window.submissionId,
-        recordingIndex: i + 1,
-        totalRecordings: entries.length,
-        recordings: [{
-          category: item.category,
-          voiceTimbre: item.voiceTimbre,
-          mimeType: item.mimeType,
-          data: await toDataURL(item.blob)
-        }]
-      };
-
-      // Kirim langsung ke Google Apps Script (tanpa Netlify Function).
-      // Content-Type text/plain dipakai agar browser tidak mengirim preflight CORS.
-      const response = await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload),
-        redirect: 'follow'
-      });
-
-      let result;
-      try {
-        result = await response.json();
-      } catch (e) {
-        throw new Error('Respons server tidak valid. Pastikan Apps Script sudah di-deploy dengan akses Anyone.');
-      }
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.error || result.message || 'Upload failed'
-        );
-      }
-
-      window.uploadedKeys.add(key);
-    }
-
-    document.body.innerHTML = `
-      <div style="max-width:500px;margin:100px auto;padding:30px;text-align:center;font-family:Arial,sans-serif;">
-        <h1 style="color:#16a34a;">✓ Submission Successful!</h1>
-        <p>Thank you for submitting your application to SEMA.</p>
-        <p>Your information and voice recordings have been received successfully.</p>
-        <p>We appreciate your time and effort!</p>
-      </div>
-    `;
-
-  } catch (error) {
-    msg.textContent = 'Submission failed: ' + error.message;
+  const missing = keys.filter(k => !window.uploadedKeys.has(k));
+  if (missing.length) {
+    msg.textContent = 'Submission failed: ' + missing.length +
+      ' recording(s) could not be uploaded. Please check your connection and press Submit again.';
     msg.style.color = 'red';
     btn.disabled = false;
+    return;
   }
+
+  document.body.innerHTML = `
+    <div style="max-width:500px;margin:100px auto;padding:30px;text-align:center;font-family:Arial,sans-serif;">
+      <h1 style="color:#16a34a;">✓ Submission Successful!</h1>
+      <p>Thank you for submitting your application to SEMA.</p>
+      <p>Your information and voice recordings have been received successfully.</p>
+      <p>We appreciate your time and effort!</p>
+    </div>
+  `;
 }
 
 const translations = {
