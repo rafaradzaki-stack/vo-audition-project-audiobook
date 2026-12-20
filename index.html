@@ -545,7 +545,17 @@ async function startRecording(category, voiceTimbre, key) {
             vb.textContent = '✓ ' + voiceTimbre + ' – recorded (tap to open)';
             vb.style.background = '#dcfce7';
             const panel = vb.nextElementSibling;
-            if (panel) panel.style.display = 'none';
+            if (panel) {
+              // Beri jeda supaya talent sempat lihat keterangan, lalu tutup tanpa membuat layar melompat
+              setTimeout(() => {
+                const r = recorders[key];
+                if (r && r.state === 'recording') return;
+                const before = vb.getBoundingClientRect().top;
+                panel.style.display = 'none';
+                const after = vb.getBoundingClientRect().top;
+                window.scrollBy(0, after - before);
+              }, 1200);
+            }
           }
         }
       } catch (error) {
