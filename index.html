@@ -90,7 +90,7 @@ By submitting your recording and selecting Yes in the NDA consent section, you a
 
   <p>Tap a category, then a voice, then a script to open it. Tap again to close it.</p>
   <p>Record at least one script. You may choose any script, as many as you like. Audiobook is the category we need the most.</p>
-  <p>Record here, or upload an MP3, M4A or WAV file (max 10 MB each). Check your recordings before you press Submit.</p>
+  <p>Record here, or upload an MP3, M4A or WAV file (max 10 MB each). Recordings upload in the background while you continue. When you are done, press Submit Application at the bottom.</p>
   <div id="categories"></div>
 </div>
 <button class="submit" id="submitBtn" onclick="submitForm()">Submit Application</button><div id="recCount" class="status">Recordings ready: 0</div><div id="message" class="status"></div>
@@ -351,7 +351,7 @@ const $ = id => document.getElementById(id);
 const recordings = {};            // code -> {category, voice, take, blob, ext, sent}
 const SUBMISSION_ID = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
 let active = null;                // rekaman yang sedang berjalan
-let busy = false, finished = false, currentLang = '';
+let currentLang = '', submitting = false, finished = false, queue = Promise.resolve();
 
 const L = () => $('siteLanguage').value;
 const t = s => (translations[L()] || {})[s] || s;
@@ -437,7 +437,7 @@ function takeBlock(category, voice, take, text) {
 
   file.onchange = () => {
     const f = file.files[0]; file.value = '';
-    if (!f || busy) return;
+    if (!f) return;
     const ext = (f.name.split('.').pop() || '').toLowerCase();
     if (!['mp3', 'm4a', 'wav'].includes(ext)) return alert(t('Please choose an MP3, M4A or WAV file.'));
     if (f.size > MAX_UPLOAD_MB * 1024 * 1024) return alert(t('File is larger than 10 MB.'));
@@ -460,12 +460,14 @@ function saveRecording(code, data, ui) {
   ui.player.classList.remove('hidden');
   ui.del.disabled = false;
   ui.box.classList.add('done');
-  say(ui, 'Saved. It will be sent when you press Submit.');
+  data.ui = ui;
+  say(ui, 'Recorded.');
+  preUpload(code);
   updateCount();
 }
 
 function removeRecording(code, ui) {
-  if (busy || !recordings[code]) return;
+  if (!recordings[code]) return;
   URL.revokeObjectURL(recordings[code].url);
   delete recordings[code];
   ui.player.removeAttribute('src');
@@ -489,7 +491,6 @@ function updateCount() {
 
 /* ---------- rekam ---------- */
 async function startRecording(code, category, voice, take, ui) {
-  if (busy) return;
   if (active) return alert(t('Please stop the other recording first.'));
   active = { code };
   let stream;
@@ -547,7 +548,7 @@ function startMeter(stream, meter) {
   return () => { cancelAnimationFrame(frame); ctx.close(); meter.style.display = 'none'; };
 }
 
-/* MP3 mono 128 kbps (sekitar 1 MB per menit) */
+/* MP3 mono 96 kbps (sekitar 0,7 MB per menit) */
 async function toMp3(blob) {
   if (!window.lamejs) throw Error('MP3 encoder not loaded');
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -561,7 +562,7 @@ async function toMp3(blob) {
         pcm[i] += s * 32767;
       }
     }
-    const enc = new lamejs.Mp3Encoder(1, audio.sampleRate, 128), out = [];
+    const enc = new lamejs.Mp3Encoder(1, audio.sampleRate, 96), out = [];
     for (let i = 0; i < pcm.length; i += 1152) {
       const b = enc.encodeBuffer(pcm.subarray(i, i + 1152));
       if (b.length) out.push(b);
@@ -590,7 +591,7 @@ async function api(payload) {
     body: JSON.stringify(payload), redirect: 'follow'
   });
   const json = await res.json();
-  if (json.version !== 4) throw Error('Server script is not updated.');
+  if (json.version !== 5) throw Error('Server script is not updated.');
   if (!json.success) throw Error(json.error || 'Upload failed');
   return json;
 }
@@ -601,45 +602,69 @@ const toBase64 = blob => new Promise((ok, no) => {
   r.readAsDataURL(blob);
 });
 
-function lock(on) {
-  busy = on;
-  document.querySelectorAll('.container input, .container select, .container button')
-    .forEach(x => {
-      if (on) { x.dataset.was = x.disabled ? '1' : ''; x.disabled = true; }
-      else x.disabled = x.dataset.was === '1';
-    });
+function validate(d) {
+  if (['fullName','gender','age','residence','whatsapp','nda','selectionUnderstanding','paymentRate','language'].some(k => !d[k]))
+    return 'Please complete all required fields.';
+  if (d.whatsapp.replace(/\D/g, '').length < 8) return 'Please enter a valid WhatsApp number.';
+  if (d.nda !== 'Yes') return 'You must confirm that you have read and understood the NDA.';
+  if (d.selectionUnderstanding !== 'Yes') return 'Please confirm that you understand the selection process.';
 }
 
+/* Upload di belakang begitu rekaman selesai (hanya kalau data diri lengkap & NDA = Yes) */
+function preUpload(code) {
+  const r = recordings[code];
+  if (!r || r.sent || r.queued || validate(getFormData())) return;
+  r.queued = true;
+  queue = queue.then(async () => {
+    if (recordings[code] !== r) return; // sudah dihapus / direkam ulang
+    const d = getFormData();
+    try {
+      say(r.ui, 'Uploading in background...');
+      await api({ action: 'upload', submissionId: SUBMISSION_ID, ...d, category: r.category, voiceTimbre: r.voice,
+        take: r.take, uid: r.uid, fileName: fileName(r, d), mimeType: r.blob.type, data: await toBase64(r.blob) });
+      r.sent = true;
+      if (recordings[code] === r) say(r.ui, '✓ Ready. Press Submit Application when you are done.');
+    } catch (e) {
+      console.warn(e);
+      if (recordings[code] === r) say(r.ui, 'Recorded. It will be uploaded when you press Submit.');
+    }
+    r.queued = false;
+  });
+}
+// data diri baru dilengkapi setelah merekam
+document.querySelector('.container').addEventListener('change', e => {
+  if (e.target.matches('input:not([type=file]), select') && !submitting) Object.keys(recordings).forEach(preUpload);
+});
+
+const lockPage = on => document.querySelectorAll('.container input, .container select, .container button')
+  .forEach(x => {
+    if (on) { x.dataset.was = x.disabled ? '1' : ''; x.disabled = true; }
+    else x.disabled = x.dataset.was === '1';
+  });
+
 async function submitForm() {
-  if (busy || finished) return;
-  const d = getFormData();
-  if (['fullName','gender','accent','age','residence','whatsapp','nda','selectionUnderstanding','paymentRate','language'].some(k => !d[k]))
-    return alert(t('Please complete all required fields.'));
-  if (d.whatsapp.replace(/\D/g, '').length < 8) return alert(t('Please enter a valid WhatsApp number.'));
-  if (d.nda !== 'Yes') return alert(t('You must confirm that you have read and understood the NDA.'));
-  if (d.selectionUnderstanding !== 'Yes') return alert(t('Please confirm that you understand the selection process.'));
+  if (submitting || finished) return;
+  const d = getFormData(), problem = validate(d);
+  if (problem) return alert(t(problem));
   if (active) return alert(t('Please stop the recording first.'));
   const codes = Object.keys(recordings);
   if (!codes.length) return alert(t('Please record at least 1 script.'));
-  if (!confirm(t('Send your recordings now?'))) return;
-
   const msg = $('message');
-  lock(true);
+  submitting = true;
+  lockPage(true);
   msg.style.color = '';
+  msg.textContent = t('Uploading... do not close this page.');
   try {
-    msg.textContent = t('Checking...');
-    await api({ action: 'check', whatsapp: d.whatsapp });
-    for (let i = 0; i < codes.length; i++) {
-      const r = recordings[codes[i]];
-      msg.textContent = t('Uploading... do not close this page.') + ' ' + (i + 1) + '/' + codes.length;
-      await api({ action: 'upload', submissionId: SUBMISSION_ID, ...d, code: codes[i], uid: r.uid, category: r.category, voiceTimbre: r.voice,
-        take: r.take, fileName: fileName(r, d), mimeType: r.blob.type, data: await toBase64(r.blob) });
-    }
-    await api({ action: 'finish', submissionId: SUBMISSION_ID, ids: codes.map(c => recordings[c].uid) });
+    codes.forEach(preUpload); // yang belum terkirim / gagal tadi
+    await queue;
+    if (codes.some(c => !recordings[c].sent)) throw Error('Upload failed');
+    await api({ action: 'finish', submissionId: SUBMISSION_ID, ...d,
+      files: codes.map(c => ({ uid: recordings[c].uid, fileName: fileName(recordings[c], d) })) });
     finished = true;
     done('✓ Submission Successful!', 'Your information and voice recordings have been received successfully.');
   } catch (e) {
-    lock(false);
+    submitting = false;
+    lockPage(false);
     msg.style.color = '#b91c1c';
     msg.textContent = t('Submission failed. Check your connection and press Submit again.') + ' (' + e.message + ')';
   }
@@ -795,10 +820,23 @@ const translations = {
 };
 
 (function () {
-  const keys = ["VO Audition Project – Audiobook","Accent *","Example: Northern, Johor, Sabah","Tap a category, then a voice, then a script to open it. Tap again to close it.","Record at least one script. You may choose any script, as many as you like. Audiobook is the category we need the most.","Record here, or upload an MP3, M4A or WAV file (max 10 MB each). Check your recordings before you press Submit.","Script","Record","Upload file","Saved. It will be sent when you press Submit.","Recordings ready:","Processing audio...","No audio captured. Please record again.","File is larger than 10 MB.","Please choose an MP3, M4A or WAV file.","Please stop the other recording first.","Please stop the recording first.","Microphone access failed. Allow the microphone or use Upload file.","Changing the language will delete your recordings. Continue?","Please complete all required fields.","Please enter a valid WhatsApp number.","You must confirm that you have read and understood the NDA.","Please confirm that you understand the selection process.","Please record at least 1 script.","Send your recordings now?","Checking...","Uploading... do not close this page.","Submission failed. Check your connection and press Submit again.","WhatsApp Number *","Client Selection:","If the client selects you, then we will contact you through WhatsApp. If you are not selected, you will not receive a notification.","Review Timeline:"];
-  const ms = ["Projek Uji Bakat Suara – Buku Audio","Loghat *","Contoh: Utara, Johor, Sabah","Tekan kategori, kemudian suara, kemudian skrip untuk membukanya. Tekan sekali lagi untuk menutup.","Rakam sekurang-kurangnya satu skrip. Anda boleh pilih mana-mana skrip, sebanyak yang anda mahu. Buku audio ialah kategori yang paling kami perlukan.","Rakam di sini, atau muat naik fail MP3, M4A atau WAV (maksimum 10 MB setiap satu). Semak rakaman sebelum menekan Hantar.","Skrip","Rakam","Muat naik fail","Disimpan. Akan dihantar apabila anda menekan Hantar.","Rakaman sedia:","Sedang memproses audio...","Tiada audio dirakam. Sila rakam semula.","Fail melebihi 10 MB.","Sila pilih fail MP3, M4A atau WAV.","Sila hentikan rakaman yang satu lagi dahulu.","Sila hentikan rakaman dahulu.","Akses mikrofon gagal. Benarkan mikrofon atau gunakan Muat naik fail.","Menukar bahasa akan memadam rakaman anda. Teruskan?","Sila lengkapkan semua ruangan wajib.","Sila masukkan nombor WhatsApp yang sah.","Anda mesti mengesahkan bahawa anda telah membaca dan memahami NDA.","Sila sahkan bahawa anda memahami proses pemilihan.","Sila rakam sekurang-kurangnya 1 skrip.","Hantar rakaman anda sekarang?","Sedang menyemak...","Sedang memuat naik... jangan tutup halaman ini.","Penghantaran gagal. Semak sambungan dan tekan Hantar semula.","Nombor WhatsApp *","Pemilihan Pelanggan:","Jika pelanggan memilih anda, kami akan menghubungi anda melalui WhatsApp. Jika anda tidak terpilih, anda tidak akan menerima pemberitahuan.","Tempoh Semakan:"];
-  const vi = ["Dự án thử giọng – Sách nói","Giọng vùng miền *","Ví dụ: miền Bắc, miền Trung, miền Nam","Nhấn vào danh mục, rồi giọng đọc, rồi kịch bản để mở. Nhấn lần nữa để đóng.","Hãy ghi âm ít nhất một kịch bản. Bạn có thể chọn bất kỳ kịch bản nào, số lượng tùy ý. Sách nói là danh mục chúng tôi cần nhất.","Ghi âm tại đây hoặc tải lên tệp MP3, M4A hoặc WAV (tối đa 10 MB mỗi tệp). Hãy kiểm tra bản ghi âm trước khi nhấn Gửi.","Kịch bản","Ghi âm","Tải tệp lên","Đã lưu. Bản ghi sẽ được gửi khi bạn nhấn Gửi.","Số bản ghi sẵn sàng:","Đang xử lý âm thanh...","Không thu được âm thanh. Vui lòng ghi lại.","Tệp lớn hơn 10 MB.","Vui lòng chọn tệp MP3, M4A hoặc WAV.","Vui lòng dừng bản ghi âm kia trước.","Vui lòng dừng ghi âm trước.","Không truy cập được micrô. Hãy cho phép micrô hoặc dùng Tải tệp lên.","Đổi ngôn ngữ sẽ xóa các bản ghi âm. Tiếp tục?","Vui lòng điền đầy đủ các mục bắt buộc.","Vui lòng nhập số WhatsApp hợp lệ.","Bạn phải xác nhận đã đọc và hiểu NDA.","Vui lòng xác nhận bạn đã hiểu quy trình tuyển chọn.","Vui lòng ghi âm ít nhất 1 kịch bản.","Gửi bản ghi âm ngay?","Đang kiểm tra...","Đang tải lên... đừng đóng trang này.","Gửi không thành công. Kiểm tra kết nối và nhấn Gửi lại.","Số WhatsApp *","Lựa chọn của khách hàng:","Nếu khách hàng chọn bạn, chúng tôi sẽ liên hệ qua WhatsApp. Nếu không được chọn, bạn sẽ không nhận được thông báo.","Thời gian đánh giá:"];
+  const keys = ["VO Audition Project – Audiobook","Accent *","Example: Northern, Johor, Sabah","Tap a category, then a voice, then a script to open it. Tap again to close it.","Record at least one script. You may choose any script, as many as you like. Audiobook is the category we need the most.","Record here, or upload an MP3, M4A or WAV file (max 10 MB each). Recordings upload in the background while you continue. When you are done, press Submit Application at the bottom.","Script","Record","Upload file","Saved. It will be sent when you press Submit.","Recordings ready:","Processing audio...","No audio captured. Please record again.","File is larger than 10 MB.","Please choose an MP3, M4A or WAV file.","Please stop the other recording first.","Please stop the recording first.","Microphone access failed. Allow the microphone or use Upload file.","Changing the language will delete your recordings. Continue?","Please complete all required fields.","Please enter a valid WhatsApp number.","You must confirm that you have read and understood the NDA.","Please confirm that you understand the selection process.","Please record at least 1 script.","Send your recordings now?","Checking...","Uploading... do not close this page.","Submission failed. Check your connection and press Submit again.","WhatsApp Number *","Client Selection:","If the client selects you, then we will contact you through WhatsApp. If you are not selected, you will not receive a notification.","Review Timeline:"];
+  const ms = ["Projek Uji Bakat Suara – Buku Audio","Loghat *","Contoh: Utara, Johor, Sabah","Tekan kategori, kemudian suara, kemudian skrip untuk membukanya. Tekan sekali lagi untuk menutup.","Rakam sekurang-kurangnya satu skrip. Anda boleh pilih mana-mana skrip, sebanyak yang anda mahu. Buku audio ialah kategori yang paling kami perlukan.","Rakam di sini, atau muat naik fail MP3, M4A atau WAV (maksimum 10 MB setiap satu). Rakaman dimuat naik di latar belakang sementara anda meneruskan. Apabila selesai, tekan Hantar Permohonan di bahagian bawah.","Skrip","Rakam","Muat naik fail","Disimpan. Akan dihantar apabila anda menekan Hantar.","Rakaman sedia:","Sedang memproses audio...","Tiada audio dirakam. Sila rakam semula.","Fail melebihi 10 MB.","Sila pilih fail MP3, M4A atau WAV.","Sila hentikan rakaman yang satu lagi dahulu.","Sila hentikan rakaman dahulu.","Akses mikrofon gagal. Benarkan mikrofon atau gunakan Muat naik fail.","Menukar bahasa akan memadam rakaman anda. Teruskan?","Sila lengkapkan semua ruangan wajib.","Sila masukkan nombor WhatsApp yang sah.","Anda mesti mengesahkan bahawa anda telah membaca dan memahami NDA.","Sila sahkan bahawa anda memahami proses pemilihan.","Sila rakam sekurang-kurangnya 1 skrip.","Hantar rakaman anda sekarang?","Sedang menyemak...","Sedang memuat naik... jangan tutup halaman ini.","Penghantaran gagal. Semak sambungan dan tekan Hantar semula.","Nombor WhatsApp *","Pemilihan Pelanggan:","Jika pelanggan memilih anda, kami akan menghubungi anda melalui WhatsApp. Jika anda tidak terpilih, anda tidak akan menerima pemberitahuan.","Tempoh Semakan:"];
+  const vi = ["Dự án thử giọng – Sách nói","Giọng vùng miền *","Ví dụ: miền Bắc, miền Trung, miền Nam","Nhấn vào danh mục, rồi giọng đọc, rồi kịch bản để mở. Nhấn lần nữa để đóng.","Hãy ghi âm ít nhất một kịch bản. Bạn có thể chọn bất kỳ kịch bản nào, số lượng tùy ý. Sách nói là danh mục chúng tôi cần nhất.","Ghi âm tại đây hoặc tải lên tệp MP3, M4A hoặc WAV (tối đa 10 MB mỗi tệp). Bản ghi được tải lên ngầm trong khi bạn tiếp tục. Khi xong, hãy nhấn Gửi hồ sơ ở cuối trang.","Kịch bản","Ghi âm","Tải tệp lên","Đã lưu. Bản ghi sẽ được gửi khi bạn nhấn Gửi.","Số bản ghi sẵn sàng:","Đang xử lý âm thanh...","Không thu được âm thanh. Vui lòng ghi lại.","Tệp lớn hơn 10 MB.","Vui lòng chọn tệp MP3, M4A hoặc WAV.","Vui lòng dừng bản ghi âm kia trước.","Vui lòng dừng ghi âm trước.","Không truy cập được micrô. Hãy cho phép micrô hoặc dùng Tải tệp lên.","Đổi ngôn ngữ sẽ xóa các bản ghi âm. Tiếp tục?","Vui lòng điền đầy đủ các mục bắt buộc.","Vui lòng nhập số WhatsApp hợp lệ.","Bạn phải xác nhận đã đọc và hiểu NDA.","Vui lòng xác nhận bạn đã hiểu quy trình tuyển chọn.","Vui lòng ghi âm ít nhất 1 kịch bản.","Gửi bản ghi âm ngay?","Đang kiểm tra...","Đang tải lên... đừng đóng trang này.","Gửi không thành công. Kiểm tra kết nối và nhấn Gửi lại.","Số WhatsApp *","Lựa chọn của khách hàng:","Nếu khách hàng chọn bạn, chúng tôi sẽ liên hệ qua WhatsApp. Nếu không được chọn, bạn sẽ không nhận được thông báo.","Thời gian đánh giá:"];
   keys.forEach((k, i) => { translations.ms[k] = ms[i]; translations.vi[k] = vi[i]; });
+  Object.entries({
+    "Recorded.": ["Sudah dirakam.", "Đã ghi âm."],
+    "Uploading in background...": ["Memuat naik di latar belakang...", "Đang tải lên ngầm..."],
+    "✓ Ready. Press Submit Application when you are done.": ["✓ Sedia. Tekan Hantar Permohonan apabila selesai.", "✓ Sẵn sàng. Nhấn Gửi hồ sơ khi bạn xong."],
+    "Recorded. It will be uploaded when you press Submit.": ["Sudah dirakam. Akan dimuat naik apabila anda menekan Hantar.", "Đã ghi âm. Sẽ được tải lên khi bạn nhấn Gửi."],
+    "Recorded. Listen, then press Submit.": ["Sudah dirakam. Dengar, kemudian tekan Hantar.", "Đã ghi âm. Nghe lại rồi nhấn Gửi."],
+    "Waiting to send...": ["Menunggu untuk dihantar...", "Đang chờ gửi..."],
+    "Sending...": ["Sedang menghantar...", "Đang gửi..."],
+    "✓ Sent": ["✓ Dihantar", "✓ Đã gửi"],
+    "Failed to send. Press Submit again.": ["Gagal dihantar. Tekan Hantar semula.", "Gửi không thành công. Nhấn Gửi lại."],
+    "Sent:": ["Dihantar:", "Đã gửi:"],
+    "Not sent yet:": ["Belum dihantar:", "Chưa gửi:"]
+  }).forEach(([k, v]) => { translations.ms[k] = v[0]; translations.vi[k] = v[1]; });
 })();
 
 const originalTexts = new WeakMap();
