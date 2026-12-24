@@ -5,27 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VO Audition Project - Audiobook</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:18px;background:#f4f5f7;color:#222;font-family:Arial,sans-serif}.container{max-width:720px;margin:18px auto;background:#fff;padding:26px;border-radius:14px;box-shadow:0 3px 15px #0001}h1{font-size:25px;margin-top:0}h2{font-size:19px;margin-top:28px}p{line-height:1.6;color:#555}label{display:block;font-weight:bold;margin:16px 0 7px}input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;font-size:15px;background:#fff}button{padding:11px 16px;border:0;border-radius:7px;cursor:pointer;font-size:14px;margin:5px 4px 5px 0}button:disabled{opacity:.45;cursor:not-allowed}.primary,.submit{background:#202d50;color:#fff}.secondary{background:#e9edf4;color:#222}.danger{background:#ffe7e7;color:#a40000}.category{border:1px solid #ddd;border-radius:10px;padding:16px;margin:12px 0}.script{display:none;margin-top:14px;padding:14px;background:#f6f7fa;border-radius:8px;line-height:1.8;white-space:pre-wrap}.status{margin-top:10px;font-size:14px;color:#555}.notice{padding:13px;background:#f1f4fa;border-radius:8px;font-size:14px;line-height:1.6}.submit{width:100%;margin-top:25px;padding:15px;font-weight:bold;font-size:16px}.hidden{display:none}a{color:#254b9b}@media(max-width:600px){body{padding:8px}.container{padding:18px;margin:8px auto}}
-.visualizer{margin:15px 0;padding:18px;background:linear-gradient(145deg,#111c32,#1c2c49);border-radius:14px}
-.visualizer-top{display:flex;justify-content:space-between;color:#cbd5e1;font-size:11px;letter-spacing:1px;margin-bottom:15px}
-.visualizer canvas{width:100%;height:45px;display:block}
-.visualizer-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.volume-number{font-size:25px;color:white;font-weight:bold}
-.volume-badge{font-size:12px;padding:8px 12px;border-radius:8px;background:#173c35;color:#4ade80}
-.volume-track{height:5px;background:#334155;border-radius:10px;margin-top:12px;overflow:hidden}
-.volume-fill{height:100%;width:0;background:#60a5fa;transition:width .1s}
-#categories{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
-#categories>.category{min-width:0;margin:0}
-#categories>.category>button{width:100%;text-align:left}
-.voice-box{border:1px solid #e2e5ec;border-radius:8px;padding:10px;margin-top:10px;background:#fff}
-.voice-box>button{width:100%;text-align:left;margin:0}
-.script-panel{margin-top:10px}
-.script-text{margin:0 0 6px;padding:14px;background:#f6f7fa;border-radius:8px;line-height:1.8;white-space:pre-wrap;color:#222}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:#f3f4f8;color:#1f2433;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:15px}
+.topbar{max-width:720px;margin:0 auto;text-align:right}.topbar select{width:auto}
+.container{max-width:720px;margin:12px auto;background:#fff;padding:24px;border-radius:16px;box-shadow:0 4px 20px #1f24330f}
+h1{font-size:24px;margin-top:0}h2{font-size:18px;margin-top:30px}p{line-height:1.6;color:#4b5266}a{color:#254b9b}
+label{display:block;font-weight:600;margin:14px 0 6px}input,select{width:100%;padding:11px;border:1px solid #cfd4e0;border-radius:8px;font-size:15px;background:#fff}
+.notice{padding:14px;background:#f1f4fa;border-radius:10px;font-size:14px;line-height:1.6}.hidden{display:none!important}
+details{border:1px solid #e1e4ec;border-radius:10px;margin-top:10px;background:#fff}
+summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:600;display:flex;align-items:center;gap:8px}summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:#7b8296}details[open]>summary::before{content:"▾"}
+.badge{margin-left:auto;color:#15803d;font-size:13px;white-space:nowrap}
+.cat>summary{background:#202d50;color:#fff;border-radius:9px}.cat>summary::before{color:#fff}.cat>summary .badge{color:#86efac}
+.cat[open]{padding:0 10px 10px}.cat[open]>summary{margin:0 -10px;border-radius:9px 9px 0 0}
+.voice{background:#f7f8fb}.voice[open]{padding:0 10px 10px}.voice[open]>summary{margin:0 -10px}
+.take[open]{padding:0 12px 12px}.take[open]>summary{margin:0 -12px}.take.done{border-color:#86efac;background:#f4fdf6}
+.script-text{padding:14px;background:#f6f7fa;border-radius:8px;line-height:1.8;white-space:pre-line}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{padding:11px 16px;border:0;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}button:disabled{opacity:.4;cursor:not-allowed}
+.primary,.submit{background:#202d50;color:#fff}.secondary{background:#e9edf4;color:#1f2433}.danger{background:#fde8e8;color:#a40000}
+.meter{display:none;height:8px;background:#e5e7eb;border-radius:8px;margin-top:10px;overflow:hidden}.meter div{height:100%;width:0}
+.status{margin-top:8px;font-size:14px;color:#4b5266}audio{width:100%;margin-top:8px}
+.submit{width:100%;margin-top:26px;padding:15px;font-size:16px}
+.done-page{text-align:center;margin-top:80px}.done-page h1{color:#15803d}
+@media(max-width:600px){body{padding:8px}.container{padding:16px}}
 </style>
 </head>
 <body>
 
-<div style="text-align:right; padding:15px;">
+<div class="topbar">
   <select id="siteLanguage" onchange="translatePage()">
     <option value="en">English</option>
     <option value="vi">Tiếng Việt</option>
@@ -41,7 +48,7 @@
 By submitting your recording and selecting Yes in the NDA consent section, you agree to the NDA terms and allow us to forward your recording to the client for review. If you select No, your recording will not be shared with the client. If you're selected by the client, we'll contact you through your registered WhatsApp number. Please make sure to provide an active number that we can reach you at. Thank you, and we look forward to hearing your voice 😊<br><br><a href="https://docs.google.com/document/d/1lY7E-SV1v3RMg1P6NJ2GoLg33C4SBffxmWPY7QyHd1g/edit?tab=t.0" target="_blank" rel="noopener">Read Casting Details</a> &nbsp;|&nbsp; <a href="https://drive.google.com/drive/u/1/folders/16Hydf4RMc1IGHf_i48CuIUpxOJMvTqDm" target="_blank" rel="noopener">Read NDA</a></div>
 <h2>1. Personal Information</h2>
 <label>Full Name *</label><input id="fullName" required placeholder="Enter your full name">
-<label>Gender *</label><select id="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select>
+<label>Gender *</label><select id="gender"><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select>
 <label>Age *</label><input id="age" type="number" min="1" max="100" placeholder="Enter your age">
 <label>Place of Residence *</label><input id="residence" placeholder="Example: Kuala Lumpur">
 <label>WhatsApp Number *</label><input id="whatsapp" placeholder="Example: wa.me/60123456789">
@@ -81,801 +88,573 @@ By submitting your recording and selecting Yes in the NDA consent section, you a
     <p>Give it your best effort and let your voice shine! This could be the beginning of a great opportunity for you. We look forward to hearing your best performance!</p>
   </div>
 
-  <p>Select a script category below. The script will appear after you click the category.</p>
-  <p>You only need to record at least one script in total. You are free to choose any script from any category or from the Voice/Timbre section. If there are multiple scripts available, you can choose one or more of them. There is no limit on the number of recordings you can submit. Currently, Audiobook is the category we need the most, so you are welcome to choose it!</p>
+  <p>Tap a category, then a voice, then a script to open it. Tap again to close it.</p>
+  <p>Record at least one script. You may choose any script, as many as you like. Audiobook is the category we need the most.</p>
+  <p>Record here, or upload an MP3, M4A or WAV file (max 10 MB each). Check your recordings before you press Submit.</p>
   <div id="categories"></div>
 </div>
 <button class="submit" id="submitBtn" onclick="submitForm()">Submit Application</button><div id="recCount" class="status">Recordings ready: 0</div><div id="message" class="status"></div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
 <script>
-
-const scripts={
-Malay: {
+/* Tiap naskah = satu item di dalam array. Edit teks di sini. */
+const scripts = {
+ "Malay": {
   "Audiobook": {
-    "General Narrator": "Angin malam bertiup lembut melalui celah-celah bunga, menghakis kelembutan\nhari-hari yang telah berlalu. Perasaan cinta yang selama ini tersembunyi dan lama terpendam di\ndalam hatinya hancur sepenuhnya di bawah belenggu kesombongan dan prasangka. Berdiri dalam\ndinginnya malam, Elizabeth merenung lelaki angkuh di hadapannya. Kelembutan di matanya\nsemakin lama semakin pudar, sehingga yang tersisa hanyalah sikap dingin dan tidak peduli serta\nkesedihan yang dipendam.",
-    "Epic Narrator": "Sebelum fajar menyingsing, kawasan padang ais di utara sudah pun\nberjaga diiringi dentuman gendang perang. Gunung-ganang di kaki langit kelihatan seperti\nbinatang purba yang sedang mengendap, manakala sepuluh ribu obor menerangi tembok-tembok\nlama, seolah-olah bintang telah jatuh ke bumi. Penunggang naga membelah awan, sayap mereka\nmembayangi seluruh lembah.",
-    "Character Monologue": "“Jaga mana saya!” jerit si tank. “Saya dah tak mampu menahan\nmereka lebih lama lagi!” “Raksasa celaka itu sangat berbahaya! Lena, cepat bantu saya keluar\ndaripada situasi ini!” tambah si tank. “Kita mesti keluar dari perangkap ini secepat mungkin, kalau\ntidak, kita semua akan terperangkap di neraka selama-lamanya!”"
+   "General Narrator": [
+    "Angin malam bertiup lembut melalui celah-celah bunga, menghakis kelembutan hari-hari yang telah berlalu. Perasaan cinta yang selama ini tersembunyi dan lama terpendam di dalam hatinya hancur sepenuhnya di bawah belenggu kesombongan dan prasangka. Berdiri dalam dinginnya malam, Elizabeth merenung lelaki angkuh di hadapannya. Kelembutan di matanya semakin lama semakin pudar, sehingga yang tersisa hanyalah sikap dingin dan tidak peduli serta kesedihan yang dipendam."
+   ],
+   "Epic Narrator": [
+    "Sebelum fajar menyingsing, kawasan padang ais di utara sudah pun berjaga diiringi dentuman gendang perang. Gunung-ganang di kaki langit kelihatan seperti binatang purba yang sedang mengendap, manakala sepuluh ribu obor menerangi tembok-tembok lama, seolah-olah bintang telah jatuh ke bumi. Penunggang naga membelah awan, sayap mereka membayangi seluruh lembah."
+   ],
+   "Character Monologue": [
+    "“Jaga mana saya!” jerit si tank. “Saya dah tak mampu menahan mereka lebih lama lagi!” “Raksasa celaka itu sangat berbahaya! Lena, cepat bantu saya keluar daripada situasi ini!” tambah si tank. “Kita mesti keluar dari perangkap ini secepat mungkin, kalau tidak, kita semua akan terperangkap di neraka selama-lamanya!”"
+   ]
   },
   "Freetalk": {
-    "Positive Friend": "A. Rakan yang Positif\nscript Dialog — Rakan yang Positif \n\n1. \n“Kedengarannya macam banyak perkara yang berlaku\nkepada anda minggu ini. Tetapi apa yang baru sahaja anda ceritakan tentang xxxx itu memang\nmenarik. Jadi, bagaimana keadaan orang itu, xxxx?” \n\n2.\n “Anda nampak sedikit lebih relaks berbanding\nminggu lepas. Adakah xxxx akhirnya sudah selesai? Kalau anda tidak keberatan, ceritakan kepada\nsaya apa yang berlaku sejak beberapa hari kebelakangan ini. Saya pun kebelakangan ini sedang\ncuba menyesuaikan diri dengan xxxx. Ada beberapa kali saya hampir mahu berputus asa, tetapi\nkemudian saya sedar bahawa jika kita selesaikan bahagian xxxx yang paling menyusahkan terlebih\ndahulu, semuanya akan menjadi lebih mudah. Bagaimana pula dengan anda? Apakah satu perkara\nyang paling anda ingin selesaikan terlebih dahulu?” \n\n3.\n“Adakah ada sesuatu yang sangat berkesan\ndalam ingatan anda minggu ini? Tak semestinya sesuatu yang besar. Mungkin seperti menikmati\nmakanan yang sangat sedap, urusan kerja berjalan lancar, atau sesuatu perkara kecil berkaitan\ndengan xxxx. Perkara yang paling menggembirakan saya minggu ini ialah xxxx. Walaupun\nprosesnya agak di luar jangkaan, hasilnya ternyata cukup baik. Adakah anda mengalami detik\nseperti itu baru-baru ini? Dan untuk minggu depan, apakah yang anda harapkan berkaitan dengan\nxxxx?”",
-    "Enthusiastic Friend": "script Dialog — Rakan yang Bersemangat \n\n1. \n“Rupanya lebih ramai orang datang ke acara ini\ndaripada yang saya jangkakan. Anda datang ke sini kerana xxxx juga? Tadi saya melihat-lihat di\nsekeliling, dan nampaknya ramai orang berminat dengan xxxx. Sebelum ini saya hanya tahu sedikit\ntentangnya, jadi saya agak ingin tahu untuk mendengar pendapat orang lain. Pernahkah anda\nmenghadiri acara seperti ini sebelum ini?” \n\n2. \n“Nampaknya bas masih perlu menunggu sebentar lagi.\nAnda juga menuju ke xxxx? Tadi saya melihat laluan perjalanan, dan rupanya kawasan itu telah\nbanyak berubah kebelakangan ini. Kali terakhir saya ke sana adalah kerana xxxx. Adakah anda biasa\ndengan kawasan itu? Kalau kita menuju ke arah yang sama, kita boleh saling mencadangkan\nbeberapa tempat menarik.” \n\n3. \n“Apa yang anda pesan nampak sangat sedap. Adakah itu xxxx yang\nada dalam menu di sini? Ini kali pertama saya datang ke tempat ini. Sebenarnya, saya mengambil\nmasa agak lama untuk menentukan apa yang hendak dipesan. Biasanya saya lebih suka xxxx, tetapi\nsekali-sekala saya suka mencuba sesuatu yang baharu. Adakah anda selalu datang ke sini, atau anda\njuga kebetulan singgah seperti saya? Kalau anda perlu mencadangkan satu produk dalam kategori\nxxxx, yang manakah akan anda pilih?”",
-    "High-IQ High-Achieving Student": "script Dialog — Pelajar Berprestasi Tinggi dan Mempunyai Kecerdasan Tinggi \n\n1. “Jangan tergesa-gesa untuk melihat jawapan. Mari kita pecahkan xxxx dahulu. Apakah perkara yang paling\nanda pasti tentang sekarang, dan bahagian mana yang sebenarnya anda sedang hadapi masalah?\nSaya akan pecahkan masalah ini kepada beberapa soalan yang lebih kecil dahulu, kemudian kita boleh gunakan xxxx sebagai script yang mudah. Cuba fikirkan: jika salah satu syarat, xxxx,\nberubah, adakah kesimpulan sebelumnya, xxxx, masih boleh diterima? Jika kita ikuti soalan-soalan\nini satu demi satu, hubungan utama mungkin akan menjadi lebih jelas.” \n\n2. “Konsep ini agak\nmengelirukan kerana ia mencampurkan xxxx dan xxxx bersama-sama. Mari kita takrifkan setiap\nsatu dahulu, kemudian lihat pada bahagian di mana kedua-duanya saling berkaitan. Anda tak perlu\nmemberikan jawapan lengkap terus. Cuba pilih script yang paling mudah untuk kita semak. Jika\nscript itu betul, kita boleh kembangkan kepada skop yang lebih luas. Jika tidak, kita boleh kembali\ndan periksa premis mana yang menyebabkan masalah. Pada pendapat anda, yang mana satu patut\nkita semak dahulu?” \n\n3. “Saya rasa saya sudah memahami cara anda berfikir sekarang. Bukan anda\ntidak boleh menyelesaikannya; anda sebenarnya menganggap xxxx sebagai satu premis yang masih\nbelum dibuktikan. Kita boleh gambarkan hubungan antara syarat-syarat tersebut, kemudian\ngunakan xxxx sebagai script balas untuk mengujinya. Cuba fikirkan: jika kita membuang premis ini,\napakah yang akan berubah pada kesimpulannya? Setelah anda menyelesaikan langkah kecil ini, kita\nboleh rumuskan satu kaedah penilaian yang boleh anda gunakan juga apabila menghadapi masalah\nyang serupa pada masa akan datang.”",
-    "Cheerful and Relaxed Male College Student": "script Dialog — Pelajar Lelaki Kolej yang Ceria dan Santai \n\n1. \n“Awak ambil xxxx semester ini? Saya\nbaru sahaja habis beberapa sesi pertama. Sebenarnya, subjek ini lebih berguna daripada yang saya\njangkakan, walaupun tugasan pun agak banyak. Kumpulan kami kebelakangan ini sedang buat\nxxxx, dan kami mengambil sedikit masa untuk menyesuaikan pembahagian tugas. Bila memilih\nsubjek, awak lebih mementingkan minat, cara profesor mengajar, atau sejauh mana subjek itu\nberguna untuk latihan industri nanti? Saya pun sedang cuba menyusun semula jadual saya, jadi saya\ningin dengar pengalaman awak.” \n\n2. \n“Organisasi kami kebelakangan ini sedang membuat persiapan\nuntuk xxxx. Pada mulanya, saya cuma datang untuk membantu, tetapi entah macam mana,\nakhirnya saya dapat agak banyak tugasan. Walaupun begitu, buat semua ini bersama kawan-kawan\nsebenarnya agak menyeronokkan. Kalau awak menyertai organisasi, awak lebih suka xxxx atau\nxxxx? Saya baru sedar bahawa kedua-dua jawatan ini sebenarnya memberikan pengalaman yang\nsangat berbeza. Kalau awak diberi peluang untuk memilih semula, awak masih mahu menyertai\norganisasi yang awak sertai sekarang?” \n\n3. \n“Saya baru-baru ini mula berlatih xxxx secara berkala.\nPada mulanya, stamina saya tak begitu baik, tetapi sekarang saya sudah mula mendapat rentak.\nDalam masa yang sama, saya sedang membuat persediaan untuk latihan industri dalam bidang\nxxxx. Menariknya, bersenam sebenarnya membantu saya sedikit sebanyak untuk berehat daripada\nsemua permohonan kerja dan persediaan temu duga. Bagaimana pula dengan awak? Biasanya\nmacam mana awak menguruskan xxxx, bersenam, dan xxxx? Pernah tak awak cuba rutin yang awak\nrasa sangat berkesan?”"
+   "Positive Friend": [
+    "“Kedengarannya macam banyak perkara yang berlaku kepada anda minggu ini. Tetapi apa yang baru sahaja anda ceritakan tentang xxxx itu memang menarik. Jadi, bagaimana keadaan orang itu, xxxx?”",
+    "“Anda nampak sedikit lebih relaks berbanding minggu lepas. Adakah xxxx akhirnya sudah selesai? Kalau anda tidak keberatan, ceritakan kepada saya apa yang berlaku sejak beberapa hari kebelakangan ini. Saya pun kebelakangan ini sedang cuba menyesuaikan diri dengan xxxx. Ada beberapa kali saya hampir mahu berputus asa, tetapi kemudian saya sedar bahawa jika kita selesaikan bahagian xxxx yang paling menyusahkan terlebih dahulu, semuanya akan menjadi lebih mudah. Bagaimana pula dengan anda? Apakah satu perkara yang paling anda ingin selesaikan terlebih dahulu?”",
+    "“Adakah ada sesuatu yang sangat berkesan dalam ingatan anda minggu ini? Tak semestinya sesuatu yang besar. Mungkin seperti menikmati makanan yang sangat sedap, urusan kerja berjalan lancar, atau sesuatu perkara kecil berkaitan dengan xxxx. Perkara yang paling menggembirakan saya minggu ini ialah xxxx. Walaupun prosesnya agak di luar jangkaan, hasilnya ternyata cukup baik. Adakah anda mengalami detik seperti itu baru-baru ini? Dan untuk minggu depan, apakah yang anda harapkan berkaitan dengan xxxx?”"
+   ],
+   "Enthusiastic Friend": [
+    "“Rupanya lebih ramai orang datang ke acara ini daripada yang saya jangkakan. Anda datang ke sini kerana xxxx juga? Tadi saya melihat-lihat di sekeliling, dan nampaknya ramai orang berminat dengan xxxx. Sebelum ini saya hanya tahu sedikit tentangnya, jadi saya agak ingin tahu untuk mendengar pendapat orang lain. Pernahkah anda menghadiri acara seperti ini sebelum ini?”",
+    "“Nampaknya bas masih perlu menunggu sebentar lagi. Anda juga menuju ke xxxx? Tadi saya melihat laluan perjalanan, dan rupanya kawasan itu telah banyak berubah kebelakangan ini. Kali terakhir saya ke sana adalah kerana xxxx. Adakah anda biasa dengan kawasan itu? Kalau kita menuju ke arah yang sama, kita boleh saling mencadangkan beberapa tempat menarik.”",
+    "“Apa yang anda pesan nampak sangat sedap. Adakah itu xxxx yang ada dalam menu di sini? Ini kali pertama saya datang ke tempat ini. Sebenarnya, saya mengambil masa agak lama untuk menentukan apa yang hendak dipesan. Biasanya saya lebih suka xxxx, tetapi sekali-sekala saya suka mencuba sesuatu yang baharu. Adakah anda selalu datang ke sini, atau anda juga kebetulan singgah seperti saya? Kalau anda perlu mencadangkan satu produk dalam kategori xxxx, yang manakah akan anda pilih?”"
+   ],
+   "High-IQ High-Achieving Student": [
+    "“Jangan tergesa-gesa untuk melihat jawapan. Mari kita pecahkan xxxx dahulu. Apakah perkara yang paling anda pasti tentang sekarang, dan bahagian mana yang sebenarnya anda sedang hadapi masalah? Saya akan pecahkan masalah ini kepada beberapa soalan yang lebih kecil dahulu, kemudian kita boleh gunakan xxxx sebagai script yang mudah. Cuba fikirkan: jika salah satu syarat, xxxx, berubah, adakah kesimpulan sebelumnya, xxxx, masih boleh diterima? Jika kita ikuti soalan-soalan ini satu demi satu, hubungan utama mungkin akan menjadi lebih jelas.”",
+    "“Konsep ini agak mengelirukan kerana ia mencampurkan xxxx dan xxxx bersama-sama. Mari kita takrifkan setiap satu dahulu, kemudian lihat pada bahagian di mana kedua-duanya saling berkaitan. Anda tak perlu memberikan jawapan lengkap terus. Cuba pilih script yang paling mudah untuk kita semak. Jika script itu betul, kita boleh kembangkan kepada skop yang lebih luas. Jika tidak, kita boleh kembali dan periksa premis mana yang menyebabkan masalah. Pada pendapat anda, yang mana satu patut kita semak dahulu?”",
+    "“Saya rasa saya sudah memahami cara anda berfikir sekarang. Bukan anda tidak boleh menyelesaikannya; anda sebenarnya menganggap xxxx sebagai satu premis yang masih belum dibuktikan. Kita boleh gambarkan hubungan antara syarat-syarat tersebut, kemudian gunakan xxxx sebagai script balas untuk mengujinya. Cuba fikirkan: jika kita membuang premis ini, apakah yang akan berubah pada kesimpulannya? Setelah anda menyelesaikan langkah kecil ini, kita boleh rumuskan satu kaedah penilaian yang boleh anda gunakan juga apabila menghadapi masalah yang serupa pada masa akan datang.”"
+   ],
+   "Cheerful and Relaxed Male College Student": [
+    "“Awak ambil xxxx semester ini? Saya baru sahaja habis beberapa sesi pertama. Sebenarnya, subjek ini lebih berguna daripada yang saya jangkakan, walaupun tugasan pun agak banyak. Kumpulan kami kebelakangan ini sedang buat xxxx, dan kami mengambil sedikit masa untuk menyesuaikan pembahagian tugas. Bila memilih subjek, awak lebih mementingkan minat, cara profesor mengajar, atau sejauh mana subjek itu berguna untuk latihan industri nanti? Saya pun sedang cuba menyusun semula jadual saya, jadi saya ingin dengar pengalaman awak.”",
+    "“Organisasi kami kebelakangan ini sedang membuat persiapan untuk xxxx. Pada mulanya, saya cuma datang untuk membantu, tetapi entah macam mana, akhirnya saya dapat agak banyak tugasan. Walaupun begitu, buat semua ini bersama kawan-kawan sebenarnya agak menyeronokkan. Kalau awak menyertai organisasi, awak lebih suka xxxx atau xxxx? Saya baru sedar bahawa kedua-dua jawatan ini sebenarnya memberikan pengalaman yang sangat berbeza. Kalau awak diberi peluang untuk memilih semula, awak masih mahu menyertai organisasi yang awak sertai sekarang?”",
+    "“Saya baru-baru ini mula berlatih xxxx secara berkala. Pada mulanya, stamina saya tak begitu baik, tetapi sekarang saya sudah mula mendapat rentak. Dalam masa yang sama, saya sedang membuat persediaan untuk latihan industri dalam bidang xxxx. Menariknya, bersenam sebenarnya membantu saya sedikit sebanyak untuk berehat daripada semua permohonan kerja dan persediaan temu duga. Bagaimana pula dengan awak? Biasanya macam mana awak menguruskan xxxx, bersenam, dan xxxx? Pernah tak awak cuba rutin yang awak rasa sangat berkesan?”"
+   ]
   },
   "Customer Service": {
-    "Customer Service Inbound": "1. Khidmat Pelanggan Inbound\n\nscript 1 \n“Helo, selamat datang. Anda menghubungi pusat perkhidmatan xxxx. Saya sedia\nmembantu anda. Oh, maksud anda bungkusan xxxx sudah melepasi tarikh xxxx yang dijangkakan\ntetapi masih belum dihantar, betul? Biar saya semak dahulu status xxxx untuk anda.”\n\nscript 2 \n“Biar saya sahkan dahulu: bungkusan ini dihantar oleh xxxx, dan rekod penjejakan terkini\nmenunjukkan bahawa bungkusan tersebut kini berada di xxxx. Tiada sebarang kemas kini sejak itu\nuntuk beberapa ketika, betul? Saya sudah merekodkan maklumat berkaitan xxxx anda. Seterusnya,\nsaya akan membuat permohonan untuk siasatan dan meminta pihak jabatan xxxx yang berkaitan\nmenyemak status bungkusan tersebut. Kami menjangkakan dapat memberikan hasil siasatan\nkepada anda dalam tempoh xxxx. Adakah terdapat sebarang maklumat berkaitan kaedah\npenghantaran atau butiran untuk dihubungi yang ingin anda tambahkan?”\n\nscript 3 \n“Saya faham. Jadi, perkara yang anda risaukan bukan sahaja tentang bungkusan yang\nlewat, tetapi juga kemungkinan terdapat masalah pada bungkusan tersebut. Saya akan semak xxxx\nterlebih dahulu, kemudian merekodkan laporan berkaitan kelewatan bungkusan dan memaklumkan\nlangkah seterusnya berdasarkan hasil siasatan. Anggaran masa untuk memberikan kemas kini pada\nmasa ini ialah xxxx. Jika status dikemas kini lebih awal, kami juga akan memaklumkan anda\nberdasarkan maklumat yang telah direkodkan. Adakah terdapat bungkusan lain yang anda ingin\nsaya semak pada masa yang sama?”",
-    "Customer Service Outbound": "2. Khidmat Pelanggan Outbound\n\nscript 1 \n“Helo, saya perunding perkhidmatan berkaitan xxxx. Tujuan utama saya menghubungi\nanda hari ini adalah untuk memberikan kemas kini terkini mengenai xxxx. Boleh saya ambil sedikit\nmasa anda?”\n\nscript 2 \n“Helo, ini khidmat pelanggan xxxx. Panggilan ini adalah untuk mengingatkan anda supaya\nmemberi perhatian kepada notifikasi perkhidmatan xxxx. Satu perkara penting untuk anda ketahui\nialah perubahan yang berkaitan akan berkuat kuasa pada xxxx, manakala maklumat lain adalah\nberdasarkan notifikasi rasmi yang telah anda terima. Adakah anda sudah jelas mengenai maklumat\npenting ini? Jika perlu, saya boleh bacakan semula notifikasi tersebut untuk anda.”\n\nscript 3 \n“Helo, saya daripada pihak xxxx. Tujuan panggilan ini adalah untuk memberikan maklumat\nmengenai aktiviti xxxx. Kelayakan peserta, proses penyertaan dan manfaat khusus aktiviti ini adalah\nberdasarkan xxxx. Saya tidak akan membuat sebarang janji tambahan selain daripada maklumat\nyang dinyatakan dalam notifikasi tersebut. Adakah anda mempunyai sedikit masa untuk saya\nteruskan dengan maklumat ini?”",
-    "Customer Service – Collections": "3. Khidmat Pelanggan – Kutipan Bayaran\n\nscript 1 \n“Helo, saya menghubungi anda hari ini untuk mengesahkan urusan pembayaran semasa\nanda bagi produk xxxx. Saya akan menerangkan maklumat yang berkaitan langkah demi langkah\nmengikut format xxxx, dan saya juga ingin memahami situasi semasa anda terlebih dahulu.”\n\nscript 2 \n“Helo, panggilan ini adalah berkaitan dengan maklumat pembayaran anda dengan xxxx.\nBerdasarkan rekod dalam sistem kami, bil berkenaan perlu dijelaskan sebelum xxxx, dengan jumlah\nsebanyak xxxx. Adakah anda bercadang untuk membuat bayaran mengikut bil semasa, atau anda\ningin mengetahui apakah pilihan pelan pembayaran yang tersedia berdasarkan maklumat ini? Saya\nakan merekodkan jawapan anda dan tidak akan membuat sebarang janji selain daripada terma dan\nsyarat yang berkenaan.”\n\nscript 3 \n“Helo, saya daripada khidmat pelanggan xxxx. Saya menghubungi anda hari ini untuk\nmengesahkan rancangan anda bagi menjelaskan bil xxxx. Buat masa ini, maklumat yang terpakai\nadalah berdasarkan bil rasmi yang telah anda terima. Jika anda sudah membuat bayaran, saya boleh\nmerekodkan maklumat tersebut dan menghantarnya untuk pengesahan. Jika belum, anda juga\nboleh menerangkan anggaran pelan pembayaran anda atau sebarang kesulitan yang sedang anda\nhadapi, dan saya boleh menerangkan pilihan yang tersedia untuk rundingan pada masa ini. Buat\nmasa ini, kaedah pembayaran yang manakah anda lebih selesa untuk gunakan?”",
-    "Customer Service Marketing": "4. Khidmat Pelanggan – Pemasaran\n\nscript 1 \n“Anda ada menyebut tadi bahawa anda agak berminat dengan xxxx. Saya ingin faham\ndahulu—anda sebenarnya bercadang untuk menggunakannya dalam situasi seperti apa? Adakah\nanda lebih mementingkan ciri-ciri produk, harga atau perkhidmatan selepas jualan? Berdasarkan\nkeperluan anda, saya boleh fokus menerangkan tentang xxxx dan xxxx yang berkaitan dengan\nkeperluan anda, jadi tak perlu kita pergi melalui maklumat yang kurang relevan. Apakah perkara\nyang paling anda ambil berat sekarang? Kita boleh mula dengan membincangkan perkara itu.”\n\nscript 2 \n“Saya faham anda sudah melihat xxxx, tetapi masih membuat perbandingan sebelum\nmembuat keputusan. Biar saya sahkan dahulu: bajet anda lebih kurang xxxx, dan ciri yang paling\nkerap anda gunakan ialah xxxx, betul? Berdasarkan perkara ini, saya akan cadangkan dahulu pilihan\nyang paling sesuai dengan keperluan anda, sambil menerangkan kelebihan dan kekurangannya.\nAnda boleh tentukan dahulu sama ada ia sesuai untuk anda, kemudian barulah anda putuskan sama\nada mahu teruskan ke langkah seterusnya.”\n\nscript 3 \n“Anda memang sudah mula berminat dengan xxxx, tetapi anda masih risau tentang xxxx.\nKebimbangan itu memang boleh difahami. Kita boleh lihat keperluan utama anda, kekerapan\npenggunaan dan bajet secara berasingan, kemudian tengok produk mana yang paling sesuai untuk\nanda. Produk dan manfaat yang tersedia pada masa ini adalah berdasarkan xxxx. Jika kebimbangan\nutama anda dapat diselesaikan, adakah anda mahu teruskan untuk mengetahui cara mendaftar,\natau anda lebih suka membandingkannya dengan pilihan lain terlebih dahulu?”"
+   "Customer Service Inbound": [
+    "“Helo, selamat datang. Anda menghubungi pusat perkhidmatan xxxx. Saya sedia membantu anda. Oh, maksud anda bungkusan xxxx sudah melepasi tarikh xxxx yang dijangkakan tetapi masih belum dihantar, betul? Biar saya semak dahulu status xxxx untuk anda.”",
+    "“Biar saya sahkan dahulu: bungkusan ini dihantar oleh xxxx, dan rekod penjejakan terkini menunjukkan bahawa bungkusan tersebut kini berada di xxxx. Tiada sebarang kemas kini sejak itu untuk beberapa ketika, betul? Saya sudah merekodkan maklumat berkaitan xxxx anda. Seterusnya, saya akan membuat permohonan untuk siasatan dan meminta pihak jabatan xxxx yang berkaitan menyemak status bungkusan tersebut. Kami menjangkakan dapat memberikan hasil siasatan kepada anda dalam tempoh xxxx. Adakah terdapat sebarang maklumat berkaitan kaedah penghantaran atau butiran untuk dihubungi yang ingin anda tambahkan?”",
+    "“Saya faham. Jadi, perkara yang anda risaukan bukan sahaja tentang bungkusan yang lewat, tetapi juga kemungkinan terdapat masalah pada bungkusan tersebut. Saya akan semak xxxx terlebih dahulu, kemudian merekodkan laporan berkaitan kelewatan bungkusan dan memaklumkan langkah seterusnya berdasarkan hasil siasatan. Anggaran masa untuk memberikan kemas kini pada masa ini ialah xxxx. Jika status dikemas kini lebih awal, kami juga akan memaklumkan anda berdasarkan maklumat yang telah direkodkan. Adakah terdapat bungkusan lain yang anda ingin saya semak pada masa yang sama?”"
+   ],
+   "Customer Service Outbound": [
+    "“Helo, saya perunding perkhidmatan berkaitan xxxx. Tujuan utama saya menghubungi anda hari ini adalah untuk memberikan kemas kini terkini mengenai xxxx. Boleh saya ambil sedikit masa anda?”",
+    "“Helo, ini khidmat pelanggan xxxx. Panggilan ini adalah untuk mengingatkan anda supaya memberi perhatian kepada notifikasi perkhidmatan xxxx. Satu perkara penting untuk anda ketahui ialah perubahan yang berkaitan akan berkuat kuasa pada xxxx, manakala maklumat lain adalah berdasarkan notifikasi rasmi yang telah anda terima. Adakah anda sudah jelas mengenai maklumat penting ini? Jika perlu, saya boleh bacakan semula notifikasi tersebut untuk anda.”",
+    "“Helo, saya daripada pihak xxxx. Tujuan panggilan ini adalah untuk memberikan maklumat mengenai aktiviti xxxx. Kelayakan peserta, proses penyertaan dan manfaat khusus aktiviti ini adalah berdasarkan xxxx. Saya tidak akan membuat sebarang janji tambahan selain daripada maklumat yang dinyatakan dalam notifikasi tersebut. Adakah anda mempunyai sedikit masa untuk saya teruskan dengan maklumat ini?”"
+   ],
+   "Customer Service – Collections": [
+    "“Helo, saya menghubungi anda hari ini untuk mengesahkan urusan pembayaran semasa anda bagi produk xxxx. Saya akan menerangkan maklumat yang berkaitan langkah demi langkah mengikut format xxxx, dan saya juga ingin memahami situasi semasa anda terlebih dahulu.”",
+    "“Helo, panggilan ini adalah berkaitan dengan maklumat pembayaran anda dengan xxxx. Berdasarkan rekod dalam sistem kami, bil berkenaan perlu dijelaskan sebelum xxxx, dengan jumlah sebanyak xxxx. Adakah anda bercadang untuk membuat bayaran mengikut bil semasa, atau anda ingin mengetahui apakah pilihan pelan pembayaran yang tersedia berdasarkan maklumat ini? Saya akan merekodkan jawapan anda dan tidak akan membuat sebarang janji selain daripada terma dan syarat yang berkenaan.”",
+    "“Helo, saya daripada khidmat pelanggan xxxx. Saya menghubungi anda hari ini untuk mengesahkan rancangan anda bagi menjelaskan bil xxxx. Buat masa ini, maklumat yang terpakai adalah berdasarkan bil rasmi yang telah anda terima. Jika anda sudah membuat bayaran, saya boleh merekodkan maklumat tersebut dan menghantarnya untuk pengesahan. Jika belum, anda juga boleh menerangkan anggaran pelan pembayaran anda atau sebarang kesulitan yang sedang anda hadapi, dan saya boleh menerangkan pilihan yang tersedia untuk rundingan pada masa ini. Buat masa ini, kaedah pembayaran yang manakah anda lebih selesa untuk gunakan?”"
+   ],
+   "Customer Service Marketing": [
+    "“Anda ada menyebut tadi bahawa anda agak berminat dengan xxxx. Saya ingin faham dahulu—anda sebenarnya bercadang untuk menggunakannya dalam situasi seperti apa? Adakah anda lebih mementingkan ciri-ciri produk, harga atau perkhidmatan selepas jualan? Berdasarkan keperluan anda, saya boleh fokus menerangkan tentang xxxx dan xxxx yang berkaitan dengan keperluan anda, jadi tak perlu kita pergi melalui maklumat yang kurang relevan. Apakah perkara yang paling anda ambil berat sekarang? Kita boleh mula dengan membincangkan perkara itu.”",
+    "“Saya faham anda sudah melihat xxxx, tetapi masih membuat perbandingan sebelum membuat keputusan. Biar saya sahkan dahulu: bajet anda lebih kurang xxxx, dan ciri yang paling kerap anda gunakan ialah xxxx, betul? Berdasarkan perkara ini, saya akan cadangkan dahulu pilihan yang paling sesuai dengan keperluan anda, sambil menerangkan kelebihan dan kekurangannya. Anda boleh tentukan dahulu sama ada ia sesuai untuk anda, kemudian barulah anda putuskan sama ada mahu teruskan ke langkah seterusnya.”",
+    "“Anda memang sudah mula berminat dengan xxxx, tetapi anda masih risau tentang xxxx. Kebimbangan itu memang boleh difahami. Kita boleh lihat keperluan utama anda, kekerapan penggunaan dan bajet secara berasingan, kemudian tengok produk mana yang paling sesuai untuk anda. Produk dan manfaat yang tersedia pada masa ini adalah berdasarkan xxxx. Jika kebimbangan utama anda dapat diselesaikan, adakah anda mahu teruskan untuk mengetahui cara mendaftar, atau anda lebih suka membandingkannya dengan pilihan lain terlebih dahulu?”"
+   ]
   },
   "Voice Assistant": {
-    "Chatbot Voice Assistant": "(Anda ialah B; jangan baca bahagian A.) \n\nA: “Awak tahu... sebenarnya, apa makna bekerja? Bukankah\nkebanyakan pekerjaan manusia tidak bermakna?” \nB: “Saya rasa makna pekerjaan sebenarnya\nmempunyai banyak lapisan. scriptnya, pekerjaan membolehkan kita menyara kehidupan dan\nmenjalani kehidupan yang kita inginkan. Sudah tentu, melalui proses itu, kita juga boleh menyedari\nnilai diri kita sendiri. Kenapa awak rasa begitu? Adakah awak sedang berasa keliru tentang\npekerjaan awak sekarang?” \nA: “Saya rasa apa yang awak maksudkan lebih kepada fungsi dan tujuan\nbekerja. Tapi, apakah makna pekerjaan itu sendiri?” \nB: “Sekarang saya faham maksud awak. Makna\npekerjaan sebenarnya bukan tentang ‘kegunaannya’, tetapi lebih kepada pekerjaan sebagai salah\nsatu cara manusia menzahirkan kewujudan dirinya. Sama seperti burung secara semula jadinya\nterbang dan ikan berenang, manusia pula dilahirkan dengan keperluan untuk ‘mencipta’ dan\n‘mengubah’ sesuatu. Apa pendapat awak? Saya ingin tahu bagaimana awak melihat makna asas\npekerjaan.” \nA: “Apa yang awak gambarkan itu kedengarannya lebih kepada nilai pekerjaan, dan itu\ntidak sama dengan maknanya.” \nB: “‘Nilai’ dan ‘makna’ memang merupakan dua konsep yang\nberbeza. ‘Nilai’ lebih kepada ukuran dari sudut luaran, scriptnya berapa banyak manfaat ekonomi\nyang boleh dihasilkan atau berapa ramai orang yang boleh dibantu. Tetapi ‘makna’ pula lebih\nbersifat dalaman. Mari kita ketepikan dahulu semua ukuran luaran. Pada pendapat awak, apabila\nseseorang benar-benar tenggelam dalam pekerjaannya, adakah perasaan terlibat sepenuhnya itu\nsendiri boleh menjadi satu bentuk makna? Seperti keadaan seorang seniman yang benar-benar\nkhusyuk ketika berkarya, atau tumpuan seorang tukang mahir ketika menghasilkan sesuatu.”",
-    "Mobile Assistant": "1. “Selamat pagi. Saya sudah susunkan jadual xxxx anda untuk hari ini. Sebelum keluar, anda\nmungkin perlu beri perhatian kepada xxxx. Anda mahu saya bacakan dahulu maklumat berkaitan\nxxxx, atau tetapkan peringatan untuk anda sekiranya berlaku xxxx?”\n2. “Anda merancang untuk pergi dari xxxx ke xxxx, betul? Saya boleh berikan beberapa cadangan\nberdasarkan keadaan cuaca dan perjalanan. Mula-mula, saya nak sahkan waktu anda bercadang\nuntuk bertolak dan sama ada anda lebih suka menggunakan pengangkutan awam atau memandu\nsendiri. Selepas saya dapat maklumat itu, saya akan terus berikan kesan cuaca, laluan yang\ndisyorkan serta perkara yang mungkin perlu anda sediakan terlebih dahulu.”\n3. “Anda mahu saya susun semula keutamaan peringatan untuk xxxx, betul? Sila sahkan kriteria\nkeutamaan anda untuk xxxx: tarikh akhir, kepentingan atau sama ada ia mungkin memberi kesan\nkepada orang lain. Saya akan uruskan xxxx dahulu, kemudian gabungkan dan ringkaskan\nperingatan xxxx yang selebihnya, dan akhirnya berikan anda susunan tindakan yang jelas.”",
-    "Cockpit Navigation": "1. “Baik, destinasi telah ditukar. Ada kesesakan di hadapan dan saya telah menemui laluan yang\nlebih lancar. Anda mahu saya tukar ke laluan tersebut sekarang? Jika anda tidak mahu menukarnya,\nkita akan terus menggunakan laluan semasa.”\n\nMalay Casting Script • Page 8\n\n2. “Destinasi telah disahkan. Sekarang pukul 6:20 petang. Terdapat kesesakan di hadapan di Jalan\nJiangwan, dan anggaran masa ketibaan melalui laluan asal ialah 7:10 malam. Saya cadangkan\nmembelok dari Jalan Songlin ke Terowong Binhe untuk mengelakkan kawasan utama yang sesak.”\n3. “Laluan alternatif telah diaktifkan. Belok kanan ke Jalan Songlin dalam jarak 300 meter, kemudian\nteruskan perjalanan. Anggaran masa ketibaan yang dikemas kini ialah 6:52 petang, iaitu 18 minit\nlebih awal berbanding laluan asal. Sila pandu dengan selamat.”"
+   "Chatbot Voice Assistant": [
+    "(Anda ialah B; jangan baca bahagian A.)\n\nA: “Awak tahu... sebenarnya, apa makna bekerja? Bukankah kebanyakan pekerjaan manusia tidak bermakna?”\nB: “Saya rasa makna pekerjaan sebenarnya mempunyai banyak lapisan. scriptnya, pekerjaan membolehkan kita menyara kehidupan dan menjalani kehidupan yang kita inginkan. Sudah tentu, melalui proses itu, kita juga boleh menyedari nilai diri kita sendiri. Kenapa awak rasa begitu? Adakah awak sedang berasa keliru tentang pekerjaan awak sekarang?”\nA: “Saya rasa apa yang awak maksudkan lebih kepada fungsi dan tujuan bekerja. Tapi, apakah makna pekerjaan itu sendiri?”\nB: “Sekarang saya faham maksud awak. Makna pekerjaan sebenarnya bukan tentang ‘kegunaannya’, tetapi lebih kepada pekerjaan sebagai salah satu cara manusia menzahirkan kewujudan dirinya. Sama seperti burung secara semula jadinya terbang dan ikan berenang, manusia pula dilahirkan dengan keperluan untuk ‘mencipta’ dan ‘mengubah’ sesuatu. Apa pendapat awak? Saya ingin tahu bagaimana awak melihat makna asas pekerjaan.”\nA: “Apa yang awak gambarkan itu kedengarannya lebih kepada nilai pekerjaan, dan itu tidak sama dengan maknanya.”\nB: “‘Nilai’ dan ‘makna’ memang merupakan dua konsep yang berbeza. ‘Nilai’ lebih kepada ukuran dari sudut luaran, scriptnya berapa banyak manfaat ekonomi yang boleh dihasilkan atau berapa ramai orang yang boleh dibantu. Tetapi ‘makna’ pula lebih bersifat dalaman. Mari kita ketepikan dahulu semua ukuran luaran. Pada pendapat awak, apabila seseorang benar-benar tenggelam dalam pekerjaannya, adakah perasaan terlibat sepenuhnya itu sendiri boleh menjadi satu bentuk makna? Seperti keadaan seorang seniman yang benar-benar khusyuk ketika berkarya, atau tumpuan seorang tukang mahir ketika menghasilkan sesuatu.”"
+   ],
+   "Mobile Assistant": [
+    "“Selamat pagi. Saya sudah susunkan jadual xxxx anda untuk hari ini. Sebelum keluar, anda mungkin perlu beri perhatian kepada xxxx. Anda mahu saya bacakan dahulu maklumat berkaitan xxxx, atau tetapkan peringatan untuk anda sekiranya berlaku xxxx?”",
+    "“Anda merancang untuk pergi dari xxxx ke xxxx, betul? Saya boleh berikan beberapa cadangan berdasarkan keadaan cuaca dan perjalanan. Mula-mula, saya nak sahkan waktu anda bercadang untuk bertolak dan sama ada anda lebih suka menggunakan pengangkutan awam atau memandu sendiri. Selepas saya dapat maklumat itu, saya akan terus berikan kesan cuaca, laluan yang disyorkan serta perkara yang mungkin perlu anda sediakan terlebih dahulu.”",
+    "“Anda mahu saya susun semula keutamaan peringatan untuk xxxx, betul? Sila sahkan kriteria keutamaan anda untuk xxxx: tarikh akhir, kepentingan atau sama ada ia mungkin memberi kesan kepada orang lain. Saya akan uruskan xxxx dahulu, kemudian gabungkan dan ringkaskan peringatan xxxx yang selebihnya, dan akhirnya berikan anda susunan tindakan yang jelas.”"
+   ],
+   "Cockpit Navigation": [
+    "“Baik, destinasi telah ditukar. Ada kesesakan di hadapan dan saya telah menemui laluan yang lebih lancar. Anda mahu saya tukar ke laluan tersebut sekarang? Jika anda tidak mahu menukarnya, kita akan terus menggunakan laluan semasa.”",
+    "“Destinasi telah disahkan. Sekarang pukul 6:20 petang. Terdapat kesesakan di hadapan di Jalan Jiangwan, dan anggaran masa ketibaan melalui laluan asal ialah 7:10 malam. Saya cadangkan membelok dari Jalan Songlin ke Terowong Binhe untuk mengelakkan kawasan utama yang sesak.”",
+    "“Laluan alternatif telah diaktifkan. Belok kanan ke Jalan Songlin dalam jarak 300 meter, kemudian teruskan perjalanan. Anggaran masa ketibaan yang dikemas kini ialah 6:52 petang, iaitu 18 minit lebih awal berbanding laluan asal. Sila pandu dengan selamat.”"
+   ]
   },
   "Emotional Support": {
-    "Midnight Comfort": "1. Menenangkan pada Tengah Malam\nscript 1 \n“Saya dapat rasakan bahawa perkara yang sebenarnya paling membuat anda tidak selesa\nsekarang bukanlah masalah itu sendiri, tetapi kerana anda terus menyalahkan diri sendiri. Anda\nboleh ceritakan kepada saya perlahan-lahan. Saya di sini untuk mendengar.”\n\nscript 2 \n“Saya dapat rasakan keresahan dan kebimbangan anda, tetapi jangan terlalu memaksa\ndiri. Dengan berlalunya masa, keadaan akan beransur-ansur menjadi lebih baik. Buat masa ini,\njangan biarkan diri anda terus terperangkap dalam fikiran yang negatif. Kita tenangkan diri dahulu,\nkemudian kita lihat dan analisis situasi ini dengan lebih tenang.”\n\nscript 3 \n“Saya benar-benar faham kesakitan yang sedang anda rasakan sekarang. Mari sini, biar\nsaya temankan anda seketika. Saya percaya anda boleh bangkit semula dan mendapatkan kembali\napa yang mungkin telah hilang. Saya akan terus berada di sisi anda dan memberikan semangat.\nSaya juga percaya bahawa akhirnya, anda akan dapat melalui waktu yang sukar ini.”",
-    "Emotional Support": "2. Sokongan Emosi\n\nscript 1 \n“Kita tak perlu tergesa-gesa untuk membuat keputusan. Buat masa ini, apakah perkara\nyang paling anda risaukan? Jika kita ketepikan dahulu jangkaan orang lain, apakah perkara yang\nsebenarnya paling penting bagi anda? Jika perkara yang anda anggap paling penting itu boleh\nberlaku — atau sebaliknya tidak dapat berlaku — adakah anda rasa anda mampu menghadapi apa\nsahaja yang berlaku selepas itu? Mari kita luangkan sedikit masa untuk memikirkan semuanya\nbersama-sama.”\n\nscript 2 \n“Kita boleh menganalisis dahulu apakah akibat yang mungkin berlaku daripada langkah\nseterusnya. Setelah kita memahami dengan lebih mendalam tentang pelbagai masalah yang\nmungkin kita hadapi pada masa akan datang, sekurang-kurangnya kita sudah bersedia menghadapi\nkemungkinan yang paling buruk. Dengan begitu, kita boleh menghadapi situasi ini dengan\npersediaan yang lebih baik.”\n\nscript 3 \n“Saya faham projek jangka panjang ini sememangnya akan menjadi sangat mencabar.\nTetapi jika kita melihatnya dari sudut yang berbeza, bukankah ini juga boleh menjadi peluang untuk\nanda mengembangkan kebolehan anda dengan lebih jauh? Bukankah ini sebenarnya satu peluang\nyang sangat baik? Peluang besar dalam hidup tidak semestinya datang selalu. Saya percaya jika kita\nmengharunginya bersama-sama, kita boleh memanfaatkan peluang ini sebaik mungkin.”"
+   "Midnight Comfort": [
+    "“Saya dapat rasakan bahawa perkara yang sebenarnya paling membuat anda tidak selesa sekarang bukanlah masalah itu sendiri, tetapi kerana anda terus menyalahkan diri sendiri. Anda boleh ceritakan kepada saya perlahan-lahan. Saya di sini untuk mendengar.”",
+    "“Saya dapat rasakan keresahan dan kebimbangan anda, tetapi jangan terlalu memaksa diri. Dengan berlalunya masa, keadaan akan beransur-ansur menjadi lebih baik. Buat masa ini, jangan biarkan diri anda terus terperangkap dalam fikiran yang negatif. Kita tenangkan diri dahulu, kemudian kita lihat dan analisis situasi ini dengan lebih tenang.”",
+    "“Saya benar-benar faham kesakitan yang sedang anda rasakan sekarang. Mari sini, biar saya temankan anda seketika. Saya percaya anda boleh bangkit semula dan mendapatkan kembali apa yang mungkin telah hilang. Saya akan terus berada di sisi anda dan memberikan semangat. Saya juga percaya bahawa akhirnya, anda akan dapat melalui waktu yang sukar ini.”"
+   ],
+   "Emotional Support": [
+    "“Kita tak perlu tergesa-gesa untuk membuat keputusan. Buat masa ini, apakah perkara yang paling anda risaukan? Jika kita ketepikan dahulu jangkaan orang lain, apakah perkara yang sebenarnya paling penting bagi anda? Jika perkara yang anda anggap paling penting itu boleh berlaku — atau sebaliknya tidak dapat berlaku — adakah anda rasa anda mampu menghadapi apa sahaja yang berlaku selepas itu? Mari kita luangkan sedikit masa untuk memikirkan semuanya bersama-sama.”",
+    "“Kita boleh menganalisis dahulu apakah akibat yang mungkin berlaku daripada langkah seterusnya. Setelah kita memahami dengan lebih mendalam tentang pelbagai masalah yang mungkin kita hadapi pada masa akan datang, sekurang-kurangnya kita sudah bersedia menghadapi kemungkinan yang paling buruk. Dengan begitu, kita boleh menghadapi situasi ini dengan persediaan yang lebih baik.”",
+    "“Saya faham projek jangka panjang ini sememangnya akan menjadi sangat mencabar. Tetapi jika kita melihatnya dari sudut yang berbeza, bukankah ini juga boleh menjadi peluang untuk anda mengembangkan kebolehan anda dengan lebih jauh? Bukankah ini sebenarnya satu peluang yang sangat baik? Peluang besar dalam hidup tidak semestinya datang selalu. Saya percaya jika kita mengharunginya bersama-sama, kita boleh memanfaatkan peluang ini sebaik mungkin.”"
+   ]
   },
   "ASMR": {
-    "Nighttime ASMR": "1. ASMR Waktu Malam\n\nscript 1 \n“Selepas sibuk sepanjang hari, mungkin akhirnya anda sudah berhenti daripada segala\nperkara yang sedang dilakukan, tetapi tubuh anda masih terasa seperti sedang tergesa-gesa untuk\nterus bergerak. Buat masa ini, anda tidak perlu terus berasa tenang, dan anda juga tidak perlu\nmemaksa diri untuk mengosongkan fikiran sepenuhnya. Cuma cari posisi yang agak selesa dan\nmembuatkan anda berasa selamat, kemudian perhatikan bagaimana kaki atau tubuh anda\ndisokong. Dengarkan bunyi-bunyi sunyi di sekeliling anda, dan perhatikan juga bunyi yang\nsebenarnya tidak begitu perlahan. Bunyi itu muncul, kemudian beransur-ansur hilang.”\n\nscript 2 \n“Alihkan perhatian anda kepada pernafasan. Tak perlu sengaja menarik nafas terlalu\ndalam, dan tak perlu cuba mengekalkan tempoh pernafasan tertentu. Cukup sekadar rasakan udara\nmasuk dan kemudian keluar; satu hembusan selesai, dan nafas seterusnya datang secara semula\njadi. Jika anda mahu, biarkan hembusan nafas anda menjadi sedikit lebih tenang daripada\nsebelumnya. Kemudian, perlahan-lahan alihkan perhatian kepada dahi, rahang dan bahu anda. Jika\nada bahagian yang masih terasa tegang, tak perlu menyalahkannya dan tak perlu memaksanya\nuntuk terus relaks. Cuma perhatikan: bahagian ini masih menyimpan sedikit ketegangan daripada\naktiviti anda hari ini.”\n\nscript 3 \n“Jika fikiran anda kembali kepada kerja yang belum selesai, perbualan tertentu atau\nrancangan untuk esok, itu juga sesuatu yang normal. Anda tak perlu terus mengikuti fikiran tersebut\natau memikirkannya lebih lanjut. Cukup katakan perlahan-lahan kepada diri sendiri: Saya sedar akan\nperkara itu, dan saya boleh memikirkannya semula pada masa yang sesuai. Kemudian, alihkan\nsemula perhatian kepada satu tarikan nafas yang semula jadi, atau kepada rasa tubuh anda\nmenyentuh permukaan yang menyokong anda. Anda boleh terus mengekalkan rentak ini, atau\napabila sudah bersedia, buka mata perlahan-lahan dan gerakkan jari tangan serta jari kaki. Relaksasi\ntidak bermakna anda perlu bebas sepenuhnya daripada ketegangan. Kadangkala, relaksasi hanya\nbermaksud mengurangkan sedikit usaha pada saat ini dan memberikan diri anda sedikit lebih",
-    "Bedtime Reading": "2. Bacaan Sebelum Tidur\n\nscript 1 \n“Baiklah, malam ini mari kita baca sebuah cerita pendek yang tenang dan mendamaikan.\nAngin di luar tingkap mula bertiup perlahan, manakala lampu jalan terakhir di hujung simpang\nmasih menyala. Jalan berbatu itu baru sahaja disentuh bayu malam, membuatkan permukaannya\nkelihatan bersih dan licin. Di tepi jalan berdiri sebatang pokok dengan dahan dan daun yang\nterbentang luas. Sesekali, daun-daunnya bergesel lembut antara satu sama lain, menghasilkan\nbunyi kecil yang kedengaran dengan jelas. Dari kejauhan, bas terakhir perlahan-lahan melintas.\nCahayanya bergerak dari dinding ke batang pokok, kemudian dari batang pokok menuju ke\npersimpangan yang lebih jauh.”\n\nscript 2 \n“Berhampiran tingkap terdapat sebuah cawan seramik berwarna cerah, dengan jalur nipis\nwap yang naik perlahan dari permukaannya. Sebuah peta lama terbentang di atas meja. Kertas itu\nterletak rata, dengan sekeping kayu berbentuk bulat menindih salah satu bucunya. Pemilik kedai itu\nkembali menyusun beberapa buah buku terakhir ke atas rak. Pergerakannya tidak tergesa-gesa dan\ntidak menghasilkan bunyi yang kuat. Sebuah buku berkulit biru diletakkan semula di bahagian atas,\nsebuah buku kecil berwarna hijau diletakkan berhampiran tingkap, dan sebuah jurnal perjalanan\nyang tebal disimpan dengan kemas di bahagian paling bawah.”\n\nscript 3 “Apabila malam semakin larut, sebuah loceng di hujung jalan berbunyi dengan sangat\nperlahan. Orang yang berada di tepi tingkap menutup peta, meletakkan cawan seramik di atas alas\nkayu dan memeriksa kunci pintu sekali lagi. Lampu kuning yang hangat terpadam satu demi satu,\nmeninggalkan hanya sebuah tingkap kecil di tingkat atas yang masih bercahaya. Angin bertiup di\nbawah bumbung, menggerakkan seutas rangkaian loceng kayu kecil yang berbunyi jelas sebanyak\ndua kali sebelum kembali sunyi. Perlahan-lahan, awan mula bergerak. Cahaya bulan menyinari jalan\nberbatu, menghasilkan bayang-bayang samar daripada dahan-dahan pokok.”"
+   "Nighttime ASMR": [
+    "“Selepas sibuk sepanjang hari, mungkin akhirnya anda sudah berhenti daripada segala perkara yang sedang dilakukan, tetapi tubuh anda masih terasa seperti sedang tergesa-gesa untuk terus bergerak. Buat masa ini, anda tidak perlu terus berasa tenang, dan anda juga tidak perlu memaksa diri untuk mengosongkan fikiran sepenuhnya. Cuma cari posisi yang agak selesa dan membuatkan anda berasa selamat, kemudian perhatikan bagaimana kaki atau tubuh anda disokong. Dengarkan bunyi-bunyi sunyi di sekeliling anda, dan perhatikan juga bunyi yang sebenarnya tidak begitu perlahan. Bunyi itu muncul, kemudian beransur-ansur hilang.”",
+    "“Alihkan perhatian anda kepada pernafasan. Tak perlu sengaja menarik nafas terlalu dalam, dan tak perlu cuba mengekalkan tempoh pernafasan tertentu. Cukup sekadar rasakan udara masuk dan kemudian keluar; satu hembusan selesai, dan nafas seterusnya datang secara semula jadi. Jika anda mahu, biarkan hembusan nafas anda menjadi sedikit lebih tenang daripada sebelumnya. Kemudian, perlahan-lahan alihkan perhatian kepada dahi, rahang dan bahu anda. Jika ada bahagian yang masih terasa tegang, tak perlu menyalahkannya dan tak perlu memaksanya untuk terus relaks. Cuma perhatikan: bahagian ini masih menyimpan sedikit ketegangan daripada aktiviti anda hari ini.”",
+    "“Jika fikiran anda kembali kepada kerja yang belum selesai, perbualan tertentu atau rancangan untuk esok, itu juga sesuatu yang normal. Anda tak perlu terus mengikuti fikiran tersebut atau memikirkannya lebih lanjut. Cukup katakan perlahan-lahan kepada diri sendiri: Saya sedar akan perkara itu, dan saya boleh memikirkannya semula pada masa yang sesuai. Kemudian, alihkan semula perhatian kepada satu tarikan nafas yang semula jadi, atau kepada rasa tubuh anda menyentuh permukaan yang menyokong anda. Anda boleh terus mengekalkan rentak ini, atau apabila sudah bersedia, buka mata perlahan-lahan dan gerakkan jari tangan serta jari kaki. Relaksasi tidak bermakna anda perlu bebas sepenuhnya daripada ketegangan. Kadangkala, relaksasi hanya bermaksud mengurangkan sedikit usaha pada saat ini dan memberikan diri anda sedikit lebih"
+   ],
+   "Bedtime Reading": [
+    "“Baiklah, malam ini mari kita baca sebuah cerita pendek yang tenang dan mendamaikan. Angin di luar tingkap mula bertiup perlahan, manakala lampu jalan terakhir di hujung simpang masih menyala. Jalan berbatu itu baru sahaja disentuh bayu malam, membuatkan permukaannya kelihatan bersih dan licin. Di tepi jalan berdiri sebatang pokok dengan dahan dan daun yang terbentang luas. Sesekali, daun-daunnya bergesel lembut antara satu sama lain, menghasilkan bunyi kecil yang kedengaran dengan jelas. Dari kejauhan, bas terakhir perlahan-lahan melintas. Cahayanya bergerak dari dinding ke batang pokok, kemudian dari batang pokok menuju ke persimpangan yang lebih jauh.”",
+    "“Berhampiran tingkap terdapat sebuah cawan seramik berwarna cerah, dengan jalur nipis wap yang naik perlahan dari permukaannya. Sebuah peta lama terbentang di atas meja. Kertas itu terletak rata, dengan sekeping kayu berbentuk bulat menindih salah satu bucunya. Pemilik kedai itu kembali menyusun beberapa buah buku terakhir ke atas rak. Pergerakannya tidak tergesa-gesa dan tidak menghasilkan bunyi yang kuat. Sebuah buku berkulit biru diletakkan semula di bahagian atas, sebuah buku kecil berwarna hijau diletakkan berhampiran tingkap, dan sebuah jurnal perjalanan yang tebal disimpan dengan kemas di bahagian paling bawah.”",
+    "“Apabila malam semakin larut, sebuah loceng di hujung jalan berbunyi dengan sangat perlahan. Orang yang berada di tepi tingkap menutup peta, meletakkan cawan seramik di atas alas kayu dan memeriksa kunci pintu sekali lagi. Lampu kuning yang hangat terpadam satu demi satu, meninggalkan hanya sebuah tingkap kecil di tingkat atas yang masih bercahaya. Angin bertiup di bawah bumbung, menggerakkan seutas rangkaian loceng kayu kecil yang berbunyi jelas sebanyak dua kali sebelum kembali sunyi. Perlahan-lahan, awan mula bergerak. Cahaya bulan menyinari jalan berbatu, menghasilkan bayang-bayang samar daripada dahan-dahan pokok.”"
+   ]
   },
   "Education": {
-    "Language Learning": "1. Pembelajaran Bahasa\n\nscript 1 \n“Mari kita mulakan dengan memahami terlebih dahulu maksud simple present tense.\nSimple present tense digunakan untuk menerangkan perbuatan yang berlaku dengan kerap atau\nmenjadi kebiasaan, serta fakta umum. Ia juga boleh digunakan untuk menerangkan keadaan\nsemasa. Apabila menyatakan kebenaran objektif, perkara yang wujud secara nyata atau fakta\nsaintifik, serta peribahasa atau petikan terkenal, kita biasanya menggunakan simple present tense.”\n\nscript 2 \n“Baik, sekarang mari kita pergi selangkah lebih jauh. Lihat ayat ini dahulu dan perhatikan\nsama ada terdapat perkataan yang menunjukkan kekerapan, seperti ‘often’, ‘every day’ atau ‘always’.\nSelepas menemuinya, fikirkan semula: adakah perbuatan itu berlaku sekali sahaja, atau berlaku\nberulang kali? Sebaik sahaja anda memahami bahagian ini, anda sebenarnya sudah boleh\nmenentukan tense yang patut digunakan.”\n\nscript 3 \n“Sekarang mari kita lihat bagaimana bentuk ayat berubah dalam simple present tense.\nTerdapat tiga bentuk utama, dan kita akan membincangkannya satu demi satu. Pertama, ayat\nafirmatif, iaitu bentuk positif yang paling asas. Subjek diletakkan di hadapan, diikuti oleh kata kerja\nuntuk menyatakan sesuatu fakta secara langsung. Kedua, ayat negatif. Kita perlu menggunakan\nkata kerja bantu untuk membentuk ayat negatif. Ada satu perkara penting yang perlu diingat:\nselepas menggunakan kata kerja bantu, kata kerja utama mesti kembali kepada bentuk asas. Ini\nmerupakan antara kesilapan yang paling biasa berlaku. Ketiga, soalan umum. Kata kerja bantu\ndiletakkan di awal ayat, dan intonasi secara semula jadi meningkat pada penghujung ayat.\nKetiga-tiga bentuk ayat ini sebenarnya mengikut logik asas yang sama. Selagi anda memahami\nperanan kata kerja bantu sebagai kunci utama, menukar antara bentuk-bentuk ayat ini tidak akan mengelirukan.",
-    "Lesson Explanation": "2. Penerangan Pelajaran\n\nscript 1 \n“Mari kita mulakan dengan memahami konsep ‘inersia’. Bayangkan situasi ini: apabila\nsebuah bas membrek secara tiba-tiba, tubuh anda secara automatik akan terdorong ke hadapan. Ini\nbukan kerana terdapat daya yang menolak tubuh anda ke hadapan, sebaliknya ia merupakan\nscript inersia. Jadi, apakah itu inersia? Setiap objek mempunyai sifat yang menyebabkan objek\ntersebut cenderung untuk mengekalkan keadaan pergerakan asalnya. Dalam erti kata lain, objek\nyang pada mulanya dalam keadaan pegun cenderung untuk kekal pegun, manakala objek yang\npada mulanya bergerak cenderung untuk terus bergerak pada halaju malar dalam garis lurus. Inilah\nyang kita kenali sebagai Hukum Pertama Newton, yang juga dikenali sebagai hukum inersia. Jadi,\ningat satu perkara ini dahulu: inersia bukanlah satu daya, sebaliknya sifat yang sememangnya\nwujud dalam sesuatu objek.”\n\nscript 2 \n“Jika orang yang sama memijak kaki anda, anda mungkin tidak berasa terlalu sakit apabila\ndia memakai kasut tapak rata. Tetapi jika dia menukar kepada kasut tumit tinggi yang sangat nipis,\nanda mungkin terus menjerit kesakitan. Dayanya tidak berubah, jadi mengapa rasanya begitu\nberbeza? Jawapannya ialah tekanan. Tekanan menerangkan kesan sesuatu daya yang bertindak\npada permukaan, dan nilainya adalah sama dengan daya dibahagikan dengan luas permukaan yang\nmenerima daya tersebut. Jadi, prinsipnya agak mudah: apabila daya kekal malar, semakin kecil luas\npermukaan, semakin besar tekanannya. Mata pisau dibuat nipis dan hujung paku dibuat runcing\nuntuk mengurangkan luas permukaan dan meningkatkan tekanan. Sebaliknya, tali beg dibuat lebar,\nmanakala kereta kebal menggunakan rantai untuk meningkatkan luas permukaan dan\nmengurangkan tekanan. Satu formula sahaja boleh menerangkan kedua-dua sebab sesuatu benda\nboleh menjadi ‘tajam’ dan sebab sesuatu yang ‘berat’ boleh menghasilkan tekanan yang lebih rendah.”\n\nscript 3 \n“Api sebenarnya tidaklah sesukar atau semisteri yang mungkin kita sangkakan. Untuk\npembakaran berlaku, hanya tiga syarat perlu wujud pada masa yang sama. Kita memanggilnya ‘segi\ntiga api’. Pertama, mesti ada bahan yang mudah terbakar. Kedua, bahan tersebut mesti\nbersentuhan dengan oksigen. Ketiga, suhunya mesti mencapai takat penyalaan bahan yang mudah\nterbakar itu. Ketiga-tiga syarat ini tidak boleh dipisahkan. Inilah kunci untuk memahami kedua-dua\nproses pembakaran dan cara memadamkan api. Jika kita melihatnya dari arah yang bertentangan,\nprinsip asas memadamkan api sebenarnya adalah dengan menghapuskan salah satu daripada tiga\nsyarat tersebut. Menuangkan air ke atas api akan menurunkan suhu di bawah takat penyalaan.\nMenutup kuali yang terbakar dengan penutup akan memutuskan bekalan oksigen. Membersihkan\nrumput dan tumbuh-tumbuhan di sekeliling api akan menghapuskan bahan yang mudah terbakar.\nJadi, kita tidak perlu menghafal setiap kaedah untuk memadamkan api. Cukup mulakan dengan\nmemahami tiga syarat ini dan fikirkan secara terbalik, maka anda boleh memahami sendiri\nbagaimana pelbagai kaedah memadamkan api berfungsi.”",
-    "Children’s Education": "3. Pendidikan Kanak-kanak\n\nscript 1 \n“Sayang, jangan sedih kalau kamu masih belum dapat menyelesaikan soalan ini. Cikgu nak\nberitahu satu rahsia kecil: masa Cikgu sebaya kamu dulu, Cikgu pun selalu tersilap kira\nbanyak-banyak kali. Semua orang akan melalui perkara seperti ini apabila mereka sedang belajar\nsesuatu yang baharu. Tak ada apa-apa yang perlu dimalukan. Sekarang, kita ketepikan soalan ini\nsekejap. Dengar cerita kecil Cikgu: ada dua biji epal di atas meja, kemudian Ibu bawa dua biji epal\nlagi. Mari kita kira bersama-sama. Satu, dua, tiga, empat. Sekarang, ada berapa biji epal di atas\nmeja? — Betul, ada empat! Nampak? Kamu kira semuanya sendiri. Dua tambah dua sama dengan\nempat. Tak susah sangat pun, kan?”\n\nscript 2 \n“Sayang, Cikgu sudah terima lukisan kamu. Ada beberapa perkara yang memang sangat\nbagus tentang lukisan ini. Subjek utamanya ialah seorang budak perempuan yang memakai skirt\nbercorak bunga dan berdiri di tepi pantai. Warna yang digunakan pada subjek utama juga agak\npelbagai. Garis-garisnya mengalir secara semula jadi, terutamanya pada bahagian garisan luar\ntubuh budak perempuan itu. Gabungan warnanya cerah dan harmoni, dengan laut berwarna biru,\npasir kuning dan skirt merah jambu. Lukisan kamu juga mempunyai banyak elemen yang menarik,\nseperti awan, ombak dan pelampung. Idenya sangat comel. Untuk bahagian yang masih boleh\ndikembangkan, kamu boleh cuba menggunakan lebih banyak lapisan warna. Dari segi komposisi,\nkamu boleh membesarkan sedikit saiz watak supaya subjek utama lebih menonjol. Kamu juga boleh\nmenambahkan beberapa elemen lain, seperti kulit kerang atau sebuah pulau kecil di tepi pantai,\nsupaya idea kamu dapat disampaikan dengan lebih lengkap. Sayang, kamu sudah buat kerja yang\nsangat bagus! Teruskan memberanikan diri untuk menghasilkan karya-karya baharu. Cikgu tak\n\nsabar nak melihat karya kamu yang seterusnya!”\n\nscript 3 \n“Kamu tanya kenapa hujan turun dari langit? Wah, soalan itu sangat bagus. Mari kita\nbayangkan bersama-sama. Matahari menyinari permukaan sungai. Titisan air menyerap banyak\nhaba, menjadi lebih ringan dan perlahan-lahan naik ke langit. Banyak titisan air berkumpul bersama\ndan akhirnya membentuk awan. Semakin banyak titisan air yang ada di dalam awan, semakin penuh\ndan padatlah awan itu. Akhirnya, awan sudah tidak mampu menampungnya lagi, lalu titisan air\njatuh semula ke permukaan Bumi. Itulah yang kita panggil hujan. Jadi, hujan bukanlah sebab awan\nsedang menangis, ya? Hujan terbentuk daripada titisan-titisan kecil air yang pergi berjalan-jalan ke\nlangit, kemudian pulang semula ke rumah. Sekarang, bolehkah kamu beritahu Cikgu, ke manakah\ntitisan air itu pergi terlebih dahulu?”"
+   "Language Learning": [
+    "“Mari kita mulakan dengan memahami terlebih dahulu maksud simple present tense. Simple present tense digunakan untuk menerangkan perbuatan yang berlaku dengan kerap atau menjadi kebiasaan, serta fakta umum. Ia juga boleh digunakan untuk menerangkan keadaan semasa. Apabila menyatakan kebenaran objektif, perkara yang wujud secara nyata atau fakta saintifik, serta peribahasa atau petikan terkenal, kita biasanya menggunakan simple present tense.”",
+    "“Baik, sekarang mari kita pergi selangkah lebih jauh. Lihat ayat ini dahulu dan perhatikan sama ada terdapat perkataan yang menunjukkan kekerapan, seperti ‘often’, ‘every day’ atau ‘always’. Selepas menemuinya, fikirkan semula: adakah perbuatan itu berlaku sekali sahaja, atau berlaku berulang kali? Sebaik sahaja anda memahami bahagian ini, anda sebenarnya sudah boleh menentukan tense yang patut digunakan.”",
+    "“Sekarang mari kita lihat bagaimana bentuk ayat berubah dalam simple present tense. Terdapat tiga bentuk utama, dan kita akan membincangkannya satu demi satu. Pertama, ayat afirmatif, iaitu bentuk positif yang paling asas. Subjek diletakkan di hadapan, diikuti oleh kata kerja untuk menyatakan sesuatu fakta secara langsung. Kedua, ayat negatif. Kita perlu menggunakan kata kerja bantu untuk membentuk ayat negatif. Ada satu perkara penting yang perlu diingat: selepas menggunakan kata kerja bantu, kata kerja utama mesti kembali kepada bentuk asas. Ini merupakan antara kesilapan yang paling biasa berlaku. Ketiga, soalan umum. Kata kerja bantu diletakkan di awal ayat, dan intonasi secara semula jadi meningkat pada penghujung ayat. Ketiga-tiga bentuk ayat ini sebenarnya mengikut logik asas yang sama. Selagi anda memahami peranan kata kerja bantu sebagai kunci utama, menukar antara bentuk-bentuk ayat ini tidak akan mengelirukan."
+   ],
+   "Lesson Explanation": [
+    "“Mari kita mulakan dengan memahami konsep ‘inersia’. Bayangkan situasi ini: apabila sebuah bas membrek secara tiba-tiba, tubuh anda secara automatik akan terdorong ke hadapan. Ini bukan kerana terdapat daya yang menolak tubuh anda ke hadapan, sebaliknya ia merupakan script inersia. Jadi, apakah itu inersia? Setiap objek mempunyai sifat yang menyebabkan objek tersebut cenderung untuk mengekalkan keadaan pergerakan asalnya. Dalam erti kata lain, objek yang pada mulanya dalam keadaan pegun cenderung untuk kekal pegun, manakala objek yang pada mulanya bergerak cenderung untuk terus bergerak pada halaju malar dalam garis lurus. Inilah yang kita kenali sebagai Hukum Pertama Newton, yang juga dikenali sebagai hukum inersia. Jadi, ingat satu perkara ini dahulu: inersia bukanlah satu daya, sebaliknya sifat yang sememangnya wujud dalam sesuatu objek.”",
+    "“Jika orang yang sama memijak kaki anda, anda mungkin tidak berasa terlalu sakit apabila dia memakai kasut tapak rata. Tetapi jika dia menukar kepada kasut tumit tinggi yang sangat nipis, anda mungkin terus menjerit kesakitan. Dayanya tidak berubah, jadi mengapa rasanya begitu berbeza? Jawapannya ialah tekanan. Tekanan menerangkan kesan sesuatu daya yang bertindak pada permukaan, dan nilainya adalah sama dengan daya dibahagikan dengan luas permukaan yang menerima daya tersebut. Jadi, prinsipnya agak mudah: apabila daya kekal malar, semakin kecil luas permukaan, semakin besar tekanannya. Mata pisau dibuat nipis dan hujung paku dibuat runcing untuk mengurangkan luas permukaan dan meningkatkan tekanan. Sebaliknya, tali beg dibuat lebar, manakala kereta kebal menggunakan rantai untuk meningkatkan luas permukaan dan mengurangkan tekanan. Satu formula sahaja boleh menerangkan kedua-dua sebab sesuatu benda boleh menjadi ‘tajam’ dan sebab sesuatu yang ‘berat’ boleh menghasilkan tekanan yang lebih rendah.”",
+    "“Api sebenarnya tidaklah sesukar atau semisteri yang mungkin kita sangkakan. Untuk pembakaran berlaku, hanya tiga syarat perlu wujud pada masa yang sama. Kita memanggilnya ‘segi tiga api’. Pertama, mesti ada bahan yang mudah terbakar. Kedua, bahan tersebut mesti bersentuhan dengan oksigen. Ketiga, suhunya mesti mencapai takat penyalaan bahan yang mudah terbakar itu. Ketiga-tiga syarat ini tidak boleh dipisahkan. Inilah kunci untuk memahami kedua-dua proses pembakaran dan cara memadamkan api. Jika kita melihatnya dari arah yang bertentangan, prinsip asas memadamkan api sebenarnya adalah dengan menghapuskan salah satu daripada tiga syarat tersebut. Menuangkan air ke atas api akan menurunkan suhu di bawah takat penyalaan. Menutup kuali yang terbakar dengan penutup akan memutuskan bekalan oksigen. Membersihkan rumput dan tumbuh-tumbuhan di sekeliling api akan menghapuskan bahan yang mudah terbakar. Jadi, kita tidak perlu menghafal setiap kaedah untuk memadamkan api. Cukup mulakan dengan memahami tiga syarat ini dan fikirkan secara terbalik, maka anda boleh memahami sendiri bagaimana pelbagai kaedah memadamkan api berfungsi.”"
+   ],
+   "Children’s Education": [
+    "“Sayang, jangan sedih kalau kamu masih belum dapat menyelesaikan soalan ini. Cikgu nak beritahu satu rahsia kecil: masa Cikgu sebaya kamu dulu, Cikgu pun selalu tersilap kira banyak-banyak kali. Semua orang akan melalui perkara seperti ini apabila mereka sedang belajar sesuatu yang baharu. Tak ada apa-apa yang perlu dimalukan. Sekarang, kita ketepikan soalan ini sekejap. Dengar cerita kecil Cikgu: ada dua biji epal di atas meja, kemudian Ibu bawa dua biji epal lagi. Mari kita kira bersama-sama. Satu, dua, tiga, empat. Sekarang, ada berapa biji epal di atas meja? — Betul, ada empat! Nampak? Kamu kira semuanya sendiri. Dua tambah dua sama dengan empat. Tak susah sangat pun, kan?”",
+    "“Sayang, Cikgu sudah terima lukisan kamu. Ada beberapa perkara yang memang sangat bagus tentang lukisan ini. Subjek utamanya ialah seorang budak perempuan yang memakai skirt bercorak bunga dan berdiri di tepi pantai. Warna yang digunakan pada subjek utama juga agak pelbagai. Garis-garisnya mengalir secara semula jadi, terutamanya pada bahagian garisan luar tubuh budak perempuan itu. Gabungan warnanya cerah dan harmoni, dengan laut berwarna biru, pasir kuning dan skirt merah jambu. Lukisan kamu juga mempunyai banyak elemen yang menarik, seperti awan, ombak dan pelampung. Idenya sangat comel. Untuk bahagian yang masih boleh dikembangkan, kamu boleh cuba menggunakan lebih banyak lapisan warna. Dari segi komposisi, kamu boleh membesarkan sedikit saiz watak supaya subjek utama lebih menonjol. Kamu juga boleh menambahkan beberapa elemen lain, seperti kulit kerang atau sebuah pulau kecil di tepi pantai, supaya idea kamu dapat disampaikan dengan lebih lengkap. Sayang, kamu sudah buat kerja yang sangat bagus! Teruskan memberanikan diri untuk menghasilkan karya-karya baharu. Cikgu tak\n\nsabar nak melihat karya kamu yang seterusnya!”",
+    "“Kamu tanya kenapa hujan turun dari langit? Wah, soalan itu sangat bagus. Mari kita bayangkan bersama-sama. Matahari menyinari permukaan sungai. Titisan air menyerap banyak haba, menjadi lebih ringan dan perlahan-lahan naik ke langit. Banyak titisan air berkumpul bersama dan akhirnya membentuk awan. Semakin banyak titisan air yang ada di dalam awan, semakin penuh dan padatlah awan itu. Akhirnya, awan sudah tidak mampu menampungnya lagi, lalu titisan air jatuh semula ke permukaan Bumi. Itulah yang kita panggil hujan. Jadi, hujan bukanlah sebab awan sedang menangis, ya? Hujan terbentuk daripada titisan-titisan kecil air yang pergi berjalan-jalan ke langit, kemudian pulang semula ke rumah. Sekarang, bolehkah kamu beritahu Cikgu, ke manakah titisan air itu pergi terlebih dahulu?”"
+   ]
   },
   "E-commerce live streaming": {
-    "High-Energy Host": "1. Hos Bertenaga Tinggi\n\nscript 1 \n“Semua yang baru sahaja menyertai siaran langsung ini, jangan terus scroll dulu. Hari ini\nkita ada sesi khas yang menampilkan produk-produk baharu daripada jenama kecantikan terkenal,\ndan kami telah menyediakan harga istimewa khas untuk semua yang menonton siaran langsung\nhari ini. Apa yang anda nak tahu dahulu? Tinggalkan sahaja di ruangan komen!”\n\nscript 2 \n“Selamat datang kepada semua yang baru sahaja menyertai kami! Promosi istimewa hari\nini saya akan terangkan sekali sahaja, ya? Semua produk terpilih akan mendapat diskaun istimewa\nsepanjang sesi siaran langsung ini. Kalau ada produk yang memang anda dah berkenan, tinggalkan\nsahaja namanya di ruangan komen supaya kita boleh bincangkan satu per satu nanti!”\n\nscript 3 \n“Jom, semua, cuba taip ‘nak’ di ruangan komen! Lagi ramai yang sertai, lagi meriah sesi\nsiaran langsung kita hari ini. Kami memang nak pastikan semua yang sudah meluangkan masa\nuntuk bersama kami dapat memiliki produk yang mereka suka dengan tawaran yang menarik!”",
-    "Fast-Paced Host for Driving Purchases": "2. Hos Pantas untuk Mendorong Pembelian\n\nscript 1 \n“Tinggal tiga minit sahaja lagi! Harga biasa ialah 399, tetapi hari ini sepanjang siaran\nlangsung, harganya cuma 99. Dengan harga ini, anda boleh dapatkan kualiti yang biasanya\nberharga jauh lebih tinggi. Tinggal 20 unit sahaja lagi. Bila dah habis, kami akan keluarkan produk\nini daripada pautan. Kalau anda memang dah lama tunggu produk ini, jangan lepaskan peluang!”\n\nscript 2 \n“Tinggal tiga minit sahaja lagi sebelum promosi tamat! Pautan ini juga akan ditutup tidak\nlama lagi. Jangan tunggu sehingga promosi tamat baru nak tanya tentang harga, sebab selepas\npromosi berakhir, kami tak dapat tawarkan harga yang sama lagi. Cuba lihat di bahagian kiri atas,\ndan jangan lupa tebus kupon anda dahulu. Kupon adalah terhad, dan dengan kupon ini, anda masih\nboleh dapat potongan tambahan sebanyak\n50. Jadi, tebus kupon dahulu, kemudian teruskan ke pembayaran!”\n\nscript 3 \n“Kalau anda masih tak pasti, tak perlu fikir terlalu lama. Kami menerima pemulangan atas\napa-apa sebab dalam tempoh tujuh hari, dan perlindungan penghantaran juga tersedia. Jadi, kalau\nproduk sampai dan tidak memenuhi jangkaan anda, anda masih boleh memulangkannya. Kalau\nanda risau produk ini mungkin tidak sesuai untuk anda, anda juga boleh lihat bahawa ramai pembeli\ndalam sesi siaran langsung ini sudah membuat pesanan. Jadi, kalau produk ini memenuhi keperluan\nanda, teruskan sahaja dan buat pembayaran!”",
-    "Product Recommendation Host": "3. Hos Cadangan Produk\n\nMalay Casting Script • Page 16\n\nscript 1 \n“Saya nak kongsikan sedikit tentang produk ini. Saya sendiri dah menggunakannya hampir\nsetahun, dan tak sangka, lama-lama saya semakin suka menggunakannya. Teksturnya memang\nringan, dan apabila disapu pada wajah, ia tak terasa berat atau membuatkan kulit terasa panas.\nWalaupun digunakan ketika cuaca panas, pada saya ia agak selesa. Saya juga pernah nampak\nproduk yang sama di atas meja solek beberapa orang selebriti, jadi memang agak ramai yang\nmenggunakannya. Kalau anda sedang mencari produk dengan tekstur yang ringan, saya rasa\nproduk ini memang boleh dicuba.”\n\nscript 2 \n“Saya sebenarnya mula tahu tentang produk ini daripada cadangan seorang kawan.\nSejujurnya, masa mula-mula mencubanya, saya tak letak harapan terlalu tinggi, tetapi selepas\nmenggunakannya, saya akhirnya beli lagi. Saya juga rasa baunya memang sesuai—tak terlalu kuat,\ntetapi masih mempunyai haruman yang elegan. Malah, ketika saya memakai minyak wangi ini di\nluar, pernah ada seseorang bertanya minyak wangi apa yang saya gunakan. Jadi, kalau anda suka\nharuman yang lembut tetapi masih mempunyai kehadiran yang ketara, anda mungkin boleh cuba\nyang ini.”\n\nscript 3 \n“Ini antara perkara yang agak menarik yang saya temui kebelakangan ini. Harganya\ntidaklah terlalu mahal, tetapi dari segi rupa dan kualiti, ia terasa lebih baik daripada yang saya\njangkakan. Reka bentuknya juga ringkas, jadi ia nampak elok diletakkan di mana-mana sudut\nrumah. Beberapa orang kawan yang pernah mencubanya pun kata mereka nak beli satu lagi\nsebagai simpanan. Jadi, kalau anda sedang mencari sesuatu seperti ini, produk ini memang boleh\ndipertimbangkan.”",
-    "Youthful, High-Energy Fast-Moving Consumer Goods (FMCG) Advertisement": "1. Iklan FMCG Bertenaga Tinggi dan Berjiwa Muda\n\nscript 1 \n“Siapa kata perjalanan ke tempat kerja mesti sentiasa membosankan? Sarungkan kasut ini,\ndan tapaknya yang berkusyen serta fleksibel terasa seolah-olah ada spring di bawahnya. Sama ada\nanda sedang tergesa-gesa mengejar kereta api, menaiki tangga atau berjoging selepas waktu kerja,\nsatu pasang sahaja sudah mencukupi. Ada tiga pilihan warna yang semuanya bergaya. Jadi, yang\nmana satu anda nak pakai hari ini? Pilih sahaja yang paling sesuai dengan mood anda.”\n\nscript 2 \n“Masih rasa geram sebab rambut anda kering dan susah diurus? Dengan formula\nterbaharunya, serum penjagaan rambut ini mengandungi tiga jenis protein berasaskan tumbuhan\nuntuk membantu menjaga rambut anda dari akar hingga ke hujung. Dalam masa hanya tujuh hari,\nkelembutan rambut didakwa boleh meningkat sehingga enam puluh peratus. Malah, rambut yang\nrosak akibat pewarnaan dan penggayaan juga boleh mendapat penjagaan semula. Pesan sekarang\ndan dapatkan tawaran beli satu percuma satu!”\n\nscript 3 \n“Detergen biasa mungkin hanya membersihkan kotoran pada permukaan. Tetapi detergen\ndengan enzim aktif ini direka untuk meresap lebih jauh ke dalam serat kain, membantu\nmenguraikan kesan minyak, peluh dan malah kesan darah yang degil. Ia juga boleh digunakan\ndengan air sejuk untuk membersihkan pakaian sambil membantu mengekalkan warna dan keadaan\nfabrik. Malah, ia juga lebih meyakinkan untuk digunakan pada pakaian bayi dan pakaian ibu selepas\nbersalin. Satu botol untuk memenuhi semua keperluan cucian pakaian keluarga anda.”"
+   "High-Energy Host": [
+    "“Semua yang baru sahaja menyertai siaran langsung ini, jangan terus scroll dulu. Hari ini kita ada sesi khas yang menampilkan produk-produk baharu daripada jenama kecantikan terkenal, dan kami telah menyediakan harga istimewa khas untuk semua yang menonton siaran langsung hari ini. Apa yang anda nak tahu dahulu? Tinggalkan sahaja di ruangan komen!”",
+    "“Selamat datang kepada semua yang baru sahaja menyertai kami! Promosi istimewa hari ini saya akan terangkan sekali sahaja, ya? Semua produk terpilih akan mendapat diskaun istimewa sepanjang sesi siaran langsung ini. Kalau ada produk yang memang anda dah berkenan, tinggalkan sahaja namanya di ruangan komen supaya kita boleh bincangkan satu per satu nanti!”",
+    "“Jom, semua, cuba taip ‘nak’ di ruangan komen! Lagi ramai yang sertai, lagi meriah sesi siaran langsung kita hari ini. Kami memang nak pastikan semua yang sudah meluangkan masa untuk bersama kami dapat memiliki produk yang mereka suka dengan tawaran yang menarik!”"
+   ],
+   "Fast-Paced Host for Driving Purchases": [
+    "“Tinggal tiga minit sahaja lagi! Harga biasa ialah 399, tetapi hari ini sepanjang siaran langsung, harganya cuma 99. Dengan harga ini, anda boleh dapatkan kualiti yang biasanya berharga jauh lebih tinggi. Tinggal 20 unit sahaja lagi. Bila dah habis, kami akan keluarkan produk ini daripada pautan. Kalau anda memang dah lama tunggu produk ini, jangan lepaskan peluang!”",
+    "“Tinggal tiga minit sahaja lagi sebelum promosi tamat! Pautan ini juga akan ditutup tidak lama lagi. Jangan tunggu sehingga promosi tamat baru nak tanya tentang harga, sebab selepas promosi berakhir, kami tak dapat tawarkan harga yang sama lagi. Cuba lihat di bahagian kiri atas, dan jangan lupa tebus kupon anda dahulu. Kupon adalah terhad, dan dengan kupon ini, anda masih boleh dapat potongan tambahan sebanyak 50. Jadi, tebus kupon dahulu, kemudian teruskan ke pembayaran!”",
+    "“Kalau anda masih tak pasti, tak perlu fikir terlalu lama. Kami menerima pemulangan atas apa-apa sebab dalam tempoh tujuh hari, dan perlindungan penghantaran juga tersedia. Jadi, kalau produk sampai dan tidak memenuhi jangkaan anda, anda masih boleh memulangkannya. Kalau anda risau produk ini mungkin tidak sesuai untuk anda, anda juga boleh lihat bahawa ramai pembeli dalam sesi siaran langsung ini sudah membuat pesanan. Jadi, kalau produk ini memenuhi keperluan anda, teruskan sahaja dan buat pembayaran!”"
+   ],
+   "Product Recommendation Host": [
+    "“Saya nak kongsikan sedikit tentang produk ini. Saya sendiri dah menggunakannya hampir setahun, dan tak sangka, lama-lama saya semakin suka menggunakannya. Teksturnya memang ringan, dan apabila disapu pada wajah, ia tak terasa berat atau membuatkan kulit terasa panas. Walaupun digunakan ketika cuaca panas, pada saya ia agak selesa. Saya juga pernah nampak produk yang sama di atas meja solek beberapa orang selebriti, jadi memang agak ramai yang menggunakannya. Kalau anda sedang mencari produk dengan tekstur yang ringan, saya rasa produk ini memang boleh dicuba.”",
+    "“Saya sebenarnya mula tahu tentang produk ini daripada cadangan seorang kawan. Sejujurnya, masa mula-mula mencubanya, saya tak letak harapan terlalu tinggi, tetapi selepas menggunakannya, saya akhirnya beli lagi. Saya juga rasa baunya memang sesuai—tak terlalu kuat, tetapi masih mempunyai haruman yang elegan. Malah, ketika saya memakai minyak wangi ini di luar, pernah ada seseorang bertanya minyak wangi apa yang saya gunakan. Jadi, kalau anda suka haruman yang lembut tetapi masih mempunyai kehadiran yang ketara, anda mungkin boleh cuba yang ini.”",
+    "“Ini antara perkara yang agak menarik yang saya temui kebelakangan ini. Harganya tidaklah terlalu mahal, tetapi dari segi rupa dan kualiti, ia terasa lebih baik daripada yang saya jangkakan. Reka bentuknya juga ringkas, jadi ia nampak elok diletakkan di mana-mana sudut rumah. Beberapa orang kawan yang pernah mencubanya pun kata mereka nak beli satu lagi sebagai simpanan. Jadi, kalau anda sedang mencari sesuatu seperti ini, produk ini memang boleh dipertimbangkan.”"
+   ],
+   "Youthful, High-Energy Fast-Moving Consumer Goods (FMCG) Advertisement": [
+    "“Siapa kata perjalanan ke tempat kerja mesti sentiasa membosankan? Sarungkan kasut ini, dan tapaknya yang berkusyen serta fleksibel terasa seolah-olah ada spring di bawahnya. Sama ada anda sedang tergesa-gesa mengejar kereta api, menaiki tangga atau berjoging selepas waktu kerja, satu pasang sahaja sudah mencukupi. Ada tiga pilihan warna yang semuanya bergaya. Jadi, yang mana satu anda nak pakai hari ini? Pilih sahaja yang paling sesuai dengan mood anda.”",
+    "“Masih rasa geram sebab rambut anda kering dan susah diurus? Dengan formula terbaharunya, serum penjagaan rambut ini mengandungi tiga jenis protein berasaskan tumbuhan untuk membantu menjaga rambut anda dari akar hingga ke hujung. Dalam masa hanya tujuh hari, kelembutan rambut didakwa boleh meningkat sehingga enam puluh peratus. Malah, rambut yang rosak akibat pewarnaan dan penggayaan juga boleh mendapat penjagaan semula. Pesan sekarang dan dapatkan tawaran beli satu percuma satu!”",
+    "“Detergen biasa mungkin hanya membersihkan kotoran pada permukaan. Tetapi detergen dengan enzim aktif ini direka untuk meresap lebih jauh ke dalam serat kain, membantu menguraikan kesan minyak, peluh dan malah kesan darah yang degil. Ia juga boleh digunakan dengan air sejuk untuk membersihkan pakaian sambil membantu mengekalkan warna dan keadaan fabrik. Malah, ia juga lebih meyakinkan untuk digunakan pada pakaian bayi dan pakaian ibu selepas bersalin. Satu botol untuk memenuhi semua keperluan cucian pakaian keluarga anda.”"
+   ]
   },
   "Advertisement": {
-    "Cinematic Authoritative Narration": "2. Narasi Sinematik Berwibawa\n\nscript 1 \n“Jalan pergunungan. Pukul lima pagi. Kabus masih belum hilang sepenuhnya, tetapi enjin\nsudah pun hidup. Tangan di stereng, lebih tenang daripada degupan jantung. Ada yang mungkin\nbertanya, kenapa memandu sejauh ini? Jawapannya ada pada angin. Mercedes-Benz. Biarkan jalan\nmemberikan jawapannya.”\n\nscript 2 \n“Lapan puluh lapan kekunci. Tiga ratus tali. Dan hampir sepanjang hayat seorang\njuruteknik piano yang didedikasikan untuk menyempurnakannya. Kami tidak mencipta bunyinya.\nKami hanya membantu melodi yang sejak awal tersembunyi di dalam kayu perlahan-lahan muncul.\nPiano Yamaha. Menanti mereka yang benar-benar memahaminya.”\n\nscript 3 \n“Masa ialah hakim yang paling adil. Ia menyingkirkan segala bunyi yang tidak perlu dan\nmeninggalkan apa yang benar-benar mampu bertahan. Selama tiga puluh tahun, kami hanya\nmelakukan satu perkara—menyempurnakan setiap perincian ke tahap yang tertinggi. Kerana kami\ntahu, hanya sesuatu yang mampu bertahan menghadapi ujian masa layak dipanggil klasik. Jam\ntangan Cartier. Ketukangan yang kekal tidak berubah.”",
-    "Premium Brand Narration": "3. Narasi Jenama Premium\n\nscript 1 \n“Keanggunan sebenar tidak pernah memerlukan perhatian. Ia tersembunyi dalam setiap\nbutir mutiara, dalam setiap gerakan tangan yang menangkap cahaya. Sejak tahun 1954, Cartier\ntelah menganyam perjalanan masa melalui hasil ketukangannya. Ada sesuatu yang begitu bernilai\nsehingga layak diwariskan dari satu generasi ke generasi seterusnya. Cartier. Keindahan yang tidak\nlapuk ditelan masa.”\n\nscript 2 \n“Haruman pembukaan ialah bergamot segar pada waktu pagi. Perlahan-lahan, nota iris\nyang lembut mula muncul di bahagian tengah. Akhirnya, ia kekal pada selendang kasmir—kayu\ncedar dengan sedikit sentuhan kasturi. Ia tidak cuba memikat sesiapa. Ia hanya meninggalkan jejak\nketika anda melangkah pergi, seperti bayangan yang membuatkan orang ingin menoleh semula.”\n\nscript 3 \n“Cahaya bintang mengambil masa berbilion tahun untuk sampai ke Bumi. Sebutir berlian\nyang terletak di hujung jari anda juga membawa kisah yang hampir serupa. Ia tidak mengejar masa\ndan tidak mengikut trend. Kerana ia adalah dirinya sendiri—cahaya yang dibentuk oleh masa. Van\nCleef & Arpels. Dengan galaksi sebagai saksinya, mencipta sesuatu yang abadi.”",
-    "Warm Storytelling Narration": "4. Narasi Penceritaan yang Hangat\n\nscript 1 \n“Sebaik sahaja pintu dibuka, suara yang tidak asing lagi kedengaran dari dalam rumah.\nSamsung Smart Home membantu menemani setiap saat ketika kita kembali berkumpul, meluahkan\nsegala rasa prihatin yang selama ini tidak sempat kita ungkapkan dengan kata-kata.”\n\nscript 2 \n“Peti sejuk ini mengingati banyak perkara. Ia mengingati strawberi yang dibeli sendiri oleh\nanak perempuannya buat kali pertama. Ia mengingati sup tulang rusuk yang diam-diam\ndimasukkan oleh Ibu. Ia mengingati sepiring ladu yang sudah tidak muat dimasukkan ke dalamnya\npada malam Tahun Baharu Cina. Ia tidak pernah berkata ‘Saya sayang kamu’, tetapi ia menyimpan\nkisah empat musim kehidupan sebuah keluarga.”\n\nscript 3 \n“Ketika dia meninggal dunia, anaknya baru sahaja mula bersekolah rendah. Hari-hari yang\nmendatang bukanlah sesuatu yang mudah. Namun, wang yang dinyatakan dalam polisi insurans\ntersebut membantu membiayai pendidikannya, sehinggalah tiba hari dia akhirnya menyarungkan\ngaun pengantin. Sesetengah janji masih boleh ditunaikan, walaupun orang yang membuat janji itu\nsudah tiada lagi.”"
+   "Cinematic Authoritative Narration": [
+    "“Jalan pergunungan. Pukul lima pagi. Kabus masih belum hilang sepenuhnya, tetapi enjin sudah pun hidup. Tangan di stereng, lebih tenang daripada degupan jantung. Ada yang mungkin bertanya, kenapa memandu sejauh ini? Jawapannya ada pada angin. Mercedes-Benz. Biarkan jalan memberikan jawapannya.”",
+    "“Lapan puluh lapan kekunci. Tiga ratus tali. Dan hampir sepanjang hayat seorang juruteknik piano yang didedikasikan untuk menyempurnakannya. Kami tidak mencipta bunyinya. Kami hanya membantu melodi yang sejak awal tersembunyi di dalam kayu perlahan-lahan muncul. Piano Yamaha. Menanti mereka yang benar-benar memahaminya.”",
+    "“Masa ialah hakim yang paling adil. Ia menyingkirkan segala bunyi yang tidak perlu dan meninggalkan apa yang benar-benar mampu bertahan. Selama tiga puluh tahun, kami hanya melakukan satu perkara—menyempurnakan setiap perincian ke tahap yang tertinggi. Kerana kami tahu, hanya sesuatu yang mampu bertahan menghadapi ujian masa layak dipanggil klasik. Jam tangan Cartier. Ketukangan yang kekal tidak berubah.”"
+   ],
+   "Premium Brand Narration": [
+    "“Keanggunan sebenar tidak pernah memerlukan perhatian. Ia tersembunyi dalam setiap butir mutiara, dalam setiap gerakan tangan yang menangkap cahaya. Sejak tahun 1954, Cartier telah menganyam perjalanan masa melalui hasil ketukangannya. Ada sesuatu yang begitu bernilai sehingga layak diwariskan dari satu generasi ke generasi seterusnya. Cartier. Keindahan yang tidak lapuk ditelan masa.”",
+    "“Haruman pembukaan ialah bergamot segar pada waktu pagi. Perlahan-lahan, nota iris yang lembut mula muncul di bahagian tengah. Akhirnya, ia kekal pada selendang kasmir—kayu cedar dengan sedikit sentuhan kasturi. Ia tidak cuba memikat sesiapa. Ia hanya meninggalkan jejak ketika anda melangkah pergi, seperti bayangan yang membuatkan orang ingin menoleh semula.”",
+    "“Cahaya bintang mengambil masa berbilion tahun untuk sampai ke Bumi. Sebutir berlian yang terletak di hujung jari anda juga membawa kisah yang hampir serupa. Ia tidak mengejar masa dan tidak mengikut trend. Kerana ia adalah dirinya sendiri—cahaya yang dibentuk oleh masa. Van Cleef & Arpels. Dengan galaksi sebagai saksinya, mencipta sesuatu yang abadi.”"
+   ],
+   "Warm Storytelling Narration": [
+    "“Sebaik sahaja pintu dibuka, suara yang tidak asing lagi kedengaran dari dalam rumah. Samsung Smart Home membantu menemani setiap saat ketika kita kembali berkumpul, meluahkan segala rasa prihatin yang selama ini tidak sempat kita ungkapkan dengan kata-kata.”",
+    "“Peti sejuk ini mengingati banyak perkara. Ia mengingati strawberi yang dibeli sendiri oleh anak perempuannya buat kali pertama. Ia mengingati sup tulang rusuk yang diam-diam dimasukkan oleh Ibu. Ia mengingati sepiring ladu yang sudah tidak muat dimasukkan ke dalamnya pada malam Tahun Baharu Cina. Ia tidak pernah berkata ‘Saya sayang kamu’, tetapi ia menyimpan kisah empat musim kehidupan sebuah keluarga.”",
+    "“Ketika dia meninggal dunia, anaknya baru sahaja mula bersekolah rendah. Hari-hari yang mendatang bukanlah sesuatu yang mudah. Namun, wang yang dinyatakan dalam polisi insurans tersebut membantu membiayai pendidikannya, sehinggalah tiba hari dia akhirnya menyarungkan gaun pengantin. Sesetengah janji masih boleh ditunaikan, walaupun orang yang membuat janji itu sudah tiada lagi.”"
+   ]
   },
   "News": {
-    "Multimedia News Anchor": "1. Pembaca Berita Multimedia\n\nscript 1 \n“Selamat petang. Berita utama malam ini: Pertubuhan Kesihatan Sedunia secara rasmi\ntelah mengeluarkan laporan tahunannya, yang menonjolkan peningkatan ketara dalam\ninfrastruktur sanitasi alam sekitar di pelbagai kawasan di Asia Tenggara. Inisiatif yang dikenali\nsebagai ‘Visi 2030’ ini bertujuan menyediakan akses kepada air bersih untuk lebih daripada lima juta\npenduduk di rantau ini menjelang penghujung dekad. Pakar percaya inisiatif ini berpotensi\nmengurangkan penyakit bawaan air di rantau ini sehingga hampir empat puluh peratus.”\n\nscript 2 \n“Seterusnya, perhatian beralih kepada pasaran saham. Dipengaruhi oleh jangkaan yang\nsemakin meningkat terhadap inflasi, tiga indeks saham utama Amerika Syarikat bergerak menurun\ndalam dagangan yang tidak menentu hari ini. Purata Perindustrian Dow Jones jatuh sebanyak satu\nperpuluhan dua peratus, atau kira-kira 450 mata, dan ditutup pada paras 38,125.50 mata. Dalam\nkalangan saham individu, syarikat teknologi gergasi Vitesse, yang didagangkan di bawah simbol\nticker VRX, mengalami kejatuhan mendadak selepas keputusan pendapatan suku kedua syarikat itu\nberada di bawah jangkaan. Harga sahamnya jatuh sebanyak 14.30 dolar AS sesaham. Walau\nbagaimanapun, sektor komoditi bergerak ke arah yang bertentangan. Niaga hadapan minyak\nmentah utama meningkat sebanyak dua perpuluhan lima peratus, dan ditutup pada paras 84.20\ndolar AS setong.”\n\nscript 3 \n“Seterusnya, kita beralih kepada perkembangan terkini dalam bidang teknologi dan\nmasyarakat. Pusat Penyelidikan Pembangunan Bandar Asia-Pasifik hari ini mengumumkan program\nperintis pengangkutan pintar. Pada fasa awal, sistem pengurusan pengangkutan awam generasi\nbaharu akan dilaksanakan di dua belas bandar. Sistem ini akan melaraskan selang waktu pelepasan\ndan laluan kenderaan secara dinamik berdasarkan perubahan jumlah penumpang pada waktu yang\nberbeza sepanjang hari. Pusat penyelidikan tersebut berkata projek perintis ini dijangka meliputi\nlebih daripada 200 laluan bas, dengan tumpuan untuk menangani kesesakan lalu lintas pada waktu\npuncak pagi dan petang, tempoh menunggu yang terlalu lama serta ketidakseimbangan\npengagihan kapasiti di beberapa laluan tertentu. Selepas projek ini bermula, setiap bandar perintis\nakan terus menilai keberkesanan sistem tersebut menggunakan data seperti maklum balas\npenumpang, ketepatan masa kenderaan dan purata tempoh menunggu.”",
-    "Entertainment News Anchor": "2. Pembaca Berita Hiburan\n\nscript 1 \n“Baiklah, kisah ‘Puteri yang Hilang’ dari UK akhirnya memasuki babak baharu. Dalam satu\nacara diraja baru-baru ini, puteri tersebut akhirnya muncul bersama tiga orang anaknya. Mereka\nbukan sahaja menyertai perarakan kenderaan, malah turut dilihat melambai dan berinteraksi\ndengan orang ramai dari balkoni Istana Buckingham. Keluarga itu kelihatan begitu rapat dan\nbahagia sehingga kemunculan mereka terus menarik perhatian orang ramai. Selepas\ngambar-gambar tersebut disiarkan secara langsung ke seluruh dunia, ramai pengguna internet mula memberikan komen. Ada juga yang mengkritik mereka yang sebelum ini menyebarkan\npelbagai spekulasi tentang keberadaan puteri tersebut. Menurut mereka, hanya kerana puteri itu\ntidak muncul selama kira-kira 180 hari, atau enam bulan, tidak bermakna orang ramai patut terus\nmenyebarkan khabar angin tentang keadaannya. Perdebatan di media sosial sekali lagi menjadi\nhangat, termasuk perbincangan mengenai keluarga diraja Britain dan pelbagai teori yang sebelum\nini beredar.”\n\nscript 2 \n“Kebelakangan ini, sebuah rancangan realiti pengembaraan yang dipanggil ‘Weekend\nPartners’ tiba-tiba menjadi sangat popular. Sebelum rancangan itu ditayangkan, ramai penonton\nmelihat senarai tetamu dan menganggap ia sekadar program pengembaraan biasa: selebriti\nmengunjungi destinasi pelancongan, menyertai beberapa permainan, kemudian mengakhiri\nrancangan dengan babak penuh emosi yang sudah banyak kali kita lihat sebelum ini. Tetapi selepas ditayangkan, penonton mendapati sesuatu yang berbeza. Sebaliknya, pasukan produksi membawa para peserta terus ke sebuah pekan kecil yang belum pernah mereka kunjungi sebelum ini. Mereka hanya diberikan sebuah peta yang dilukis dengan tangan dan bajet aktiviti yang sangat terhad.\nDaripada mencari tempat penginapan dan merancang laluan perjalanan, sehinggalah menukar rancangan pengangkutan dan menaiki bas untuk menjimatkan wang, pelbagai situasi tidak dijangka terus berlaku. Dan situasi-situasi inilah yang membuatkan rancangan tersebut terasa jauh lebih\ntulen dan menghiburkan.”\n\nscript 3 \n“Sudah tentu, selepas rancangan itu menjadi popular, ada juga penonton yang mula\nmempersoalkan sama ada konflik tertentu yang berlaku sebenarnya telah dirancang terlebih\ndahulu. Bagaimanapun, sebuah rancangan realiti tetap perlu mengambil kira rentak dan nilai hiburannya. Berapa banyak reaksi yang dilihat di hadapan kamera benar-benar berlaku secara spontan, dan berapa banyak pula yang dipilih melalui proses penyuntingan, sukar untuk ditentukan hanya berdasarkan beberapa klip. Namun, berdasarkan reaksi penonton setakat ini, mungkin perkara yang sebenarnya mereka nikmati bukanlah jumlah situasi tidak dijangka yang dialami oleh para peserta, tetapi hakikat bahawa rancangan ini tidak memaksa semua orang untuk sentiasa\nmemainkan watak yang sama. Apabila seseorang sesekali menunjukkan sisi diri mereka yang berbeza daripada kebiasaan, penonton mungkin lebih mudah melihat dan menghayati sisi kemanusiaan mereka. Adakah suasana yang begitu semula jadi ini akan berterusan dalam\nepisod-episod akan datang? Kita tunggu dan lihat bagaimana rancangan ini berkembang.”",
-    "Economic News Anchor": "3. Pembaca Berita Ekonomi\n\nscript 1 \n“Dalam sektor ekonomi, Yuanlan Technology telah mengeluarkan data operasi suku\ntahunan terbaharunya. Pendapatan syarikat meningkat sebanyak lapan perpuluhan dua peratus berbanding tahun sebelumnya, manakala keuntungan bersih menurun sebanyak tiga perpuluhan\nsatu peratus. Kedua-dua indikator ini menunjukkan trend yang berbeza. Pendapatan meningkat berbanding tempoh yang sama tahun lalu, manakala keuntungan bersih mengalami sedikit\npenurunan. Mengenai perubahan keuntungan bersih tersebut, syarikat menyatakan bahawa peningkatan pelaburan dalam penyelidikan dan pembangunan merupakan faktor utama. Maklumat ini mencerminkan prestasi operasi Yuanlan Technology bagi suku tahun tersebut berbanding tempoh yang sama pada tahun sebelumnya.”\n\nscript 2 \n“Apabila melihat hubungan antara kedua-dua angka ini, peningkatan pendapatan tidak semestinya bermakna keuntungan bersih sesebuah syarikat akan meningkat pada kadar yang sama.\nDalam operasi perniagaan, peningkatan pelaburan dalam penyelidikan dan pembangunan boleh menyebabkan perbelanjaan tambahan yang mungkin mempengaruhi prestasi keuntungan dalam tempoh tertentu. Yuanlan Technology telah mengenal pasti peningkatan pelaburan dalam penyelidikan dan pembangunan sebagai sebab utama penurunan keuntungan bersih berbanding tahun sebelumnya. Walau bagaimanapun, berdasarkan tiga maklumat yang tersedia pada masa ini, masih belum dapat ditentukan dengan lebih terperinci bagaimana dana penyelidikan tersebut akan digunakan, tempoh pelaburan atau hasil berpotensi yang mungkin dicapai pada masa hadapan.\nOleh itu, adalah tidak wajar untuk membuat kesimpulan lanjut mengenai trend jangka panjang syarikat.”\n\nscript 3 \n“Apabila menganalisis data suku tahunan, perubahan pendapatan, perubahan keuntungan\ndan penjelasan syarikat mengenai sebab di sebalik perubahan tersebut perlu diperiksa secara berasingan bagi mengelakkan kesimpulan dibuat hanya berdasarkan satu indikator. Pada suku tahun ini, pendapatan Yuanlan Technology meningkat sebanyak lapan perpuluhan dua peratus berbanding tahun sebelumnya, manakala keuntungan bersih menurun sebanyak tiga perpuluhan satu peratus. Kedua-dua angka ini perlu difahami dalam tempoh pelaporan yang sama. Pada masa yang sama, kenyataan syarikat mengenai peningkatan pelaburan dalam penyelidikan dan pembangunan berfungsi sebagai penjelasan terhadap faktor utama di sebalik perubahan keuntungan tersebut. Maklumat ini hanya bertujuan menggambarkan keadaan operasi suku tahunan syarikat fiksyen tersebut dan tidak berkaitan dengan penilaian harga pasaran atau cadangan pelaburan.”"
+   "Multimedia News Anchor": [
+    "“Selamat petang. Berita utama malam ini: Pertubuhan Kesihatan Sedunia secara rasmi telah mengeluarkan laporan tahunannya, yang menonjolkan peningkatan ketara dalam infrastruktur sanitasi alam sekitar di pelbagai kawasan di Asia Tenggara. Inisiatif yang dikenali sebagai ‘Visi 2030’ ini bertujuan menyediakan akses kepada air bersih untuk lebih daripada lima juta penduduk di rantau ini menjelang penghujung dekad. Pakar percaya inisiatif ini berpotensi mengurangkan penyakit bawaan air di rantau ini sehingga hampir empat puluh peratus.”",
+    "“Seterusnya, perhatian beralih kepada pasaran saham. Dipengaruhi oleh jangkaan yang semakin meningkat terhadap inflasi, tiga indeks saham utama Amerika Syarikat bergerak menurun dalam dagangan yang tidak menentu hari ini. Purata Perindustrian Dow Jones jatuh sebanyak satu perpuluhan dua peratus, atau kira-kira 450 mata, dan ditutup pada paras 38,125.50 mata. Dalam kalangan saham individu, syarikat teknologi gergasi Vitesse, yang didagangkan di bawah simbol ticker VRX, mengalami kejatuhan mendadak selepas keputusan pendapatan suku kedua syarikat itu berada di bawah jangkaan. Harga sahamnya jatuh sebanyak 14.30 dolar AS sesaham. Walau bagaimanapun, sektor komoditi bergerak ke arah yang bertentangan. Niaga hadapan minyak mentah utama meningkat sebanyak dua perpuluhan lima peratus, dan ditutup pada paras 84.20 dolar AS setong.”",
+    "“Seterusnya, kita beralih kepada perkembangan terkini dalam bidang teknologi dan masyarakat. Pusat Penyelidikan Pembangunan Bandar Asia-Pasifik hari ini mengumumkan program perintis pengangkutan pintar. Pada fasa awal, sistem pengurusan pengangkutan awam generasi baharu akan dilaksanakan di dua belas bandar. Sistem ini akan melaraskan selang waktu pelepasan dan laluan kenderaan secara dinamik berdasarkan perubahan jumlah penumpang pada waktu yang berbeza sepanjang hari. Pusat penyelidikan tersebut berkata projek perintis ini dijangka meliputi lebih daripada 200 laluan bas, dengan tumpuan untuk menangani kesesakan lalu lintas pada waktu puncak pagi dan petang, tempoh menunggu yang terlalu lama serta ketidakseimbangan pengagihan kapasiti di beberapa laluan tertentu. Selepas projek ini bermula, setiap bandar perintis akan terus menilai keberkesanan sistem tersebut menggunakan data seperti maklum balas penumpang, ketepatan masa kenderaan dan purata tempoh menunggu.”"
+   ],
+   "Entertainment News Anchor": [
+    "“Baiklah, kisah ‘Puteri yang Hilang’ dari UK akhirnya memasuki babak baharu. Dalam satu acara diraja baru-baru ini, puteri tersebut akhirnya muncul bersama tiga orang anaknya. Mereka bukan sahaja menyertai perarakan kenderaan, malah turut dilihat melambai dan berinteraksi dengan orang ramai dari balkoni Istana Buckingham. Keluarga itu kelihatan begitu rapat dan bahagia sehingga kemunculan mereka terus menarik perhatian orang ramai. Selepas gambar-gambar tersebut disiarkan secara langsung ke seluruh dunia, ramai pengguna internet mula memberikan komen. Ada juga yang mengkritik mereka yang sebelum ini menyebarkan pelbagai spekulasi tentang keberadaan puteri tersebut. Menurut mereka, hanya kerana puteri itu tidak muncul selama kira-kira 180 hari, atau enam bulan, tidak bermakna orang ramai patut terus menyebarkan khabar angin tentang keadaannya. Perdebatan di media sosial sekali lagi menjadi hangat, termasuk perbincangan mengenai keluarga diraja Britain dan pelbagai teori yang sebelum ini beredar.”",
+    "“Kebelakangan ini, sebuah rancangan realiti pengembaraan yang dipanggil ‘Weekend Partners’ tiba-tiba menjadi sangat popular. Sebelum rancangan itu ditayangkan, ramai penonton melihat senarai tetamu dan menganggap ia sekadar program pengembaraan biasa: selebriti mengunjungi destinasi pelancongan, menyertai beberapa permainan, kemudian mengakhiri rancangan dengan babak penuh emosi yang sudah banyak kali kita lihat sebelum ini. Tetapi selepas ditayangkan, penonton mendapati sesuatu yang berbeza. Sebaliknya, pasukan produksi membawa para peserta terus ke sebuah pekan kecil yang belum pernah mereka kunjungi sebelum ini. Mereka hanya diberikan sebuah peta yang dilukis dengan tangan dan bajet aktiviti yang sangat terhad. Daripada mencari tempat penginapan dan merancang laluan perjalanan, sehinggalah menukar rancangan pengangkutan dan menaiki bas untuk menjimatkan wang, pelbagai situasi tidak dijangka terus berlaku. Dan situasi-situasi inilah yang membuatkan rancangan tersebut terasa jauh lebih tulen dan menghiburkan.”",
+    "“Sudah tentu, selepas rancangan itu menjadi popular, ada juga penonton yang mula mempersoalkan sama ada konflik tertentu yang berlaku sebenarnya telah dirancang terlebih dahulu. Bagaimanapun, sebuah rancangan realiti tetap perlu mengambil kira rentak dan nilai hiburannya. Berapa banyak reaksi yang dilihat di hadapan kamera benar-benar berlaku secara spontan, dan berapa banyak pula yang dipilih melalui proses penyuntingan, sukar untuk ditentukan hanya berdasarkan beberapa klip. Namun, berdasarkan reaksi penonton setakat ini, mungkin perkara yang sebenarnya mereka nikmati bukanlah jumlah situasi tidak dijangka yang dialami oleh para peserta, tetapi hakikat bahawa rancangan ini tidak memaksa semua orang untuk sentiasa memainkan watak yang sama. Apabila seseorang sesekali menunjukkan sisi diri mereka yang berbeza daripada kebiasaan, penonton mungkin lebih mudah melihat dan menghayati sisi kemanusiaan mereka. Adakah suasana yang begitu semula jadi ini akan berterusan dalam episod-episod akan datang? Kita tunggu dan lihat bagaimana rancangan ini berkembang.”"
+   ],
+   "Economic News Anchor": [
+    "“Dalam sektor ekonomi, Yuanlan Technology telah mengeluarkan data operasi suku tahunan terbaharunya. Pendapatan syarikat meningkat sebanyak lapan perpuluhan dua peratus berbanding tahun sebelumnya, manakala keuntungan bersih menurun sebanyak tiga perpuluhan satu peratus. Kedua-dua indikator ini menunjukkan trend yang berbeza. Pendapatan meningkat berbanding tempoh yang sama tahun lalu, manakala keuntungan bersih mengalami sedikit penurunan. Mengenai perubahan keuntungan bersih tersebut, syarikat menyatakan bahawa peningkatan pelaburan dalam penyelidikan dan pembangunan merupakan faktor utama. Maklumat ini mencerminkan prestasi operasi Yuanlan Technology bagi suku tahun tersebut berbanding tempoh yang sama pada tahun sebelumnya.”",
+    "“Apabila melihat hubungan antara kedua-dua angka ini, peningkatan pendapatan tidak semestinya bermakna keuntungan bersih sesebuah syarikat akan meningkat pada kadar yang sama. Dalam operasi perniagaan, peningkatan pelaburan dalam penyelidikan dan pembangunan boleh menyebabkan perbelanjaan tambahan yang mungkin mempengaruhi prestasi keuntungan dalam tempoh tertentu. Yuanlan Technology telah mengenal pasti peningkatan pelaburan dalam penyelidikan dan pembangunan sebagai sebab utama penurunan keuntungan bersih berbanding tahun sebelumnya. Walau bagaimanapun, berdasarkan tiga maklumat yang tersedia pada masa ini, masih belum dapat ditentukan dengan lebih terperinci bagaimana dana penyelidikan tersebut akan digunakan, tempoh pelaburan atau hasil berpotensi yang mungkin dicapai pada masa hadapan. Oleh itu, adalah tidak wajar untuk membuat kesimpulan lanjut mengenai trend jangka panjang syarikat.”",
+    "“Apabila menganalisis data suku tahunan, perubahan pendapatan, perubahan keuntungan dan penjelasan syarikat mengenai sebab di sebalik perubahan tersebut perlu diperiksa secara berasingan bagi mengelakkan kesimpulan dibuat hanya berdasarkan satu indikator. Pada suku tahun ini, pendapatan Yuanlan Technology meningkat sebanyak lapan perpuluhan dua peratus berbanding tahun sebelumnya, manakala keuntungan bersih menurun sebanyak tiga perpuluhan satu peratus. Kedua-dua angka ini perlu difahami dalam tempoh pelaporan yang sama. Pada masa yang sama, kenyataan syarikat mengenai peningkatan pelaburan dalam penyelidikan dan pembangunan berfungsi sebagai penjelasan terhadap faktor utama di sebalik perubahan keuntungan tersebut. Maklumat ini hanya bertujuan menggambarkan keadaan operasi suku tahunan syarikat fiksyen tersebut dan tidak berkaitan dengan penilaian harga pasaran atau cadangan pelaburan.”"
+   ]
   },
   "Video Dubbing": {
-    "Knowledge Explanation": "1. Penerangan Ilmu\nSkrip:\n“Bandar baru sahaja mula diterangi cahaya pagi, tetapi lapisan titisan air kecil sudah boleh\ndilihat pada rumput di tepi jalan. Dari mana datangnya titisan ini, dan mengapa ia perlahan-lahan\nhilang? Rupanya, apabila udara di sekeliling bersentuhan dengan permukaan yang lebih sejuk, wap\nair dalam udara turut menjadi sejuk, lalu menghasilkan fenomena seperti ini.”\n\n“Apabila wap air\nmenjadi cukup sejuk, ia berubah daripada gas kepada titisan air kecil dalam bentuk cecair, yang\nkemudiannya melekat pada permukaan rumput, kaca, logam atau objek lain. Apabila banyak titisan\nair kecil ini berkumpul, terbentuklah embun yang boleh kita lihat pada waktu pagi. Permukaan yang\nberbeza tidak semuanya menjadi sejuk pada kadar yang sama. Jadi, walaupun dalam suasana pagi\nyang sama, embun mungkin kelihatan dengan jelas di sesetengah tempat, manakala di tempat lain\nia jauh kurang ketara. Titisan air yang kelihatan seolah-olah muncul secara tiba-tiba dalam imej\nsebenarnya merupakan hasil daripada proses penyejukan yang berlaku pada waktu malam, diikuti\noleh pemeluwapan wap air akibat suhu yang lebih rendah.”\n\n“Apabila matahari terbit, bandar\nmenjadi semakin terang dan suhu tanah serta pelbagai objek mula meningkat. Selepas menyerap\nhaba, embun perlahan-lahan bertukar kembali menjadi wap air dan kembali ke udara. Proses ini\ndipanggil penyejatan. Sebab itulah, apabila kamera terus bergerak, titisan air yang pada mulanya\nkelihatan dengan jelas beransur-ansur menjadi semakin kecil dan akhirnya hilang. Ini bukan\nbermakna titisan tersebut lenyap begitu sahaja; sebaliknya, ia telah berubah kepada bentuk yang\ntidak lagi mudah dilihat dengan mata kasar. Suasana pagi biasa di sebuah bandar sebenarnya dapat\nmerakam keseluruhan proses wap air memeluwap menjadi embun, kemudian tersejat semula\nselepas menerima haba.”",
-    "Vlog": "2. Vlog\nSkrip:\n“Sebenarnya, saya tak ada sebarang rancangan khusus untuk hujung minggu ini. Tiba-tiba\nsaya terfikir untuk berjalan-jalan seorang diri di sekitar kawasan bandar lama. Sebelum keluar\nrumah, saya cuma bawa barang-barang yang diperlukan dan tak merancang laluan tertentu terlebih\ndahulu. Saya fikir, bila sampai nanti, saya boleh berjalan dengan santai dan tengok apa yang ada di\nsekeliling. Tempat saya turun dari kenderaan pun masih agak jauh dari lorong-lorong di bahagian\ndalam, jadi saya berjalan mengikut aliran orang ramai. Pada mulanya, saya masih terbiasa melihat\nwaktu, tetapi selepas berjalan seketika, rentak langkah saya mula menjadi perlahan dengan\nsendirinya. Tak ada apa-apa yang perlu saya siapkan dan tak ada tempat tertentu yang perlu saya\nkejar. Entah kenapa, keadaan itu membuatkan saya berasa jauh lebih relaks.”\n\n“Lorong-lorong di\nkawasan bandar lama ini sebenarnya tidaklah begitu luas. Selepas membelok di satu persimpangan,\nanda boleh nampak pelbagai bangunan lama di hadapan. Ada dinding yang jelas menunjukkan\nkesan penggunaan selama bertahun-tahun, manakala tingkap, bingkai pintu dan bumbungnya pula\nmempunyai bentuk yang berbeza-beza. Saya bukan datang dengan tujuan khusus untuk mencari\ntempat mengambil gambar. Saya cuma berjalan-jalan sambil menikmati apa yang ada di sekeliling.\nKedai-kedai di sepanjang jalan mula membuka pintu. Ada yang sedang menyusun barang di luar\n\nkedai, ada yang berhenti untuk berbual dan ada juga yang, seperti saya, sekadar berjalan lalu\ndengan santai. Tempat ini memang tidak sepenuhnya sunyi, tetapi bunyi-bunyi di sekeliling tidak\nmembuatkan suasananya terasa tergesa-gesa. Kehidupan seharian hanya berlangsung secara\nsemula jadi di depan mata saya.”\n\n“Semasa terus berjalan, sesekali saya masuk ke sebuah kedai\nuntuk melihat-lihat, atau berhenti seketika di tepi jalan untuk memberi laluan kepada orang di\nbelakang saya. Salah satu kelebihan berjalan seorang diri ialah kita boleh menukar arah bila-bila\nmasa yang kita mahu. Kalau jumpa tempat yang menarik, kita boleh tinggal beberapa minit lagi.\nKalau dah puas melihat-lihat, kita boleh terus pergi. Dalam perjalanan pulang, kawasan bandar lama\nitu masih bergerak mengikut rentaknya seperti biasa, langsung tidak terjejas oleh kunjungan saya.\nSaya pun sebenarnya tak mendapat sebarang kesedaran atau penemuan istimewa. Cuma terasa\nseperti fikiran saya menjadi sedikit lebih tenang. Petang hujung minggu ini sebenarnya sangat\nbiasa, tetapi selepas selesai berjalan-jalan sebegini, saya benar-benar rasa lebih lega berbanding\nketika mula keluar tadi.”"
+   "Knowledge Explanation": [
+    "“Bandar baru sahaja mula diterangi cahaya pagi, tetapi lapisan titisan air kecil sudah boleh dilihat pada rumput di tepi jalan. Dari mana datangnya titisan ini, dan mengapa ia perlahan-lahan hilang? Rupanya, apabila udara di sekeliling bersentuhan dengan permukaan yang lebih sejuk, wap air dalam udara turut menjadi sejuk, lalu menghasilkan fenomena seperti ini.”\n\n“Apabila wap air menjadi cukup sejuk, ia berubah daripada gas kepada titisan air kecil dalam bentuk cecair, yang kemudiannya melekat pada permukaan rumput, kaca, logam atau objek lain. Apabila banyak titisan air kecil ini berkumpul, terbentuklah embun yang boleh kita lihat pada waktu pagi. Permukaan yang berbeza tidak semuanya menjadi sejuk pada kadar yang sama. Jadi, walaupun dalam suasana pagi yang sama, embun mungkin kelihatan dengan jelas di sesetengah tempat, manakala di tempat lain ia jauh kurang ketara. Titisan air yang kelihatan seolah-olah muncul secara tiba-tiba dalam imej sebenarnya merupakan hasil daripada proses penyejukan yang berlaku pada waktu malam, diikuti oleh pemeluwapan wap air akibat suhu yang lebih rendah.”\n\n“Apabila matahari terbit, bandar menjadi semakin terang dan suhu tanah serta pelbagai objek mula meningkat. Selepas menyerap haba, embun perlahan-lahan bertukar kembali menjadi wap air dan kembali ke udara. Proses ini dipanggil penyejatan. Sebab itulah, apabila kamera terus bergerak, titisan air yang pada mulanya kelihatan dengan jelas beransur-ansur menjadi semakin kecil dan akhirnya hilang. Ini bukan bermakna titisan tersebut lenyap begitu sahaja; sebaliknya, ia telah berubah kepada bentuk yang tidak lagi mudah dilihat dengan mata kasar. Suasana pagi biasa di sebuah bandar sebenarnya dapat merakam keseluruhan proses wap air memeluwap menjadi embun, kemudian tersejat semula selepas menerima haba.”"
+   ],
+   "Vlog": [
+    "“Sebenarnya, saya tak ada sebarang rancangan khusus untuk hujung minggu ini. Tiba-tiba saya terfikir untuk berjalan-jalan seorang diri di sekitar kawasan bandar lama. Sebelum keluar rumah, saya cuma bawa barang-barang yang diperlukan dan tak merancang laluan tertentu terlebih dahulu. Saya fikir, bila sampai nanti, saya boleh berjalan dengan santai dan tengok apa yang ada di sekeliling. Tempat saya turun dari kenderaan pun masih agak jauh dari lorong-lorong di bahagian dalam, jadi saya berjalan mengikut aliran orang ramai. Pada mulanya, saya masih terbiasa melihat waktu, tetapi selepas berjalan seketika, rentak langkah saya mula menjadi perlahan dengan sendirinya. Tak ada apa-apa yang perlu saya siapkan dan tak ada tempat tertentu yang perlu saya kejar. Entah kenapa, keadaan itu membuatkan saya berasa jauh lebih relaks.”\n\n“Lorong-lorong di kawasan bandar lama ini sebenarnya tidaklah begitu luas. Selepas membelok di satu persimpangan, anda boleh nampak pelbagai bangunan lama di hadapan. Ada dinding yang jelas menunjukkan kesan penggunaan selama bertahun-tahun, manakala tingkap, bingkai pintu dan bumbungnya pula mempunyai bentuk yang berbeza-beza. Saya bukan datang dengan tujuan khusus untuk mencari tempat mengambil gambar. Saya cuma berjalan-jalan sambil menikmati apa yang ada di sekeliling. Kedai-kedai di sepanjang jalan mula membuka pintu. Ada yang sedang menyusun barang di luar\n\nkedai, ada yang berhenti untuk berbual dan ada juga yang, seperti saya, sekadar berjalan lalu dengan santai. Tempat ini memang tidak sepenuhnya sunyi, tetapi bunyi-bunyi di sekeliling tidak membuatkan suasananya terasa tergesa-gesa. Kehidupan seharian hanya berlangsung secara semula jadi di depan mata saya.”\n\n“Semasa terus berjalan, sesekali saya masuk ke sebuah kedai untuk melihat-lihat, atau berhenti seketika di tepi jalan untuk memberi laluan kepada orang di belakang saya. Salah satu kelebihan berjalan seorang diri ialah kita boleh menukar arah bila-bila masa yang kita mahu. Kalau jumpa tempat yang menarik, kita boleh tinggal beberapa minit lagi. Kalau dah puas melihat-lihat, kita boleh terus pergi. Dalam perjalanan pulang, kawasan bandar lama itu masih bergerak mengikut rentaknya seperti biasa, langsung tidak terjejas oleh kunjungan saya. Saya pun sebenarnya tak mendapat sebarang kesedaran atau penemuan istimewa. Cuma terasa seperti fikiran saya menjadi sedikit lebih tenang. Petang hujung minggu ini sebenarnya sangat biasa, tetapi selepas selesai berjalan-jalan sebegini, saya benar-benar rasa lebih lega berbanding ketika mula keluar tadi.”"
+   ]
   },
   "Special Voice": {
-    "Cute Child Voice": "1. Suara Kanak-kanak Comel\n“Mummy, Mummy, tengok! Hari ini saya dapat bintang merah di sekolah! Cikgu kata saya paling\nhebat dalam makan, hehe... Tapi bintang ini dah renyuk sikit. Saya letak di bawah bantal, jadi kalau\nsaya tidur atasnya sepanjang malam, esok mesti dah rata semula, kan?”\n2. “Nenek, awan di langit nampak lembut sangat, kan? Awan dibuat daripada gula-gula kapas ke?\nKalau begitu, kenapa awan tak jatuh? Burung-burung yang terbang lalu tu diam-diam gigit sikit ke?\nSaya pun nak cuba gigit sekali... sekali saja. Tak ada siapa akan tahu, kan?”\n3. “Beruang kecil, kamu lapar ke? Nah, buka mulut. Lobak ini manis. Eh, kenapa tak nak makan? Oh...\nkamu rindu Mummy, ya? Tak apa, tak apa. Saya peluk kamu sampai kamu tertidur, okey? Saya akan\njadi kawan baik kamu. Kamu nak macam tu, kan?”",
-    "Smart Child Voice": "2. Suara Kanak-kanak Bijak\n1. “Ayah, ayah tahu tak? Ekor cicak boleh tumbuh semula selepas ia tertanggal. Proses ini dipanggil\n‘regenerasi’! Cacing tanah yang terputus dua pun masih boleh hidup. Tapi Ayah, jangan cuba buat\nbegitu, okey? Nanti haiwan itu boleh cedera. Saya baca semua tentang perkara ini dalam\nensiklopedia. Hebat, kan?”\n2. “Mummy, Mummy kata saya boleh makan aiskrim selepas habis makan, kan? Kalau saya dah\nhabiskan makanan, maksudnya sekarang saya boleh makan aiskrim, kan? Dan semalam Mummy\njuga kata, ‘Kamu boleh makan satu pada hujung minggu.’ Hari ini kebetulan hari Sabtu. Jadi,\nkedua-dua syarat itu dah dipenuhi, kan?”\n3. “Cikgu, saya jumpa sesuatu! Pada musim sejuk, apabila kita menghembus nafas, nafas kita\nnampak putih, tetapi pada musim panas tidak. Adakah ini kerana udara di luar sangat sejuk\nsehingga wap hangat yang kita hembuskan terus berubah menjadi titisan air yang sangat kecil?\nMacam titisan air pada penutup periuk ketika memasak. Betul tak, Cikgu?”",
-    "Wise Elderly Voice": "3. Suara Warga Emas yang Bijaksana\n1. “Oh, cucu Nenek dah balik! Mari masuk, mari masuk. Sejuk di luar, kan? Nenek dah masak ladu\nkegemaran kamu, inti kubis Cina dengan daging khinzir. Masih panas lagi dalam periuk. Basuh\ntangan dulu, nanti Nenek ambilkan untuk kamu. Makan banyak-banyak, okey? Tengoklah kamu,\nmakin lama makin kurus. Jangan-jangan kebelakangan ini kamu tak makan dengan betul?”\n\n2. “Mari sini, baringlah dengan selesa. Nenek nak ceritakan satu cerita kepada kamu, okey? Masa\nayah kamu kecil dulu, dia nakal juga macam kamu. Dia panjat pokok nak ambil sarang burung, dan\nmasa turun, seluarnya terkoyak. Sampai balik rumah pun dia tak berani cakap apa-apa. Masa\nmemang cepat berlalu. Sekarang, tanpa kita sedar, dia dah jadi seorang ayah pula. Tidur elok-elok,\nokey? Nenek ada di sini.”\n\n3. “Mari sini, nak. Duduk dengan Datuk sekejap. Kehidupan manusia ini macam bercucuk tanam. Kita\ntanam benih, cabut rumpai, dan hanya apabila tiba musim menuai barulah kita dapat menikmati\nhasilnya. Jadi, tak perlu tergesa-gesa, tapi jangan pula malas. Kalau kamu menghadapi sedikit\nkesukaran, itu bukan masalah besar. Tegakkan badan dan terus melangkah ke hadapan. Perjalanan hidup ini perlu kita lalui selangkah demi selangkah.”\n\n4. “Kalau bercakap tentang membaca, perkara yang paling penting sebenarnya cuma satu\nperkataan: ‘perlahan-lahan.’ Membaca buku dengan cepat tak bermakna kamu bijak. Selepas habis membaca sebuah buku, kalau kamu boleh menutupnya dan menerangkan dengan kata-kata sendiri tentang isi kandungannya, barulah kamu benar-benar memahaminya. Orang zaman dahulu pernah berkata, ‘Belajar tanpa berfikir akan membawa kepada kekeliruan.’ Belajar dan berfikir sebenarnya tak boleh dipisahkan.”\n\n5. “Datuk dah baca manuskrip kamu. Topik yang kamu pilih bagus, dan kamu juga dah berusaha\nmenyusun hujah dengan baik. Masalah utamanya ialah cara kamu menyusun bahan. Jangan\ntergesa-gesa. Belajar itu macam menyusun manik menjadi seutas rantai. Walau secantik mana pun maniknya, tetap perlukan seutas benang untuk menyatukannya. Cuba susun semula jalan\nfikirannya. Datuk yakin tulisan kamu yang seterusnya akan nampak sangat berbeza.”",
-    "Late-Night Radio": "4. Radio Lewat Tengah Malam\n\n1. “Malam ini, seorang pendengar menghantar mesej kepada kami. Katanya, hari ini dia berpindah\nke rumah baharu seorang diri, memasang rak buku sendiri, malah menukar mentol lampu pun\nsendiri. Kemudian, tiba-tiba dia mula menangis, tanpa tahu apa sebenarnya yang selama ini cuba\ndipaksa untuk dia kuatkan. Saya nak beritahu dia satu perkara: kamu bukan berpura-pura untuk\nmenjadi kuat. Kamu cuma sudah semakin dewasa. Mampu menjaga diri sendiri sebenarnya sesuatu\nyang sangat mengagumkan. Lagu ini saya dedikasikan untuk kamu.”\n\n2. “Baiklah, itu sahaja untuk rancangan malam ini. Sebentar lagi, saya perlu mengucapkan selamat\ntinggal. Tak kira sama ada hari ini berjalan dengan baik atau tidak, jangan lupa selimutkan diri\ndengan elok dan tidur awal. Biarkan diri kamu pada hari esok menangani masalah yang datang\nesok. Selamat malam dan mimpi yang indah. Kita jumpa lagi pada waktu yang sama, malam esok.”\n\n3. “Saya tak tahu sama ada anda pernah rasa begini atau tidak. Pada siang hari, kita sibuk seperti\nmesin yang tak pernah berhenti berpusing, tetapi apabila malam tiba, entah kenapa kita pula tak\nmahu tidur. Seolah-olah beberapa jam yang singkat ini sahaja masa yang benar-benar menjadi milik\nkita. Dan tak mengapa. Sesekali, izinkan diri anda berhenti seketika. Izinkan diri anda untuk tidak\nmelakukan apa-apa hari ini. Anda dah buat yang terbaik. Betul-betul.”",
-    "Anime Character": "5. Watak Anime\nSkrip: Sila pilih watak yang paling anda selesa untuk dilakonkan, seperti kanak-kanak lelaki,\nkanak-kanak perempuan, remaja, wanita dewasa, ratu, watak antagonis, watak yandere atau watak lain. Lakonkan dialog secara spontan selama 2–3 minit mengikut watak yang telah dipilih. Anda tidak perlu mengikut skrip tertentu, tetapi pastikan watak, emosi, gaya percakapan dan ekspresi suar dapat disampaikan dengan jelas.",
-    "Other": "6. Lain-lain Jika anda mempunyai kebolehan istimewa untuk meniru suara tertentu atau\nmembawakan watak tertentu, sila lakukan improvisasi secara bebas selama 2–3 minit. Anda boleh memilih watak, gaya suara atau kebolehan yang paling anda selesa untuk dipersembahkan."
+   "Cute Child Voice": [
+    "“Mummy, Mummy, tengok! Hari ini saya dapat bintang merah di sekolah! Cikgu kata saya paling hebat dalam makan, hehe... Tapi bintang ini dah renyuk sikit. Saya letak di bawah bantal, jadi kalau saya tidur atasnya sepanjang malam, esok mesti dah rata semula, kan?”",
+    "“Nenek, awan di langit nampak lembut sangat, kan? Awan dibuat daripada gula-gula kapas ke? Kalau begitu, kenapa awan tak jatuh? Burung-burung yang terbang lalu tu diam-diam gigit sikit ke? Saya pun nak cuba gigit sekali... sekali saja. Tak ada siapa akan tahu, kan?”",
+    "“Beruang kecil, kamu lapar ke? Nah, buka mulut. Lobak ini manis. Eh, kenapa tak nak makan? Oh... kamu rindu Mummy, ya? Tak apa, tak apa. Saya peluk kamu sampai kamu tertidur, okey? Saya akan jadi kawan baik kamu. Kamu nak macam tu, kan?”"
+   ],
+   "Smart Child Voice": [
+    "“Ayah, ayah tahu tak? Ekor cicak boleh tumbuh semula selepas ia tertanggal. Proses ini dipanggil ‘regenerasi’! Cacing tanah yang terputus dua pun masih boleh hidup. Tapi Ayah, jangan cuba buat begitu, okey? Nanti haiwan itu boleh cedera. Saya baca semua tentang perkara ini dalam ensiklopedia. Hebat, kan?”",
+    "“Mummy, Mummy kata saya boleh makan aiskrim selepas habis makan, kan? Kalau saya dah habiskan makanan, maksudnya sekarang saya boleh makan aiskrim, kan? Dan semalam Mummy juga kata, ‘Kamu boleh makan satu pada hujung minggu.’ Hari ini kebetulan hari Sabtu. Jadi, kedua-dua syarat itu dah dipenuhi, kan?”",
+    "“Cikgu, saya jumpa sesuatu! Pada musim sejuk, apabila kita menghembus nafas, nafas kita nampak putih, tetapi pada musim panas tidak. Adakah ini kerana udara di luar sangat sejuk sehingga wap hangat yang kita hembuskan terus berubah menjadi titisan air yang sangat kecil? Macam titisan air pada penutup periuk ketika memasak. Betul tak, Cikgu?”"
+   ],
+   "Wise Elderly Voice": [
+    "“Oh, cucu Nenek dah balik! Mari masuk, mari masuk. Sejuk di luar, kan? Nenek dah masak ladu kegemaran kamu, inti kubis Cina dengan daging khinzir. Masih panas lagi dalam periuk. Basuh tangan dulu, nanti Nenek ambilkan untuk kamu. Makan banyak-banyak, okey? Tengoklah kamu, makin lama makin kurus. Jangan-jangan kebelakangan ini kamu tak makan dengan betul?”",
+    "“Mari sini, baringlah dengan selesa. Nenek nak ceritakan satu cerita kepada kamu, okey? Masa ayah kamu kecil dulu, dia nakal juga macam kamu. Dia panjat pokok nak ambil sarang burung, dan masa turun, seluarnya terkoyak. Sampai balik rumah pun dia tak berani cakap apa-apa. Masa memang cepat berlalu. Sekarang, tanpa kita sedar, dia dah jadi seorang ayah pula. Tidur elok-elok, okey? Nenek ada di sini.”",
+    "“Mari sini, nak. Duduk dengan Datuk sekejap. Kehidupan manusia ini macam bercucuk tanam. Kita tanam benih, cabut rumpai, dan hanya apabila tiba musim menuai barulah kita dapat menikmati hasilnya. Jadi, tak perlu tergesa-gesa, tapi jangan pula malas. Kalau kamu menghadapi sedikit kesukaran, itu bukan masalah besar. Tegakkan badan dan terus melangkah ke hadapan. Perjalanan hidup ini perlu kita lalui selangkah demi selangkah.”",
+    "“Kalau bercakap tentang membaca, perkara yang paling penting sebenarnya cuma satu perkataan: ‘perlahan-lahan.’ Membaca buku dengan cepat tak bermakna kamu bijak. Selepas habis membaca sebuah buku, kalau kamu boleh menutupnya dan menerangkan dengan kata-kata sendiri tentang isi kandungannya, barulah kamu benar-benar memahaminya. Orang zaman dahulu pernah berkata, ‘Belajar tanpa berfikir akan membawa kepada kekeliruan.’ Belajar dan berfikir sebenarnya tak boleh dipisahkan.”",
+    "“Datuk dah baca manuskrip kamu. Topik yang kamu pilih bagus, dan kamu juga dah berusaha menyusun hujah dengan baik. Masalah utamanya ialah cara kamu menyusun bahan. Jangan tergesa-gesa. Belajar itu macam menyusun manik menjadi seutas rantai. Walau secantik mana pun maniknya, tetap perlukan seutas benang untuk menyatukannya. Cuba susun semula jalan fikirannya. Datuk yakin tulisan kamu yang seterusnya akan nampak sangat berbeza.”"
+   ],
+   "Late-Night Radio": [
+    "“Malam ini, seorang pendengar menghantar mesej kepada kami. Katanya, hari ini dia berpindah ke rumah baharu seorang diri, memasang rak buku sendiri, malah menukar mentol lampu pun sendiri. Kemudian, tiba-tiba dia mula menangis, tanpa tahu apa sebenarnya yang selama ini cuba dipaksa untuk dia kuatkan. Saya nak beritahu dia satu perkara: kamu bukan berpura-pura untuk menjadi kuat. Kamu cuma sudah semakin dewasa. Mampu menjaga diri sendiri sebenarnya sesuatu yang sangat mengagumkan. Lagu ini saya dedikasikan untuk kamu.”",
+    "“Baiklah, itu sahaja untuk rancangan malam ini. Sebentar lagi, saya perlu mengucapkan selamat tinggal. Tak kira sama ada hari ini berjalan dengan baik atau tidak, jangan lupa selimutkan diri dengan elok dan tidur awal. Biarkan diri kamu pada hari esok menangani masalah yang datang esok. Selamat malam dan mimpi yang indah. Kita jumpa lagi pada waktu yang sama, malam esok.”",
+    "“Saya tak tahu sama ada anda pernah rasa begini atau tidak. Pada siang hari, kita sibuk seperti mesin yang tak pernah berhenti berpusing, tetapi apabila malam tiba, entah kenapa kita pula tak mahu tidur. Seolah-olah beberapa jam yang singkat ini sahaja masa yang benar-benar menjadi milik kita. Dan tak mengapa. Sesekali, izinkan diri anda berhenti seketika. Izinkan diri anda untuk tidak melakukan apa-apa hari ini. Anda dah buat yang terbaik. Betul-betul.”"
+   ],
+   "Anime Character": [
+    "Sila pilih watak yang paling anda selesa untuk dilakonkan, seperti kanak-kanak lelaki, kanak-kanak perempuan, remaja, wanita dewasa, ratu, watak antagonis, watak yandere atau watak lain. Lakonkan dialog secara spontan selama 2–3 minit mengikut watak yang telah dipilih. Anda tidak perlu mengikut skrip tertentu, tetapi pastikan watak, emosi, gaya percakapan dan ekspresi suar dapat disampaikan dengan jelas."
+   ],
+   "Other": [
+    "Jika anda mempunyai kebolehan istimewa untuk meniru suara tertentu atau membawakan watak tertentu, sila lakukan improvisasi secara bebas selama 2–3 minit. Anda boleh memilih watak, gaya suara atau kebolehan yang paling anda selesa untuk dipersembahkan."
+   ]
   },
   "Content Sharing": {
-    "Everyday Knowledge Education": "1. Pendidikan Pengetahuan Harian\n\nscript 1 \n“Pernahkah anda perasan bahawa apabila cuaca sejuk, botol minuman yang dikeluarkan\ndari peti sejuk selalunya cepat dipenuhi titisan air kecil di bahagian luarnya? Ramai orang mungkin\nmenganggap air itu datang dari dalam botol dan entah bagaimana meresap keluar. Tetapi\nsebenarnya bukan begitu. Air tersebut kebanyakannya datang daripada udara di sekeliling botol.\nUdara mengandungi wap air, dan apabila wap air itu bersentuhan dengan permukaan botol yang\nlebih sejuk, ia akan menyejuk lalu berubah menjadi titisan air kecil. Jadi, air yang kita nampak di\nbahagian luar botol sebenarnya datang daripada udara, bukannya daripada minuman di dalam\nbotol.”\n\nscript 2 \n“Ramai orang terbiasa melihat warna buah untuk menentukan sama ada buah itu sudah\nmasak atau belum. Cara ini sememangnya boleh membantu, tetapi tidak semestinya tepat dalam\nsemua keadaan. scriptnya, pisang. Perubahan warnanya agak mudah dilihat. Namun, bagi\nsesetengah jenis buah yang lain, perubahan warna apabila sudah masak mungkin tidak begitu\nketara. Kita juga mungkin perlu memberi perhatian kepada aromanya, tahap kekerasan buah atau\nkeadaan di sekeliling tangkainya. Jadi, warna memang boleh menjadi salah satu petunjuk yang\nberguna, tetapi sebaiknya jangan bergantung pada warna sahaja.”\n\nscript 3 \n“Jika kita meletakkan gelas berisi air yang sama di lokasi yang berbeza, kadar penyejatan\nair boleh berbeza dengan ketara. Suhu memang mempengaruhi proses ini, tetapi ia bukan\nsatu-satunya faktor. Pergerakan udara, luas permukaan air dan tahap kelembapan persekitaran\nturut memainkan peranan. Sebab itulah pakaian yang dijemur di tempat yang panas tidak\nsemestinya sentiasa kering dengan lebih cepat. Jika udara di sekeliling lembap dan pergerakan\nudaranya tidak banyak, proses pengeringan masih boleh mengambil masa yang lebih lama.”",
-    "Technology & Product Observations": "2. Pemerhatian Teknologi & Produk\n\nscript 1 \n“Sejak kebelakangan ini, apabila menggunakan ciri menaip melalui suara pada telefon\nsaya, saya rasa perubahan terbesar bukan sekadar proses menaip menjadi lebih pantas. Cara kita\nmemproses maklumat juga telah berubah. Dahulu, jika kita mahu mencatat sesuatu, kita perlu\nberhenti seketika dan menaipnya satu perkataan demi satu perkataan. Sekarang, kita selalunya\nhanya perlu menyebut apa yang kita mahu, dan sistem akan menukarkan suara kita kepada teks.\nNamun, kemudahan ini juga mempunyai batasannya. Di dalam bilik yang sunyi, hasil transkripsi\nbiasanya agak baik. Tetapi jika ramai orang sedang bercakap atau terdapat banyak bunyi latar, hasil\ntranskripsi masih perlu diperiksa semula.”\n\nscript 2 \n“Apabila seseorang mula menggunakan pembantu kecerdasan buatan, biasanya mereka\nlebih berminat dengan soalan, ‘Apa yang boleh dilakukannya?’ Tetapi selepas menggunakannya\nuntuk tempoh yang lama, saya rasa soalan yang lebih penting sebenarnya ialah, ‘Dalam situasi apa\nkita benar-benar boleh bergantung kepadanya?’ Sebagai script, ketika meringkaskan maklumat,\nmenyusun idea atau membantu melakukan tugasan yang berulang, teknologi ini boleh\nmenjimatkan banyak masa. Tetapi apabila melibatkan keputusan penting atau maklumat yang\nmemerlukan ketepatan sepenuhnya, semakan oleh manusia masih diperlukan.”\n\nscript 3 \n“Jika kita melihat jam tangan pintar sebagai satu alat, bukannya sesuatu yang boleh\nmelakukan segala-galanya, kita akan lebih mudah memahami manfaatnya. Ia berguna untuk\nmenjejaki aktiviti senaman, menyemak pemberitahuan atau membantu kita memantau tabiat\nharian. Tetapi sudah tentu, jam tangan pintar tidak boleh menggantikan setiap fungsi peralatan\nprofesional. Data yang dipaparkan pada skrin juga tidak seharusnya terus dianggap sebagai\nkesimpulan muktamad. Jadi, pada pendapat saya, nilai teknologi bukanlah kerana ia boleh\nmenggantikan segala-galanya, tetapi kerana ia boleh menjadikan sesetengah tugasan yang\nberulang lebih mudah.”",
-    "Methods & Experiences in the Workplace": "3. Kaedah & Pengalaman di Tempat Kerja\n\nscript 1 \n“Dahulu, saya fikir selagi sesuatu tugasan sudah selesai, maka kerja saya pun sudah\nselesai. Tetapi selepas beberapa kali bekerja dalam pasukan, saya sedar bahawa menyiapkan\ntugasan dan memastikan orang lain memahami hasil kerja tersebut sebenarnya ialah dua perkara\nyang berbeza. Sebagai script, sesuatu tugasan mungkin sudah pun selesai, tetapi jika kita tidak\nmemaklumkan kepada pihak yang berkaitan tentang hasilnya, statusnya atau perkara yang perlu\ndilakukan seterusnya, mereka mungkin masih menyangka kerja tersebut belum selesai. Jadi\nsekarang, daripada sekadar mengatakan, ‘Dah selesai,’ saya biasanya akan berikan sedikit konteks\ntentang hasil kerja dan langkah seterusnya.”\n\nscript 2 \n“Apabila beberapa tugasan masuk pada masa yang sama, masalah yang paling kerap\nberlaku sebenarnya bukan semestinya kerana kita tidak mempunyai masa yang mencukupi.\nMasalahnya ialah semua tugasan kelihatan sama-sama mendesak. Biasanya, saya akan melihat tiga\nperkara terlebih dahulu. Bila tarikh akhir tugasan tersebut? Siapa yang akan terkesan? Dan jika\ntugasan ini tidak diuruskan dengan segera, adakah ia boleh menimbulkan masalah yang lebih besar\nkemudian? Setelah tiga perkara ini jelas, biasanya lebih mudah untuk menentukan keutamaan.\nDengan cara itu, kita tidak perlu terus keliru tentang tugasan mana yang perlu dilakukan terlebih\ndahulu.”\n\nscript 3 \n“Pernahkah anda selesai menghadiri mesyuarat dan semua orang nampaknya memahami\nperbincangan, tetapi apabila kerja mula dilakukan, rupa-rupanya setiap orang mempunyai\npemahaman yang berbeza? Pada pendapat saya, masalahnya selalunya bukan kerana mesyuarat itu\nterlalu singkat, tetapi kerana beberapa perkara penting tidak disahkan dengan jelas. scriptnya,\nsiapa yang bertanggungjawab, bila tugasan itu perlu diselesaikan, apakah hasil akhir yang\nsepatutnya dan siapa yang perlu dihubungi jika berlaku masalah. Soalan-soalan seperti ini mungkin\nhanya mengambil masa beberapa minit, tetapi sebenarnya boleh menjimatkan banyak masa dan\nmengelakkan salah faham selepas mesyuarat berakhir.”",
-    "History & Cultural Stories": "4. Sejarah & Cerita Budaya\n\nscript 1 \n“Jika kita kembali ke beberapa ratus tahun dahulu dan berjalan melalui sebuah bandar\npada zaman tersebut, kita mungkin akan melihat cara hidup yang sangat berbeza daripada\nkehidupan hari ini. Tiada kenderaan moden, tiada telefon bimbit yang boleh digunakan untuk\n\nberkomunikasi pada bila-bila masa, dan maklumat sememangnya tersebar jauh lebih perlahan.\nTetapi itu tidak bermakna masyarakat pada ketika itu tidak mengalami perubahan. Perdagangan,\npenghijrahan dan hubungan antara pelbagai wilayah terus mempengaruhi perkembangan bandar\ndari semasa ke semasa. Banyak perkara yang kini kita anggap sebagai kebiasaan sebenarnya\nmempunyai sejarah perkembangan yang panjang dan menarik di sebaliknya.”\n\nscript 2 \n“Sekarang, mari kita bincangkan sesuatu yang nampak agak mudah: kipas tangan. Pada\nhari ini, objek seperti ini mungkin lebih kerap dilihat sebagai aksesori atau sebahagian daripada\nbudaya tradisional. Tetapi pada zaman dahulu, kipas bukan sekadar digunakan untuk menghasilkan\naliran udara atau mengurangkan rasa panas. Dalam situasi tertentu, bentuk, bahan dan juga cara\nseseorang membawa kipas boleh dikaitkan dengan status sosial, cita rasa peribadi dan adab dalam\npergaulan. Jadi, objek yang sama boleh mempunyai fungsi yang sangat berbeza apabila dilihat\ndalam konteks sejarah yang berlainan.”\n\nscript 3 \n“Apabila membincangkan bandar-bandar purba, kita sering menemui cerita yang telah\ndisampaikan dari satu generasi ke generasi yang seterusnya. Tetapi ada satu perkara yang menarik:\ncerita rakyat dan catatan sejarah yang boleh disahkan tidak semestinya sama sepenuhnya.\nSesebuah cerita mungkin berubah setelah diceritakan berkali-kali, tetapi justeru itulah kita dapat\nmelihat bagaimana manusia mengingati masa lalu. Jadi, apabila kita mendengar sesuatu cerita\nsejarah, kita boleh menikmati cerita tersebut sambil tetap membezakan antara bahagian yang\ndisokong oleh catatan sejarah dengan bahagian yang lebih dekat kepada cerita rakyat.”"
+   "Everyday Knowledge Education": [
+    "“Pernahkah anda perasan bahawa apabila cuaca sejuk, botol minuman yang dikeluarkan dari peti sejuk selalunya cepat dipenuhi titisan air kecil di bahagian luarnya? Ramai orang mungkin menganggap air itu datang dari dalam botol dan entah bagaimana meresap keluar. Tetapi sebenarnya bukan begitu. Air tersebut kebanyakannya datang daripada udara di sekeliling botol. Udara mengandungi wap air, dan apabila wap air itu bersentuhan dengan permukaan botol yang lebih sejuk, ia akan menyejuk lalu berubah menjadi titisan air kecil. Jadi, air yang kita nampak di bahagian luar botol sebenarnya datang daripada udara, bukannya daripada minuman di dalam botol.”",
+    "“Ramai orang terbiasa melihat warna buah untuk menentukan sama ada buah itu sudah masak atau belum. Cara ini sememangnya boleh membantu, tetapi tidak semestinya tepat dalam semua keadaan. scriptnya, pisang. Perubahan warnanya agak mudah dilihat. Namun, bagi sesetengah jenis buah yang lain, perubahan warna apabila sudah masak mungkin tidak begitu ketara. Kita juga mungkin perlu memberi perhatian kepada aromanya, tahap kekerasan buah atau keadaan di sekeliling tangkainya. Jadi, warna memang boleh menjadi salah satu petunjuk yang berguna, tetapi sebaiknya jangan bergantung pada warna sahaja.”",
+    "“Jika kita meletakkan gelas berisi air yang sama di lokasi yang berbeza, kadar penyejatan air boleh berbeza dengan ketara. Suhu memang mempengaruhi proses ini, tetapi ia bukan satu-satunya faktor. Pergerakan udara, luas permukaan air dan tahap kelembapan persekitaran turut memainkan peranan. Sebab itulah pakaian yang dijemur di tempat yang panas tidak semestinya sentiasa kering dengan lebih cepat. Jika udara di sekeliling lembap dan pergerakan udaranya tidak banyak, proses pengeringan masih boleh mengambil masa yang lebih lama.”"
+   ],
+   "Technology & Product Observations": [
+    "“Sejak kebelakangan ini, apabila menggunakan ciri menaip melalui suara pada telefon saya, saya rasa perubahan terbesar bukan sekadar proses menaip menjadi lebih pantas. Cara kita memproses maklumat juga telah berubah. Dahulu, jika kita mahu mencatat sesuatu, kita perlu berhenti seketika dan menaipnya satu perkataan demi satu perkataan. Sekarang, kita selalunya hanya perlu menyebut apa yang kita mahu, dan sistem akan menukarkan suara kita kepada teks. Namun, kemudahan ini juga mempunyai batasannya. Di dalam bilik yang sunyi, hasil transkripsi biasanya agak baik. Tetapi jika ramai orang sedang bercakap atau terdapat banyak bunyi latar, hasil transkripsi masih perlu diperiksa semula.”",
+    "“Apabila seseorang mula menggunakan pembantu kecerdasan buatan, biasanya mereka lebih berminat dengan soalan, ‘Apa yang boleh dilakukannya?’ Tetapi selepas menggunakannya untuk tempoh yang lama, saya rasa soalan yang lebih penting sebenarnya ialah, ‘Dalam situasi apa kita benar-benar boleh bergantung kepadanya?’ Sebagai script, ketika meringkaskan maklumat, menyusun idea atau membantu melakukan tugasan yang berulang, teknologi ini boleh menjimatkan banyak masa. Tetapi apabila melibatkan keputusan penting atau maklumat yang memerlukan ketepatan sepenuhnya, semakan oleh manusia masih diperlukan.”",
+    "“Jika kita melihat jam tangan pintar sebagai satu alat, bukannya sesuatu yang boleh melakukan segala-galanya, kita akan lebih mudah memahami manfaatnya. Ia berguna untuk menjejaki aktiviti senaman, menyemak pemberitahuan atau membantu kita memantau tabiat harian. Tetapi sudah tentu, jam tangan pintar tidak boleh menggantikan setiap fungsi peralatan profesional. Data yang dipaparkan pada skrin juga tidak seharusnya terus dianggap sebagai kesimpulan muktamad. Jadi, pada pendapat saya, nilai teknologi bukanlah kerana ia boleh menggantikan segala-galanya, tetapi kerana ia boleh menjadikan sesetengah tugasan yang berulang lebih mudah.”"
+   ],
+   "Methods & Experiences in the Workplace": [
+    "“Dahulu, saya fikir selagi sesuatu tugasan sudah selesai, maka kerja saya pun sudah selesai. Tetapi selepas beberapa kali bekerja dalam pasukan, saya sedar bahawa menyiapkan tugasan dan memastikan orang lain memahami hasil kerja tersebut sebenarnya ialah dua perkara yang berbeza. Sebagai script, sesuatu tugasan mungkin sudah pun selesai, tetapi jika kita tidak memaklumkan kepada pihak yang berkaitan tentang hasilnya, statusnya atau perkara yang perlu dilakukan seterusnya, mereka mungkin masih menyangka kerja tersebut belum selesai. Jadi sekarang, daripada sekadar mengatakan, ‘Dah selesai,’ saya biasanya akan berikan sedikit konteks tentang hasil kerja dan langkah seterusnya.”",
+    "“Apabila beberapa tugasan masuk pada masa yang sama, masalah yang paling kerap berlaku sebenarnya bukan semestinya kerana kita tidak mempunyai masa yang mencukupi. Masalahnya ialah semua tugasan kelihatan sama-sama mendesak. Biasanya, saya akan melihat tiga perkara terlebih dahulu. Bila tarikh akhir tugasan tersebut? Siapa yang akan terkesan? Dan jika tugasan ini tidak diuruskan dengan segera, adakah ia boleh menimbulkan masalah yang lebih besar kemudian? Setelah tiga perkara ini jelas, biasanya lebih mudah untuk menentukan keutamaan. Dengan cara itu, kita tidak perlu terus keliru tentang tugasan mana yang perlu dilakukan terlebih dahulu.”",
+    "“Pernahkah anda selesai menghadiri mesyuarat dan semua orang nampaknya memahami perbincangan, tetapi apabila kerja mula dilakukan, rupa-rupanya setiap orang mempunyai pemahaman yang berbeza? Pada pendapat saya, masalahnya selalunya bukan kerana mesyuarat itu terlalu singkat, tetapi kerana beberapa perkara penting tidak disahkan dengan jelas. scriptnya, siapa yang bertanggungjawab, bila tugasan itu perlu diselesaikan, apakah hasil akhir yang sepatutnya dan siapa yang perlu dihubungi jika berlaku masalah. Soalan-soalan seperti ini mungkin hanya mengambil masa beberapa minit, tetapi sebenarnya boleh menjimatkan banyak masa dan mengelakkan salah faham selepas mesyuarat berakhir.”"
+   ],
+   "History & Cultural Stories": [
+    "“Jika kita kembali ke beberapa ratus tahun dahulu dan berjalan melalui sebuah bandar pada zaman tersebut, kita mungkin akan melihat cara hidup yang sangat berbeza daripada kehidupan hari ini. Tiada kenderaan moden, tiada telefon bimbit yang boleh digunakan untuk\n\nberkomunikasi pada bila-bila masa, dan maklumat sememangnya tersebar jauh lebih perlahan. Tetapi itu tidak bermakna masyarakat pada ketika itu tidak mengalami perubahan. Perdagangan, penghijrahan dan hubungan antara pelbagai wilayah terus mempengaruhi perkembangan bandar dari semasa ke semasa. Banyak perkara yang kini kita anggap sebagai kebiasaan sebenarnya mempunyai sejarah perkembangan yang panjang dan menarik di sebaliknya.”",
+    "“Sekarang, mari kita bincangkan sesuatu yang nampak agak mudah: kipas tangan. Pada hari ini, objek seperti ini mungkin lebih kerap dilihat sebagai aksesori atau sebahagian daripada budaya tradisional. Tetapi pada zaman dahulu, kipas bukan sekadar digunakan untuk menghasilkan aliran udara atau mengurangkan rasa panas. Dalam situasi tertentu, bentuk, bahan dan juga cara seseorang membawa kipas boleh dikaitkan dengan status sosial, cita rasa peribadi dan adab dalam pergaulan. Jadi, objek yang sama boleh mempunyai fungsi yang sangat berbeza apabila dilihat dalam konteks sejarah yang berlainan.”",
+    "“Apabila membincangkan bandar-bandar purba, kita sering menemui cerita yang telah disampaikan dari satu generasi ke generasi yang seterusnya. Tetapi ada satu perkara yang menarik: cerita rakyat dan catatan sejarah yang boleh disahkan tidak semestinya sama sepenuhnya. Sesebuah cerita mungkin berubah setelah diceritakan berkali-kali, tetapi justeru itulah kita dapat melihat bagaimana manusia mengingati masa lalu. Jadi, apabila kita mendengar sesuatu cerita sejarah, kita boleh menikmati cerita tersebut sambil tetap membezakan antara bahagian yang disokong oleh catatan sejarah dengan bahagian yang lebih dekat kepada cerita rakyat.”"
+   ]
   }
-},
-Vietnamese:{
-"General Narrator":`Ánh trăng lạnh lẽo tràn xuống khoảng sân yên tĩnh. Làn gió đêm khẽ lướt qua những đóa hoa, làm phai nhạt đi sự dịu dàng của những ngày tháng đã qua. Tình cảm thầm kín bị chôn sâu từ lâu trong trái tim nàng hoàn toàn tan vỡ dưới gông cùm của sự kiêu ngạo và định kiến. Đứng giữa màn đêm se lạnh, Elizabeth nhìn chằm chằm vào người đàn ông ngạo mạn trước mặt. Sự dịu dàng trong ánh mắt nàng dần dần biến mất, chỉ còn lại vẻ lạnh lùng, xa cách và nỗi buồn bị kìm nén.`,
-
-"Epic Narrator":`Trước khi bình minh ló dạng, những cánh đồng băng giá ở phương Bắc đã bừng tỉnh trong tiếng trống trận. Những ngọn núi ẩn hiện nơi đường chân trời, tựa như những con thú cổ đại đang phủ phục, trong khi hàng vạn ngọn đuốc thắp sáng những bức tường thành cổ, tựa như muôn vàn vì sao đã rơi xuống mặt đất. Những kỵ sĩ cưỡi rồng xé toạc tầng mây, đôi cánh của họ phủ bóng đen xuống toàn bộ thung lũng.`,
-
-"Character Monologue":`“Coi chừng mana của tôi!” nhân vật tanker hét lên. “Tôi không thể cầm chân chúng lâu hơn được nữa!”
-
-“Con quái vật chết tiệt đó nguy hiểm quá! Lena, mau lên và giúp tôi thoát khỏi tình huống này!” nhân vật tanker nói thêm.
-
-“Chúng ta phải thoát khỏi cái bẫy này ngay lập tức, nếu không tất cả chúng ta sẽ kết thúc trong địa ngục mãi mãi!”`
-}
+ },
+ "Vietnamese": {
+  "Audiobook": {
+   "General Narrator": [
+    "Ánh trăng lạnh lẽo tràn xuống khoảng sân yên tĩnh. Làn gió đêm khẽ lướt qua những đóa hoa, làm phai nhạt đi sự dịu dàng của những ngày tháng đã qua. Tình cảm thầm kín bị chôn sâu từ lâu trong trái tim nàng hoàn toàn tan vỡ dưới gông cùm của sự kiêu ngạo và định kiến. Đứng giữa màn đêm se lạnh, Elizabeth nhìn chằm chằm vào người đàn ông ngạo mạn trước mặt. Sự dịu dàng trong ánh mắt nàng dần dần biến mất, chỉ còn lại vẻ lạnh lùng, xa cách và nỗi buồn bị kìm nén."
+   ],
+   "Epic Narrator": [
+    "Trước khi bình minh ló dạng, những cánh đồng băng giá ở phương Bắc đã bừng tỉnh trong tiếng trống trận. Những ngọn núi ẩn hiện nơi đường chân trời, tựa như những con thú cổ đại đang phủ phục, trong khi hàng vạn ngọn đuốc thắp sáng những bức tường thành cổ, tựa như muôn vàn vì sao đã rơi xuống mặt đất. Những kỵ sĩ cưỡi rồng xé toạc tầng mây, đôi cánh của họ phủ bóng đen xuống toàn bộ thung lũng."
+   ],
+   "Character Monologue": [
+    "“Coi chừng mana của tôi!” nhân vật tanker hét lên. “Tôi không thể cầm chân chúng lâu hơn được nữa!”\n\n“Con quái vật chết tiệt đó nguy hiểm quá! Lena, mau lên và giúp tôi thoát khỏi tình huống này!” nhân vật tanker nói thêm.\n\n“Chúng ta phải thoát khỏi cái bẫy này ngay lập tức, nếu không tất cả chúng ta sẽ kết thúc trong địa ngục mãi mãi!”"
+   ]
+  }
+ }
 };
 
-const recordings={};const recorders={};const chunks={};const streams={};
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlJJx_KRi0kraq_z82dQSYLqh0jRZiNEZeumzN3Okue8MPe-5793QuSDE0sYj5Dfp9/exec';
+const MAX_UPLOAD_MB = 10;
+const pad = n => String(n).padStart(2, '0');
+const LANG_CODES = { Malay: 'MS', Vietnamese: 'VI' }; // kode bahasa di nama file
+const $ = id => document.getElementById(id);
+const recordings = {};            // code -> {category, voice, take, blob, ext, sent}
+const SUBMISSION_ID = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+let active = null;                // rekaman yang sedang berjalan
+let busy = false, finished = false, currentLang = '';
 
+const L = () => $('siteLanguage').value;
+const t = s => (translations[L()] || {})[s] || s;
 
-
-function makeButton(cls, label, fn, id) {
-  const b = document.createElement('button');
-  b.className = cls;
-  b.textContent = label;
-  b.id = id;
-  b.onclick = fn;
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function button(cls, label, fn) {
+  const b = el('button', cls, t(label));
+  b.type = 'button'; b.dataset.t = label; b.onclick = fn;
   return b;
 }
+const slug = s => String(s).replace(/[\\\/:*?"<>|_\s]+/g, ' ').trim() || 'NA'; // spasi dan tanda - dibiarkan
 
-const visualizers = {};
+// Segmentasi usia untuk nama file
+function ageGroup(age) {
+  const n = Number(age);
+  return n < 13 ? 'Children' : n < 18 ? 'Teenagers' : n <= 30 ? 'Youth' : n <= 50 ? 'Middle Age' : 'Seniors';
+}
+
+function fileName(rec, d) {
+  return ['东协', LANG_CODES[d.language] || d.language, rec.category, rec.voice, 'Script' + pad(rec.take), d.gender, d.accent, ageGroup(d.age), d.fullName]
+    .map((p, i) => i ? slug(p) : p).join('_') + '.' + rec.ext;
+}
+
+/* ---------- daftar skrip ---------- */
+function changeLanguage() {
+  const lang = $('language').value;
+  if (Object.keys(recordings).length || active) {
+    if (active || !confirm(t('Changing the language will delete your recordings. Continue?'))) {
+      $('language').value = currentLang; return;
+    }
+  }
+  currentLang = lang;
+  Object.keys(recordings).forEach(k => delete recordings[k]);
+  const area = $('categories');
+  area.innerHTML = '';
+  $('scriptSection').classList.toggle('hidden', !lang);
+  if (!lang) return updateCount();
+
+  Object.entries(scripts[lang]).forEach(([category, voices]) => {
+    const cat = el('details', 'cat');
+    const catSum = el('summary', '', category);
+    catSum.append(el('span', 'badge'));
+    cat.append(catSum);
+    Object.entries(voices).forEach(([voice, takes]) => {
+      const box = el('details', 'voice');
+      const sum = el('summary', '', voice);
+      sum.append(el('span', 'badge'));
+      box.append(sum);
+      takes.forEach((text, i) => box.append(takeBlock(category, voice, i + 1, text)));
+      cat.append(box);
+    });
+    area.append(cat);
+  });
+  updateCount();
+}
+
+function takeBlock(category, voice, take, text) {
+  const code = [$('language').value, category, voice, take].join('|');
+  const box = el('details', 'take');
+  const sum = el('summary');
+  const name = el('span'); 
+  const word = el('span', '', t('Script')); word.dataset.t = 'Script';
+  name.append(word, ' ' + pad(take));
+  sum.append(name, el('span', 'badge'));
+
+  const script = el('div', 'script-text', text);
+  const meter = el('div', 'meter'); meter.append(el('div'));
+  const status = el('div', 'status');
+  const player = el('audio', 'hidden'); player.controls = true;
+  const file = el('input', 'hidden'); file.type = 'file'; file.accept = '.mp3,.m4a,.wav,audio/mpeg,audio/mp4,audio/wav';
+
+  const ui = { box, meter, status, player };
+  ui.rec = button('primary', 'Record', () => startRecording(code, category, voice, take, ui));
+  ui.stop = button('secondary', 'Stop', () => active && active.code === code && active.mr.stop());
+  ui.up = button('secondary', 'Upload file', () => file.click());
+  ui.del = button('danger', 'Delete', () => removeRecording(code, ui));
+  ui.stop.disabled = ui.del.disabled = true;
+
+  file.onchange = () => {
+    const f = file.files[0]; file.value = '';
+    if (!f || busy) return;
+    const ext = (f.name.split('.').pop() || '').toLowerCase();
+    if (!['mp3', 'm4a', 'wav'].includes(ext)) return alert(t('Please choose an MP3, M4A or WAV file.'));
+    if (f.size > MAX_UPLOAD_MB * 1024 * 1024) return alert(t('File is larger than 10 MB.'));
+    saveRecording(code, { category, voice, take, blob: f, ext }, ui);
+  };
+
+  const row = el('div', 'row'); row.append(ui.rec, ui.stop, ui.up, ui.del);
+  box.append(sum, script, row, meter, status, player, file);
+  return box;
+}
+
+function say(ui, msg) { ui.status.dataset.t = msg; ui.status.textContent = t(msg); }
+
+function saveRecording(code, data, ui) {
+  if (recordings[code]) URL.revokeObjectURL(recordings[code].url);
+  data.url = URL.createObjectURL(data.blob);
+  data.uid = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+  recordings[code] = data;
+  ui.player.src = data.url;
+  ui.player.classList.remove('hidden');
+  ui.del.disabled = false;
+  ui.box.classList.add('done');
+  say(ui, 'Saved. It will be sent when you press Submit.');
+  updateCount();
+}
+
+function removeRecording(code, ui) {
+  if (busy || !recordings[code]) return;
+  URL.revokeObjectURL(recordings[code].url);
+  delete recordings[code];
+  ui.player.removeAttribute('src');
+  ui.player.classList.add('hidden');
+  ui.del.disabled = true;
+  ui.box.classList.remove('done');
+  say(ui, 'Recording deleted.');
+  updateCount();
+}
 
 function updateCount() {
-  const el = document.getElementById('recCount');
-  if (el) el.textContent = 'Recordings ready: ' + Object.keys(recordings).length;
-
-  // Keterangan jumlah rekaman di tiap kategori
-  document.querySelectorAll('[id^="category-"]').forEach(btn => {
-    const idx = btn.id.replace('category-', '');
-    const n = Object.keys(recordings).filter(k => k.split('-')[0] === idx).length;
-    const base = btn.dataset.label || btn.textContent;
-    btn.textContent = n ? base + '  ✓ ' + n + ' recorded' : base;
+  $('recCount').textContent = t('Recordings ready:') + ' ' + Object.keys(recordings).length;
+  document.querySelectorAll('#categories details.cat, #categories details.voice').forEach(d => {
+    const n = d.querySelectorAll('.take.done').length;
+    d.querySelector(':scope > summary .badge').textContent = n ? '✓ ' + n : '';
+  });
+  document.querySelectorAll('#categories details.take').forEach(d => {
+    d.querySelector(':scope > summary .badge').textContent = d.classList.contains('done') ? '✓' : '';
   });
 }
 
-
-function normalizeScripts(obj) {
-  const vals = Object.values(obj);
-  const flat = vals.length && vals.every(v => typeof v === 'string');
-  return flat ? [['Audiobook', obj]] : Object.entries(obj);
-}
-
-function changeLanguage() {
-  const lang = document.getElementById('language').value;
-  const section = document.getElementById('scriptSection');
-  const area = document.getElementById('categories');
-
-  Object.keys(recordings).forEach(k => delete recordings[k]);
-  window.uploadedKeys = new Set();
-  window.submissionId = null;
-  updateCount();
-  area.innerHTML = '';
-
-  if (!lang) {
-    section.classList.add('hidden');
-    return;
-  }
-
-  section.classList.remove('hidden');
-
-  normalizeScripts(scripts[lang]).forEach(([category, voices], i) => {
-    const card = document.createElement('div');
-    card.className = 'category';
-
-    const toggle = makeButton(
-      'primary',
-      category,
-      () => {
-        const opening = voiceArea.style.display === 'none';
-
-        // Tutup kategori lain (kecuali yang ada rekaman berjalan)
-        document.querySelectorAll('.voice-area').forEach(va => {
-          if (va === voiceArea) return;
-          const recordingNow = Array.from(va.querySelectorAll('.script-panel'))
-            .some(pn => {
-              const r = recorders[pn.dataset.key];
-              return r && r.state === 'recording';
-            });
-          if (!recordingNow) va.style.display = 'none';
-        });
-
-        voiceArea.style.display = opening ? 'block' : 'none';
-      },
-      'category-' + i
-    );
-    toggle.dataset.label = category;
-
-    const voiceArea = document.createElement('div');
-    voiceArea.className = 'voice-area';
-    voiceArea.style.display = 'none';
-    voiceArea.style.marginTop = '12px';
-
-    Object.entries(voices).forEach(([voiceTimbre, scriptText], j) => {
-      const key = i + '-' + j;
-
-      const voiceBox = document.createElement('div');
-      voiceBox.className = 'voice-box';
-
-      const scriptBox = document.createElement('div');
-      scriptBox.className = 'script-panel';
-      scriptBox.style.display = 'none';
-      scriptBox.dataset.key = key;
-
-      const voiceButton = makeButton(
-        'secondary',
-        voiceTimbre,
-        () => {
-          const opening = scriptBox.style.display === 'none';
-
-          // Tutup panel voice lain (kecuali yang sedang merekam)
-          document.querySelectorAll('.script-panel').forEach(pn => {
-            if (pn === scriptBox) return;
-            const r = recorders[pn.dataset.key];
-            if (!(r && r.state === 'recording')) pn.style.display = 'none';
-          });
-
-          scriptBox.style.display = opening ? 'block' : 'none';
-        },
-        'voice-' + key
-      );
-      voiceButton.dataset.label = voiceTimbre;
-
-      const p = document.createElement('p');
-      p.className = 'script-text';
-      p.textContent = scriptText;
-
-      const visualBox = document.createElement('div');
-      visualBox.className = 'visualizer';
-      visualBox.innerHTML = `
-        <div class="visualizer-top">
-          <span>LIVE AUDIO WAVEFORM</span>
-          <span id="volume-status-${key}">READY</span>
-        </div>
-        <canvas id="wave-${key}"></canvas>
-        <div class="visualizer-bottom">
-          <div>
-            <div style="color:#94a3b8;font-size:11px">INPUT LEVEL</div>
-            <div class="volume-number" id="volume-percent-${key}">0%</div>
-          </div>
-          <div class="volume-badge" id="volume-label-${key}">Waiting...</div>
-        </div>
-        <div class="volume-track">
-          <div class="volume-fill" id="volume-fill-${key}"></div>
-        </div>`;
-
-      const rec = makeButton(
-        'primary',
-        'Record',
-        () => startRecording(category, voiceTimbre, key),
-        'record-' + key
-      );
-
-      const stop = makeButton(
-        'secondary',
-        'Stop',
-        () => stopRecording(key),
-        'stop-' + key
-      );
-      stop.disabled = true;
-
-      const play = makeButton(
-        'secondary',
-        'Play',
-        () => playRecording(key),
-        'play-' + key
-      );
-      play.disabled = true;
-
-      const del = makeButton(
-        'danger',
-        'Delete',
-        () => deleteRecording(key),
-        'delete-' + key
-      );
-      del.disabled = true;
-
-      const status = document.createElement('div');
-      status.className = 'status';
-      status.id = 'status-' + key;
-      status.textContent = 'No recording yet.';
-
-      scriptBox.append(p, visualBox, rec, stop, play, del, status);
-      voiceBox.append(voiceButton, scriptBox);
-      voiceArea.append(voiceBox);
-    });
-
-    card.append(toggle, voiceArea);
-    area.append(card);
-  });
-}
-
-
-function startVisualizer(stream, key) {
-  stopVisualizer(key);
-
-  const AC = window.AudioContext || window.webkitAudioContext;
-  const audio = new AC();
-  const analyser = audio.createAnalyser();
-
-  analyser.fftSize = 1024;
-  analyser.smoothingTimeConstant = 0.8;
-
-  const source = audio.createMediaStreamSource(stream);
-  source.connect(analyser);
-
-  const canvas = document.getElementById('wave-' + key);
-  const ctx = canvas.getContext('2d');
-  const data = new Uint8Array(analyser.fftSize);
-
-  const fill = document.getElementById('volume-fill-' + key);
-  const percent = document.getElementById('volume-percent-' + key);
-  const label = document.getElementById('volume-label-' + key);
-  const status = document.getElementById('volume-status-' + key);
-
-  let active = true;
-
-  function draw() {
-    if (!active) return;
-
-    analyser.getByteTimeDomainData(data);
-
-    let sum = 0;
-    for (let x of data) {
-      let v = (x - 128) / 128;
-      sum += v * v;
-    }
-
-    let level = Math.min(
-      100,
-      Math.round(Math.sqrt(sum / data.length) * 500)
-    );
-
-    let w = canvas.clientWidth;
-    let h = canvas.clientHeight;
-    let d = window.devicePixelRatio || 1;
-
-    canvas.width = w * d;
-    canvas.height = h * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-
-    ctx.beginPath();
-    ctx.strokeStyle = '#60a5fa';
-    ctx.lineWidth = 2;
-    ctx.lineCap = 'round';
-
-    for (let x = 0; x < w; x++) {
-      let index = Math.floor(x / w * data.length);
-      let y = h / 2 + ((data[index] - 128) / 128) * h * 0.25;
-
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-
-    ctx.stroke();
-
-    percent.textContent = level + '%';
-    fill.style.width = level + '%';
-    status.textContent = 'RECORDING';
-
-    if (level < 5) {
-      label.textContent = 'Too Low';
-      label.style.color = '#fbbf24';
-      fill.style.background = '#f59e0b';
-    } else if (level > 70) {
-      label.textContent = 'Too High';
-      label.style.color = '#fca5a5';
-      fill.style.background = '#ef4444';
-    } else {
-      label.textContent = 'Good Volume';
-      label.style.color = '#4ade80';
-      fill.style.background = '#60a5fa';
-    }
-
-    visualizers[key].frame = requestAnimationFrame(draw);
-  }
-
-  visualizers[key] = {
-    audio,
-    source,
-    stop: () => active = false,
-    frame: null
-  };
-
-  audio.resume().then(() => {
-    if (active) draw();
-  });
-}
-
-function stopVisualizer(key) {
-  const v = visualizers[key];
-
-  if (v) {
-    v.stop();
-    cancelAnimationFrame(v.frame);
-    v.source.disconnect();
-    v.audio.close();
-    delete visualizers[key];
-  }
-}
-
-async function startRecording(category, voiceTimbre, key) {
-  const status = document.getElementById('status-' + key);
-  const rec = document.getElementById('record-' + key);
-  const stop = document.getElementById('stop-' + key);
-
+/* ---------- rekam ---------- */
+async function startRecording(code, category, voice, take, ui) {
+  if (busy) return;
+  if (active) return alert(t('Please stop the other recording first.'));
+  active = { code };
+  let stream;
   try {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      throw Error('Microphone is unavailable in this browser or page context.');
-    }
-
-    status.textContent = 'Please allow microphone access...';
-
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    streams[key] = stream;
-
-    startVisualizer(stream, key);
-
-    let type = '';
-    if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
-      type = 'audio/webm;codecs=opus';
-    } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
-      type = 'audio/mp4';
-    }
-
-    const mr = type
-      ? new MediaRecorder(stream, { mimeType: type })
-      : new MediaRecorder(stream);
-
-    chunks[key] = [];
-    recorders[key] = mr;
-
-    mr.ondataavailable = e => {
-      if (e.data?.size) chunks[key].push(e.data);
-    };
-
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const type = ['audio/webm;codecs=opus', 'audio/mp4'].find(x => MediaRecorder.isTypeSupported(x));
+    const mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+    const chunks = [];
+    const stopMeter = startMeter(stream, ui.meter);
+    active = { code, mr };
+    mr.ondataavailable = e => e.data.size && chunks.push(e.data);
     mr.onstop = async () => {
-      status.textContent = 'Converting recording to WAV...';
-
-      try {
-        const originalBlob = new Blob(chunks[key], {
-          type: mr.mimeType || 'audio/webm'
-        });
-
-        if (!originalBlob.size) {
-          throw Error('No audio captured. Please record again.');
-        }
-
-        const wavBlob = await convertToWav(originalBlob);
-
-        if (wavBlob.size > 3.5 * 1024 * 1024) {
-          delete recordings[key];
-          status.textContent = 'WAV file is over 3.5 MB. Please record a shorter sample.';
-          document.getElementById('play-' + key).disabled = true;
-          document.getElementById('delete-' + key).disabled = true;
-        } else {
-          if (window.uploadedKeys) window.uploadedKeys.delete(key);
-          recordings[key] = {
-            category,
-            voiceTimbre,
-            blob: wavBlob,
-            mimeType: 'audio/wav'
-          };
-
-          status.textContent =
-            '✓ Recorded (' + (wavBlob.size / 1024 / 1024).toFixed(2) +
-            ' MB). You can play it, delete it, or record again.';
-
-          document.getElementById('play-' + key).disabled = false;
-          document.getElementById('delete-' + key).disabled = false;
-
-          // Langsung kirim begitu rekaman selesai (jika data diri lengkap & NDA = Yes)
-          if (formIsReady(getFormData())) {
-            queueUpload(key);
-          } else {
-            status.textContent += ' Complete your information above to upload automatically.';
-          }
-
-          const vb = document.getElementById('voice-' + key);
-          if (vb) {
-            vb.textContent = '✓ ' + voiceTimbre + ' – recorded (tap to open)';
-            vb.style.background = '#dcfce7';
-            const panel = vb.nextElementSibling;
-            if (panel) {
-              setTimeout(() => {
-                const r = recorders[key];
-                if (r && r.state === 'recording') return;
-                const before = vb.getBoundingClientRect().top;
-                panel.style.display = 'none';
-                const after = vb.getBoundingClientRect().top;
-                window.scrollBy(0, after - before);
-              }, 1200);
-            }
-          }
-        }
-      } catch (error) {
-        delete recordings[key];
-        status.textContent = 'WAV conversion failed: ' + error.message;
-        document.getElementById('play-' + key).disabled = true;
-        document.getElementById('delete-' + key).disabled = true;
-      } finally {
-        updateCount();
-        stopVisualizer(key);
-
-        if (streams[key]) {
-          streams[key].getTracks().forEach(t => t.stop());
-          delete streams[key];
-        }
-
-        rec.disabled = false;
-        stop.disabled = true;
+      stopMeter();
+      stream.getTracks().forEach(x => x.stop());
+      ui.stop.disabled = true;
+      say(ui, 'Processing audio...');
+      const raw = new Blob(chunks, { type: mr.mimeType });
+      if (!raw.size) say(ui, 'No audio captured. Please record again.');
+      else {
+        let blob = raw, ext = /mp4/.test(mr.mimeType) ? 'm4a' : 'webm';
+        try { blob = await toMp3(raw); ext = 'mp3'; } catch (e) { console.warn(e); }
+        if (blob.size > MAX_UPLOAD_MB * 1024 * 1024) say(ui, 'File is larger than 10 MB.');
+        else saveRecording(code, { category, voice, take, blob, ext }, ui);
       }
+      ui.rec.disabled = ui.up.disabled = false;
+      active = null;
     };
-
     mr.start();
-    rec.disabled = true;
-    stop.disabled = false;
-    status.textContent = 'Recording...';
-
+    ui.rec.disabled = ui.up.disabled = true;
+    ui.stop.disabled = false;
+    ui.player.pause();
+    say(ui, 'Recording...');
   } catch (e) {
-    status.textContent = 'Microphone error: ' + e.message;
-    rec.disabled = false;
-    stop.disabled = true;
-    alert('Microphone access failed: ' + e.message);
+    if (stream) stream.getTracks().forEach(x => x.stop());
+    active = null;
+    say(ui, 'Microphone access failed. Allow the microphone or use Upload file.');
   }
 }
 
-async function convertToWav(blob) {
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+function startMeter(stream, meter) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const an = ctx.createAnalyser(); an.fftSize = 1024;
+  ctx.createMediaStreamSource(stream).connect(an);
+  const data = new Uint8Array(an.fftSize), bar = meter.firstChild;
+  let frame;
+  meter.style.display = 'block';
+  (function draw() {
+    an.getByteTimeDomainData(data);
+    let sum = 0; for (const x of data) sum += ((x - 128) / 128) ** 2;
+    const level = Math.min(100, Math.sqrt(sum / data.length) * 500);
+    bar.style.width = level + '%';
+    bar.style.background = level < 5 ? '#f59e0b' : level > 70 ? '#ef4444' : '#22c55e';
+    frame = requestAnimationFrame(draw);
+  })();
+  return () => { cancelAnimationFrame(frame); ctx.close(); meter.style.display = 'none'; };
+}
 
-  if (!AudioContextClass) {
-    throw Error('This browser does not support audio conversion.');
-  }
-
-  const context = new AudioContextClass();
-
+/* MP3 mono 128 kbps (sekitar 1 MB per menit) */
+async function toMp3(blob) {
+  if (!window.lamejs) throw Error('MP3 encoder not loaded');
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
   try {
-    const decoded = await context.decodeAudioData(await blob.arrayBuffer());
-    const targetRate = 16000;
-    const outputLength = Math.ceil(decoded.duration * targetRate);
-    const mono = new Float32Array(outputLength);
-    const channels = decoded.numberOfChannels;
-
-    for (let ch = 0; ch < channels; ch++) {
-      const input = decoded.getChannelData(ch);
-
-      for (let i = 0; i < outputLength; i++) {
-        const position = i * decoded.sampleRate / targetRate;
-        const index = Math.floor(position);
-        const fraction = position - index;
-        const a = input[Math.min(index, input.length - 1)] || 0;
-        const b = input[Math.min(index + 1, input.length - 1)] || 0;
-
-        mono[i] += (a + (b - a) * fraction) / channels;
+    const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
+    const pcm = new Int16Array(audio.length);
+    for (let c = 0; c < audio.numberOfChannels; c++) {
+      const d = audio.getChannelData(c);
+      for (let i = 0; i < d.length; i++) {
+        const s = Math.max(-1, Math.min(1, d[i])) / audio.numberOfChannels;
+        pcm[i] += s * 32767;
       }
     }
-
-    const dataBytes = mono.length * 2;
-    const buffer = new ArrayBuffer(44 + dataBytes);
-    const view = new DataView(buffer);
-
-    function writeText(offset, text) {
-      for (let i = 0; i < text.length; i++) {
-        view.setUint8(offset + i, text.charCodeAt(i));
-      }
+    const enc = new lamejs.Mp3Encoder(1, audio.sampleRate, 128), out = [];
+    for (let i = 0; i < pcm.length; i += 1152) {
+      const b = enc.encodeBuffer(pcm.subarray(i, i + 1152));
+      if (b.length) out.push(b);
+      if (i % (1152 * 200) === 0) await new Promise(r => setTimeout(r));
     }
-
-    writeText(0, 'RIFF');
-    view.setUint32(4, 36 + dataBytes, true);
-    writeText(8, 'WAVE');
-    writeText(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 1, true);
-    view.setUint32(24, targetRate, true);
-    view.setUint32(28, targetRate * 2, true);
-    view.setUint16(32, 2, true);
-    view.setUint16(34, 16, true);
-    writeText(36, 'data');
-    view.setUint32(40, dataBytes, true);
-
-    let offset = 44;
-
-    for (let i = 0; i < mono.length; i++) {
-      const sample = Math.max(-1, Math.min(1, mono[i]));
-      view.setInt16(
-        offset,
-        sample < 0 ? sample * 0x8000 : sample * 0x7fff,
-        true
-      );
-      offset += 2;
-    }
-
-    return new Blob([buffer], { type: 'audio/wav' });
-
-  } finally {
-    await context.close();
-  }
+    out.push(enc.flush());
+    return new Blob(out, { type: 'audio/mpeg' });
+  } finally { ctx.close(); }
 }
 
-function stopRecording(key) {
-  const r = recorders[key];
-
-  if (r && r.state !== 'inactive') {
-    r.stop();
-  }
-}
-
-function playRecording(key) {
-  const item = recordings[key];
-  if (!item) return;
-
-  const url = URL.createObjectURL(item.blob);
-  const audio = new Audio(url);
-
-  audio.onended = () => URL.revokeObjectURL(url);
-  audio.play().catch(() => alert('Unable to play recording.'));
-}
-
-function deleteRecording(key) {
-  delete recordings[key];
-  updateCount();
-
-  const vb = document.getElementById('voice-' + key);
-  if (vb && vb.dataset.label) {
-    vb.textContent = vb.dataset.label;
-    vb.style.background = '';
-  }
-
-  document.getElementById('status-' + key).textContent =
-    'Recording deleted.';
-
-  document.getElementById('play-' + key).disabled = true;
-  document.getElementById('delete-' + key).disabled = true;
-}
-
-function toDataURL(blob) {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(r.result);
-    r.onerror = reject;
-    r.readAsDataURL(blob);
-  });
-}
-
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlJJx_KRi0kraq_z82dQSYLqh0jRZiNEZeumzN3Okue8MPe-5793QuSDE0sYj5Dfp9/exec';
-
+/* ---------- kirim ---------- */
 function getFormData() {
-  const v = id => document.getElementById(id).value.trim();
+  const v = id => $(id).value.trim();
   return {
-    fullName: v('fullName'),
-    gender: v('gender'),
-    age: v('age'),
-    residence: v('residence'),
-    whatsapp: v('whatsapp'),
-    alternativeContact: v('alternativeContact'),
-    referralCode: new URLSearchParams(window.location.search).get('ref') || '',
-    nda: v('nda'),
-    selectionUnderstanding: v('selectionUnderstanding'),
-    paymentRate: v('paymentRate'),
-    language: v('language')
+    fullName: v('fullName'), gender: v('gender'), accent: 'Standard', age: v('age'),
+    residence: v('residence'), whatsapp: v('whatsapp'), alternativeContact: v('alternativeContact'),
+    referralCode: new URLSearchParams(location.search).get('ref') || '',
+    nda: v('nda'), selectionUnderstanding: v('selectionUnderstanding'),
+    paymentRate: v('paymentRate'), language: v('language')
   };
 }
 
-function formIsReady(d) {
-  return !!(d.fullName && d.gender && d.age && d.residence && d.whatsapp &&
-    d.paymentRate && d.language &&
-    d.nda === 'Yes' && d.selectionUnderstanding === 'Yes');
-}
-
-function ensureSubmissionId() {
-  if (!window.submissionId) {
-    window.submissionId = crypto.randomUUID
-      ? crypto.randomUUID()
-      : Date.now() + '-' + Math.random().toString(36).slice(2);
-  }
-}
-
-async function sendRecording(key, data) {
-  window.uploadedKeys = window.uploadedKeys || new Set();
-  if (window.uploadedKeys.has(key)) return;
-
-  const item = recordings[key];
-  if (!item) return;
-
-  ensureSubmissionId();
-
-  const payload = {
-    ...data,
-    submissionId: window.submissionId,
-    recordingIndex: window.uploadedKeys.size + 1,
-    totalRecordings: Object.keys(recordings).length,
-    recordings: [{
-      category: item.category,
-      voiceTimbre: item.voiceTimbre,
-      mimeType: item.mimeType,
-      data: await toDataURL(item.blob)
-    }]
-  };
-
-  const response = await fetch(APPS_SCRIPT_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload),
-    redirect: 'follow'
+async function api(payload) {
+  const res = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload), redirect: 'follow'
   });
-
-  let result;
-  try {
-    result = await response.json();
-  } catch (e) {
-    throw new Error('Invalid server response. Please try again.');
-  }
-  if (!response.ok || !result.success) {
-    throw new Error(result.error || result.message || 'Upload failed');
-  }
-
-  window.uploadedKeys.add(key);
+  const json = await res.json();
+  if (json.version !== 4) throw Error('Server script is not updated.');
+  if (!json.success) throw Error(json.error || 'Upload failed');
+  return json;
 }
 
-// Antrean: upload berjalan satu per satu, tidak pernah bersamaan
-let uploadChain = Promise.resolve();
+const toBase64 = blob => new Promise((ok, no) => {
+  const r = new FileReader();
+  r.onload = () => ok(r.result.split(',')[1]); r.onerror = no;
+  r.readAsDataURL(blob);
+});
 
-function queueUpload(key) {
-  uploadChain = uploadChain.then(async () => {
-    const st = document.getElementById('status-' + key);
-    if (!recordings[key]) return;
-    if (window.uploadedKeys && window.uploadedKeys.has(key)) return;
-    try {
-      if (st) st.textContent = 'Uploading... Please wait.';
-      await sendRecording(key, getFormData());
-      if (st) st.textContent = '✓ Recorded and uploaded.';
-    } catch (e) {
-      if (st) st.textContent = 'Upload failed. It will be retried when you press Submit.';
-    }
-  });
-  return uploadChain;
+function lock(on) {
+  busy = on;
+  document.querySelectorAll('.container input, .container select, .container button')
+    .forEach(x => {
+      if (on) { x.dataset.was = x.disabled ? '1' : ''; x.disabled = true; }
+      else x.disabled = x.dataset.was === '1';
+    });
 }
-
-// Kalau data diri baru dilengkapi SETELAH merekam, kirim rekaman yang tertahan
-function flushPending() {
-  if (!formIsReady(getFormData())) return;
-  window.uploadedKeys = window.uploadedKeys || new Set();
-  Object.keys(recordings).forEach(k => {
-    if (!window.uploadedKeys.has(k)) queueUpload(k);
-  });
-}
-['nda', 'selectionUnderstanding', 'paymentRate', 'fullName', 'gender', 'age', 'residence', 'whatsapp']
-  .forEach(id => document.getElementById(id).addEventListener('change', flushPending));
 
 async function submitForm() {
-  const data = getFormData();
+  if (busy || finished) return;
+  const d = getFormData();
+  if (['fullName','gender','accent','age','residence','whatsapp','nda','selectionUnderstanding','paymentRate','language'].some(k => !d[k]))
+    return alert(t('Please complete all required fields.'));
+  if (d.whatsapp.replace(/\D/g, '').length < 8) return alert(t('Please enter a valid WhatsApp number.'));
+  if (d.nda !== 'Yes') return alert(t('You must confirm that you have read and understood the NDA.'));
+  if (d.selectionUnderstanding !== 'Yes') return alert(t('Please confirm that you understand the selection process.'));
+  if (active) return alert(t('Please stop the recording first.'));
+  const codes = Object.keys(recordings);
+  if (!codes.length) return alert(t('Please record at least 1 script.'));
+  if (!confirm(t('Send your recordings now?'))) return;
 
-  if (
-    !data.fullName || !data.gender || !data.age ||
-    !data.residence || !data.whatsapp || !data.nda ||
-    !data.paymentRate || !data.language ||
-    !data.selectionUnderstanding
-  ) {
-    alert('Please complete all required fields.');
-    return;
-  }
-  if (data.nda !== 'Yes') {
-    alert('You must confirm that you have read and understood the NDA.');
-    return;
-  }
-  if (data.selectionUnderstanding !== 'Yes') {
-    alert('Please confirm that you understand the selection process.');
-    return;
-  }
-
-  const keys = Object.keys(recordings);
-  if (!keys.length) {
-    alert('Please record at least 1 script.');
-    return;
-  }
-
-  const btn = document.getElementById('submitBtn');
-  const msg = document.getElementById('message');
-  btn.disabled = true;
+  const msg = $('message');
+  lock(true);
   msg.style.color = '';
-  msg.textContent = 'Finishing upload... Please wait. Do not close this page.';
-
-  window.uploadedKeys = window.uploadedKeys || new Set();
-
-  // Antrekan yang belum terkirim, lalu tunggu antrean selesai
-  keys.forEach(k => {
-    if (!window.uploadedKeys.has(k)) queueUpload(k);
-  });
-  await uploadChain;
-
-  const missing = keys.filter(k => !window.uploadedKeys.has(k));
-  if (missing.length) {
-    msg.textContent = 'Submission failed: ' + missing.length +
-      ' recording(s) could not be uploaded. Please check your connection and press Submit again.';
-    msg.style.color = 'red';
-    btn.disabled = false;
-    return;
+  try {
+    msg.textContent = t('Checking...');
+    await api({ action: 'check', whatsapp: d.whatsapp });
+    for (let i = 0; i < codes.length; i++) {
+      const r = recordings[codes[i]];
+      msg.textContent = t('Uploading... do not close this page.') + ' ' + (i + 1) + '/' + codes.length;
+      await api({ action: 'upload', submissionId: SUBMISSION_ID, ...d, code: codes[i], uid: r.uid, category: r.category, voiceTimbre: r.voice,
+        take: r.take, fileName: fileName(r, d), mimeType: r.blob.type, data: await toBase64(r.blob) });
+    }
+    await api({ action: 'finish', submissionId: SUBMISSION_ID, ids: codes.map(c => recordings[c].uid) });
+    finished = true;
+    done('✓ Submission Successful!', 'Your information and voice recordings have been received successfully.');
+  } catch (e) {
+    lock(false);
+    msg.style.color = '#b91c1c';
+    msg.textContent = t('Submission failed. Check your connection and press Submit again.') + ' (' + e.message + ')';
   }
-
-  document.body.innerHTML = `
-    <div style="max-width:500px;margin:100px auto;padding:30px;text-align:center;font-family:Arial,sans-serif;">
-      <h1 style="color:#16a34a;">✓ Submission Successful!</h1>
-      <p>Thank you for submitting your application to SEMA.</p>
-      <p>Your information and voice recordings have been received successfully.</p>
-      <p>We appreciate your time and effort!</p>
-    </div>
-  `;
 }
+
+function done(title, text) {
+  const box = el('div', 'container done-page');
+  box.append(el('h1', '', t(title)), el('p', '', t(text)));
+  document.querySelector('.container').replaceWith(box);
+  scrollTo(0, 0);
+}
+
+window.addEventListener('beforeunload', e => {
+  if (!finished && (active || Object.keys(recordings).length)) { e.preventDefault(); e.returnValue = ''; }
+});
 
 const translations = {
   vi: {
@@ -1015,62 +794,33 @@ const translations = {
   }
 };
 
+(function () {
+  const keys = ["VO Audition Project – Audiobook","Accent *","Example: Northern, Johor, Sabah","Tap a category, then a voice, then a script to open it. Tap again to close it.","Record at least one script. You may choose any script, as many as you like. Audiobook is the category we need the most.","Record here, or upload an MP3, M4A or WAV file (max 10 MB each). Check your recordings before you press Submit.","Script","Record","Upload file","Saved. It will be sent when you press Submit.","Recordings ready:","Processing audio...","No audio captured. Please record again.","File is larger than 10 MB.","Please choose an MP3, M4A or WAV file.","Please stop the other recording first.","Please stop the recording first.","Microphone access failed. Allow the microphone or use Upload file.","Changing the language will delete your recordings. Continue?","Please complete all required fields.","Please enter a valid WhatsApp number.","You must confirm that you have read and understood the NDA.","Please confirm that you understand the selection process.","Please record at least 1 script.","Send your recordings now?","Checking...","Uploading... do not close this page.","Submission failed. Check your connection and press Submit again.","WhatsApp Number *","Client Selection:","If the client selects you, then we will contact you through WhatsApp. If you are not selected, you will not receive a notification.","Review Timeline:"];
+  const ms = ["Projek Uji Bakat Suara – Buku Audio","Loghat *","Contoh: Utara, Johor, Sabah","Tekan kategori, kemudian suara, kemudian skrip untuk membukanya. Tekan sekali lagi untuk menutup.","Rakam sekurang-kurangnya satu skrip. Anda boleh pilih mana-mana skrip, sebanyak yang anda mahu. Buku audio ialah kategori yang paling kami perlukan.","Rakam di sini, atau muat naik fail MP3, M4A atau WAV (maksimum 10 MB setiap satu). Semak rakaman sebelum menekan Hantar.","Skrip","Rakam","Muat naik fail","Disimpan. Akan dihantar apabila anda menekan Hantar.","Rakaman sedia:","Sedang memproses audio...","Tiada audio dirakam. Sila rakam semula.","Fail melebihi 10 MB.","Sila pilih fail MP3, M4A atau WAV.","Sila hentikan rakaman yang satu lagi dahulu.","Sila hentikan rakaman dahulu.","Akses mikrofon gagal. Benarkan mikrofon atau gunakan Muat naik fail.","Menukar bahasa akan memadam rakaman anda. Teruskan?","Sila lengkapkan semua ruangan wajib.","Sila masukkan nombor WhatsApp yang sah.","Anda mesti mengesahkan bahawa anda telah membaca dan memahami NDA.","Sila sahkan bahawa anda memahami proses pemilihan.","Sila rakam sekurang-kurangnya 1 skrip.","Hantar rakaman anda sekarang?","Sedang menyemak...","Sedang memuat naik... jangan tutup halaman ini.","Penghantaran gagal. Semak sambungan dan tekan Hantar semula.","Nombor WhatsApp *","Pemilihan Pelanggan:","Jika pelanggan memilih anda, kami akan menghubungi anda melalui WhatsApp. Jika anda tidak terpilih, anda tidak akan menerima pemberitahuan.","Tempoh Semakan:"];
+  const vi = ["Dự án thử giọng – Sách nói","Giọng vùng miền *","Ví dụ: miền Bắc, miền Trung, miền Nam","Nhấn vào danh mục, rồi giọng đọc, rồi kịch bản để mở. Nhấn lần nữa để đóng.","Hãy ghi âm ít nhất một kịch bản. Bạn có thể chọn bất kỳ kịch bản nào, số lượng tùy ý. Sách nói là danh mục chúng tôi cần nhất.","Ghi âm tại đây hoặc tải lên tệp MP3, M4A hoặc WAV (tối đa 10 MB mỗi tệp). Hãy kiểm tra bản ghi âm trước khi nhấn Gửi.","Kịch bản","Ghi âm","Tải tệp lên","Đã lưu. Bản ghi sẽ được gửi khi bạn nhấn Gửi.","Số bản ghi sẵn sàng:","Đang xử lý âm thanh...","Không thu được âm thanh. Vui lòng ghi lại.","Tệp lớn hơn 10 MB.","Vui lòng chọn tệp MP3, M4A hoặc WAV.","Vui lòng dừng bản ghi âm kia trước.","Vui lòng dừng ghi âm trước.","Không truy cập được micrô. Hãy cho phép micrô hoặc dùng Tải tệp lên.","Đổi ngôn ngữ sẽ xóa các bản ghi âm. Tiếp tục?","Vui lòng điền đầy đủ các mục bắt buộc.","Vui lòng nhập số WhatsApp hợp lệ.","Bạn phải xác nhận đã đọc và hiểu NDA.","Vui lòng xác nhận bạn đã hiểu quy trình tuyển chọn.","Vui lòng ghi âm ít nhất 1 kịch bản.","Gửi bản ghi âm ngay?","Đang kiểm tra...","Đang tải lên... đừng đóng trang này.","Gửi không thành công. Kiểm tra kết nối và nhấn Gửi lại.","Số WhatsApp *","Lựa chọn của khách hàng:","Nếu khách hàng chọn bạn, chúng tôi sẽ liên hệ qua WhatsApp. Nếu không được chọn, bạn sẽ không nhận được thông báo.","Thời gian đánh giá:"];
+  keys.forEach((k, i) => { translations.ms[k] = ms[i]; translations.vi[k] = vi[i]; });
+})();
+
 const originalTexts = new WeakMap();
-
 function translatePage() {
-  const lang = document.getElementById('siteLanguage').value;
-  const dictionary = translations[lang] || {};
-
-  const walker = document.createTreeWalker(
-    document.body,
-    NodeFilter.SHOW_TEXT
-  );
-
+  const dict = translations[L()] || {};
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
-
-  while (node = walker.nextNode()) {
-    const parent = node.parentElement;
-
-    if (!parent) continue;
-    if (parent.closest('.script') && parent.tagName === 'P') continue;
-
-    if (!originalTexts.has(node)) {
-      originalTexts.set(node, node.nodeValue);
-    }
-
-    const original = originalTexts.get(node);
-    const trimmed = original.trim();
-
-    if (!trimmed) continue;
-
-    const translated = dictionary[trimmed] || trimmed;
-    const leading = original.match(/^\s*/)[0];
-    const trailing = original.match(/\s*$/)[0];
-
-    node.nodeValue = leading + translated + trailing;
+  while ((node = walker.nextNode())) {
+    const p = node.parentElement;
+    if (!p || p.closest('#categories,#message,#recCount,script,style,#siteLanguage')) continue;
+    if (!originalTexts.has(node)) originalTexts.set(node, node.nodeValue);
+    const o = originalTexts.get(node), k = o.trim().replace(/\s+/g, ' ');
+    if (k) node.nodeValue = o.match(/^\s*/)[0] + (dict[k] || o.trim()) + o.match(/\s*$/)[0];
   }
-
-  document.querySelectorAll('[placeholder]').forEach(el => {
-    if (!el.dataset.originalPlaceholder) {
-      el.dataset.originalPlaceholder = el.placeholder;
-    }
-
-    el.placeholder =
-      dictionary[el.dataset.originalPlaceholder] ||
-      el.dataset.originalPlaceholder;
+  document.querySelectorAll('[placeholder]').forEach(e => {
+    e.dataset.ph = e.dataset.ph || e.placeholder;
+    e.placeholder = dict[e.dataset.ph] || e.dataset.ph;
   });
-
-  document.querySelectorAll('#gender option, #nda option, #selectionUnderstanding option, #language option').forEach(option => {
-    if (!option.dataset.originalText) {
-      option.dataset.originalText = option.textContent;
-    }
-
-    option.textContent =
-      dictionary[option.dataset.originalText] ||
-      option.dataset.originalText;
-  });
+  document.querySelectorAll('#categories [data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  updateCount();
 }
-
 translatePage();
-
-</script></body></html>
+</script>
+</body>
+</html>
